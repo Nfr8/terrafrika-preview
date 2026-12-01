@@ -1,0 +1,30 @@
+{
+ "en": {
+  "kilwa--intro": 27.49,
+  "kilwa--redsea": 17.95,
+  "kilwa--zeila": 20.74,
+  "kilwa--moga-port": 16.65,
+  "kilwa--moga-agent": 23.83,
+  "kilwa--moga-sultan": 25.86,
+  "kilwa--kilwa-town": 21.06,
+  "kilwa--kilwa-stone": 32.15,
+  "kilwa--kilwa-cloth": 17.75,
+  "kilwa--kilwa-trade": 24.33,
+  "kilwa--sofala": 20.72,
+  "kilwa--link": 25.31
+ },
+ "fr": {
+  "kilwa--intro": 26.04,
+  "kilwa--redsea": 18.93,
+  "kilwa--zeila": 21.57,
+  "kilwa--moga-port": 18.31,
+  "kilwa--moga-agent": 23.09,
+  "kilwa--moga-sultan": 23.49,
+  "kilwa--kilwa-town": 20.12,
+  "kilwa--kilwa-stone": 28.36,
+  "kilwa--kilwa-cloth": 17.35,
+  "kilwa--kilwa-trade": 24.45,
+  "kilwa--sofala": 20.85,
+  "kilwa--link": 23.02
+ }
+}

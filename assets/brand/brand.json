@@ -1,0 +1,152 @@
+{
+ "name": "Terrafrika",
+ "subName": {
+  "en": "Unveiling Africa",
+  "fr": "Dévoiler l’Afrique"
+ },
+ "decisions": [
+  "D-037",
+  "D-038"
+ ],
+ "type": {
+  "name": "Outfit — \"terra\" 200, \"frika\" 500, tracking .02 em, lowercase",
+  "subName": "Outfit 400, capitals, tracking .5 em, .16 x the name size, centred on the name",
+  "museumText": "Playfair Display and the system sans stay for reading (unchanged)"
+ },
+ "colours": {
+  "ink": "#111111",
+  "white": "#FFFFFF",
+  "champagne": "#D9C38E",
+  "champagneText": "#7A6338",
+  "stone": "#5D574E",
+  "paper": "#FBFAF7"
+ },
+ "galleries": [
+  {
+   "id": "people",
+   "label": "Main Pavilion",
+   "numeral": "",
+   "colour": "#111111",
+   "symbol": "master",
+   "wing": "pavilion"
+  },
+  {
+   "id": "gallery-1",
+   "label": "Gallery I",
+   "numeral": "I",
+   "colour": "#B8661F",
+   "symbol": "g1",
+   "wing": "history"
+  },
+  {
+   "id": "gallery-2",
+   "label": "Gallery II",
+   "numeral": "II",
+   "colour": "#2F6FA8",
+   "symbol": "g2",
+   "wing": "history"
+  },
+  {
+   "id": "history",
+   "label": "Gallery III",
+   "numeral": "III",
+   "colour": "#127C68",
+   "symbol": "g3",
+   "wing": "history"
+  },
+  {
+   "id": "gate-2",
+   "label": "Gallery IV",
+   "numeral": "IV",
+   "colour": "#B07A0C",
+   "symbol": "g4",
+   "wing": "history"
+  },
+  {
+   "id": "gallery-5",
+   "label": "Gallery V",
+   "numeral": "V",
+   "colour": "#2B3A7A",
+   "symbol": "g5",
+   "wing": "history"
+  },
+  {
+   "id": "gallery-6",
+   "label": "Gallery VI",
+   "numeral": "VI",
+   "colour": "#A8235E",
+   "symbol": "g6",
+   "wing": "history"
+  },
+  {
+   "id": "gallery-7",
+   "label": "Gallery VII",
+   "numeral": "VII",
+   "colour": "#D0543A",
+   "symbol": "g7",
+   "wing": "history"
+  },
+  {
+   "id": "gallery-8",
+   "label": "Gallery VIII",
+   "numeral": "VIII",
+   "colour": "#0F6B77",
+   "symbol": "g8",
+   "wing": "history"
+  },
+  {
+   "id": "themes",
+   "label": "Themed experiences",
+   "numeral": "",
+   "colour": "#6B655C",
+   "symbol": "w01",
+   "wing": "themes"
+  },
+  {
+   "id": "nature",
+   "label": "Nature and Landscapes",
+   "numeral": "",
+   "colour": "#2E6B3F",
+   "symbol": "w25",
+   "wing": "themes"
+  },
+  {
+   "id": "innovation",
+   "label": "Innovation and Contemporary Africa",
+   "numeral": "",
+   "colour": "#5B47B0",
+   "symbol": "w22",
+   "wing": "themes"
+  },
+  {
+   "id": "special",
+   "label": "Special Exhibitions",
+   "numeral": "",
+   "colour": "#1A1A1A",
+   "symbol": "w05",
+   "wing": "themes"
+  }
+ ],
+ "symbols60": {
+  "master": "<path d=\"M14.4 48V27.6a15.6 15.6 0 0 1 31.2 0V48\" fill=\"none\" stroke=\"C\" stroke-width=\"3\"/><circle cx=\"30\" cy=\"28.8\" r=\"6.6\" fill=\"O\"/><line x1=\"4.8\" y1=\"48\" x2=\"55.2\" y2=\"48\" stroke=\"C\" stroke-width=\"3\"/>",
+  "g1": "<circle cx=\"30\" cy=\"36\" r=\"9\" fill=\"C\"/><line x1=\"8\" y1=\"46\" x2=\"52\" y2=\"46\" stroke=\"C\" stroke-width=\"3\"/>",
+  "g2": "<path d=\"M12 48V32a8 8 0 0 1 16 0v16M32 48V32a8 8 0 0 1 16 0v16\" fill=\"none\" stroke=\"C\" stroke-width=\"3\"/>",
+  "g3": "<path d=\"M16 50V28a14 14 0 0 1 28 0v22\" fill=\"none\" stroke=\"C\" stroke-width=\"3\"/><circle cx=\"30\" cy=\"30\" r=\"6\" fill=\"C\"/>",
+  "g4": "<circle cx=\"30\" cy=\"30\" r=\"14\" fill=\"none\" stroke=\"C\" stroke-width=\"3\"/><line x1=\"6\" y1=\"30\" x2=\"54\" y2=\"30\" stroke=\"C\" stroke-width=\"3\"/>",
+  "g5": "<path d=\"M8 46V36a6 6 0 0 1 12 0v10M24 46V36a6 6 0 0 1 12 0v10M40 46V36a6 6 0 0 1 12 0v10\" fill=\"none\" stroke=\"C\" stroke-width=\"3\"/><circle cx=\"30\" cy=\"18\" r=\"4\" fill=\"C\"/>",
+  "g6": "<circle cx=\"24\" cy=\"30\" r=\"12\" fill=\"none\" stroke=\"C\" stroke-width=\"3\"/><circle cx=\"36\" cy=\"30\" r=\"12\" fill=\"none\" stroke=\"C\" stroke-width=\"3\"/>",
+  "g7": "<path d=\"M14 46V30a16 16 0 0 1 32 0v16\" fill=\"none\" stroke=\"C\" stroke-width=\"3\"/><line x1=\"14\" y1=\"46\" x2=\"46\" y2=\"46\" stroke=\"C\" stroke-width=\"3\"/><circle cx=\"30\" cy=\"16\" r=\"4\" fill=\"C\"/>",
+  "g8": "<circle cx=\"30\" cy=\"30\" r=\"5\" fill=\"C\"/><circle cx=\"30\" cy=\"30\" r=\"13\" fill=\"none\" stroke=\"C\" stroke-width=\"3\"/><circle cx=\"30\" cy=\"30\" r=\"21\" fill=\"none\" stroke=\"C\" stroke-width=\"2\"/>",
+  "w01": "<path d=\"M12 48V30a18 18 0 0 1 36 0V48M18 48V34a12 12 0 0 1 24 0V48M24 48V38a6 6 0 0 1 12 0V48\" fill=\"none\" stroke=\"C\" stroke-width=\"3\"/><line x1=\"6\" y1=\"48\" x2=\"54\" y2=\"48\" stroke=\"C\" stroke-width=\"3\"/>",
+  "w05": "<path d=\"M13 50V27a17 17 0 0 1 34 0V50M22 50V36a8 8 0 0 1 16 0V50\" fill=\"none\" stroke=\"C\" stroke-width=\"3\"/><circle cx=\"30\" cy=\"38\" r=\"3.2\" fill=\"C\"/><line x1=\"6\" y1=\"50\" x2=\"54\" y2=\"50\" stroke=\"C\" stroke-width=\"3\"/>",
+  "w22": "<path d=\"M4 50V28a8 8 0 0 1 16 0V50M23 44V28a6 6 0 0 1 12 0V44M38.5 39.5V28.5a4 4 0 0 1 8 0V39.5M49.5 36V29a2.5 2.5 0 0 1 5 0V36\" fill=\"none\" stroke=\"C\" stroke-width=\"3\"/><circle cx=\"52\" cy=\"29\" r=\"1.6\" fill=\"C\"/>",
+  "w25": "<path d=\"M4 54Q30 40 56 54\" fill=\"none\" stroke=\"C\" stroke-width=\"3\"/><path d=\"M22 47.7V27.7a8 8 0 0 1 16 0V47.7\" fill=\"none\" stroke=\"C\" stroke-width=\"3\"/><circle cx=\"30\" cy=\"30\" r=\"3.4\" fill=\"C\"/>"
+ },
+ "rules": [
+  "The name is always lockup 9.",
+  "The master symbol stands beside the name, or alone where the name cannot fit; never inside the word.",
+  "Gallery symbols carry the gallery colour; the name beside them stays white or black.",
+  "On dark grounds \"frika\" and the oculus may turn champagne.",
+  "Themed-room symbols are provisional (picked from the round 5 wall) until the founder chooses."
+ ]
+}

@@ -1,0 +1,364 @@
+{
+ "note": "Architecture, routes and exhibitions are configured here and kept separate from the engine. Angles are the ellipse's parametric angle in degrees: 0 = east (+x), 90 = south (+z, towards the visitor arriving), 270 = north. Lengths in metres.",
+ "environments": [
+  {
+   "id": "garden",
+   "label": {
+    "en": "Garden",
+    "fr": "Jardin"
+   },
+   "image": "assets/landing/garden.jpg",
+   "imageSmall": "assets/landing/garden-1200.jpg",
+   "size": [
+    1774,
+    887
+   ],
+   "focus": [
+    0.369,
+    0.589
+   ],
+   "threshold": {
+    "cx": 655,
+    "floorY": 622,
+    "rx": 450,
+    "ry": 200
+   },
+   "sun": [
+    0.045,
+    0.07
+   ],
+   "credit": {
+    "en": "Concept image supplied by the founder (AI-generated, 25 Nov 2026). Design reference and wallpaper; the paintings in it are not historical portraits.",
+    "fr": "Image de concept fournie par la fondatrice ou le fondateur (générée par IA, 25 nov. 2026). Référence de conception et fond d’écran ; les tableaux qu’on y voit ne sont pas des portraits historiques."
+   }
+  }
+ ],
+ "galleries": [
+  {
+   "id": "people",
+   "status": "built",
+   "title": {
+    "en": "Main Pavilion",
+    "fr": "Pavillon principal"
+   },
+   "theme": {
+    "en": "Welcome and orientation",
+    "fr": "Accueil et orientation"
+   },
+   "module": {
+    "plan": "ellipse",
+    "a": 18.0,
+    "b": 16.0,
+    "wallHeight": 8.4,
+    "roofRise": 4.2,
+    "oculus": 0.58,
+    "shell": 0.6,
+    "terrace": [1.04, 1.1, 1.2, 1.32],
+    "note": "The entrance hall (founder, 29 Nov 19:04): white, high, open to the sky. Four openings: the way in from the garden behind the visitor (90°), and, facing them, three gates: the park (270°, a view, no corridor), Gallery I on the left (216°) and the themed experiences on the right (324°).",
+    "arches": [
+     { "deg": 90, "width": 12.0, "height": 5.6, "role": "entrance" },
+     { "deg": 270, "width": 16.0, "height": 9.4, "role": "view", "name": "park",
+       "backdrop": { "image": "assets/env/park.webp", "hfov": 100, "horizon": 0.555, "radius": 150, "note": "The park seen through the middle gate: a picture supplied by the founder (29 Nov 20:12), shown as scenery on a curved screen beyond the terrace (Rights Register A-062)." } },
+     { "deg": 216, "width": 7.6, "height": 5.8, "role": "passage", "to": "gallery-1", "inscription": { "en": "General History of Africa", "fr": "Histoire générale de l’Afrique" },
+       "murals": { "left": "assets/corridors/forest-river.jpg", "right": "assets/corridors/forest-river.jpg" } },
+     { "deg": 324, "width": 7.6, "height": 5.8, "role": "passage", "to": "themes", "inscription": { "en": "Discover Africa in a different way", "fr": "Découvrir l’Afrique autrement" } }
+    ],
+    "artworkSize": [1.7, 2.25],
+    "artworkCentre": 1.86,
+    "archMargin": 1.4
+   },
+   "route": {
+    "inset": 3.9,
+    "eye": 1.62,
+    "glideAngle": 46,
+    "approach": 16, "walkIn": 9,
+    "focusDistance": 3.2,
+    "focusDistancePhone": 5.2
+   },
+   "artworks": [
+    "pavilion-welcome"
+   ]
+  },
+  {
+   "id": "gallery-1",
+   "status": "closed",
+   "title": { "en": "Gallery I", "fr": "Galerie I" },
+   "theme": { "en": "Africa’s initial history", "fr": "L’histoire initiale de l’Afrique" },
+   "module": { "plan": "ellipse", "a": 11, "b": 8.5, "wallHeight": 3.8, "roofRise": 2.2, "oculus": 0.5, "shell": 0.5,
+     "arches": [ { "deg": 90, "width": 8, "height": 4.4, "role": "entrance" }, { "deg": 270, "width": 8, "height": 4.4, "role": "passage", "to": "gallery-2", "length": 7.5 } ],
+     "artworkSize": [1.7, 2.25], "artworkCentre": 1.86, "archMargin": 1.2 },
+   "joins": { "gallery": "people", "arch": 2 },
+   "note": "Gallery I, after UNESCO General History of Africa vol. I (prehistory chapters). D-026: a closed room on the route, in preparation; the visitor passes through it on the way to Gallery III."
+  },
+  {
+   "id": "gallery-2",
+   "status": "closed",
+   "title": { "en": "Gallery II", "fr": "Galerie II" },
+   "theme": { "en": "Ancient civilisations of Africa", "fr": "Civilisations anciennes de l’Afrique" },
+   "module": { "plan": "ellipse", "a": 11, "b": 8.5, "wallHeight": 3.8, "roofRise": 2.2, "oculus": 0.5, "shell": 0.5,
+     "arches": [ { "deg": 90, "width": 8, "height": 4.4, "role": "entrance" }, { "deg": 270, "width": 8, "height": 4.4, "role": "passage", "to": "history", "length": 7.5 } ],
+     "artworkSize": [1.7, 2.25], "artworkCentre": 1.86, "archMargin": 1.2 },
+   "joins": { "gallery": "gallery-1", "arch": 1 },
+   "note": "Gallery II, after UNESCO General History of Africa vol. II. D-026: a closed room on the route, in preparation."
+  },
+  {
+   "id": "history",
+   "status": "gate",
+   "title": {
+    "en": "Gallery III",
+    "fr": "Galerie III"
+   },
+   "theme": {
+    "en": "Africa, 600–1100",
+    "fr": "Afrique, 600–1100"
+   },
+   "module": {
+    "plan": "ellipse",
+    "a": 18.0,
+    "b": 14.0,
+    "wallHeight": 3.8,
+    "roofRise": 2.6,
+    "oculus": 0.52,
+    "shell": 0.5,
+    "arches": [
+     {
+      "deg": 90,
+      "width": 8.0,
+      "height": 4.4,
+      "role": "entrance"
+     },
+     {
+      "deg": 270,
+      "width": 8.0,
+      "height": 4.4,
+      "role": "passage",
+      "to": "gate-2",
+      "length": 15,
+      "murals": { "left": "assets/corridors/niger-city.jpg", "right": "assets/corridors/swahili-coast.jpg" }
+     }
+    ],
+    "artworkSize": [
+     1.7,
+     2.25
+    ],
+    "artworkCentre": 1.86,
+    "archMargin": 1.2
+   },
+   "joins": {
+    "gallery": "gallery-2",
+    "arch": 1
+   },
+   "note": "Gallery III (was “Gate 1”) — after UNESCO General History of Africa vol. III. Reached from the Main Pavilion through Galleries I and II (D-026).",
+   "route": {
+    "inset": 3.6,
+    "eye": 1.62,
+    "glideAngle": 46,
+    "approach": 8.7,
+    "focusDistance": 3.0,
+    "focusDistancePhone": 4.6
+   },
+   "exhibit": {
+    "dir": "gates/gate-01-gha-iii",
+    "map": "assets/gates/gate-01/map.jpg",
+    "audio": "gates/gate-01-gha-iii/gate1-podcast.mp3?v=20261128",
+    "notes": "gates/gate-01-gha-iii/notes",
+    "cues": "gates/gate-01-gha-iii/audio/cues.json",
+    "atlasImg": "assets/gates/gate-01/atlas.jpg"
+   }
+  },
+  {
+   "id": "gate-2",
+   "status": "page",
+   "page": "gate2.html",
+   "module": { "plan": "ellipse", "a": 18, "b": 14, "wallHeight": 3.8, "roofRise": 2.6, "oculus": 0.52, "shell": 0.5, "terrace": [1.06, 1.15, 1.3, 1.55, 1.85],
+     "arches": [ { "deg": 90, "width": 8, "height": 4.4, "role": "passage", "to": "history", "length": 15, "murals": { "left": "assets/corridors/swahili-coast.jpg", "right": "assets/corridors/niger-city.jpg" } } ],
+     "artworkSize": [1.7, 2.25], "artworkCentre": 1.86, "archMargin": 1.2 },
+   "floorMap": { "image": "assets/gates/gate-01/map.jpg", "size": [22, 20.9] },
+   "title": {
+    "en": "Gallery IV",
+    "fr": "Galerie IV"
+   },
+   "theme": {
+    "en": "Africa, 1100–1600",
+    "fr": "Afrique, 1100-1600"
+   },
+   "joins": {
+    "gallery": "history",
+    "arch": 1
+   },
+   "note": "Gallery IV (was “Gate 2”), after UNESCO General History of Africa vol. IV. Its own page (gate2.html), reached through Gallery III's far passage: one room per page keeps phones fast. Journeys on the floor map first (D-020)."
+  },
+  {
+   "id": "gallery-5",
+   "status": "planned",
+   "title": { "en": "Gallery V", "fr": "Galerie V" },
+   "theme": { "en": "Africa, 1500–1800", "fr": "Afrique, 1500–1800" },
+   "note": "After UNESCO General History of Africa vol. V (D-026)."
+  },
+  {
+   "id": "gallery-6",
+   "status": "planned",
+   "title": { "en": "Gallery VI", "fr": "Galerie VI" },
+   "theme": { "en": "Africa, 1800–1880", "fr": "Afrique, 1800–1880" },
+   "note": "After UNESCO General History of Africa vol. VI (D-026)."
+  },
+  {
+   "id": "gallery-7",
+   "status": "planned",
+   "title": { "en": "Gallery VII", "fr": "Galerie VII" },
+   "theme": { "en": "Africa, 1880–1935", "fr": "Afrique, 1880–1935" },
+   "note": "After UNESCO General History of Africa vol. VII (D-026)."
+  },
+  {
+   "id": "gallery-8",
+   "status": "planned",
+   "title": { "en": "Gallery VIII", "fr": "Galerie VIII" },
+   "theme": { "en": "Africa since 1935", "fr": "L’Afrique depuis 1935" },
+   "note": "After UNESCO General History of Africa vol. VIII (D-026)."
+  },
+  {
+   "id": "themes",
+   "status": "closed",
+   "title": { "en": "Themed experiences", "fr": "Expériences thématiques" },
+   "theme": { "en": "Discover Africa in a different way", "fr": "Découvrir l’Afrique autrement" },
+   "link": { "page": "scale.html", "title": { "en": "Africa, to scale", "fr": "L’Afrique, à l’échelle" }, "kind": { "en": "Themed experience", "fr": "Expérience thématique" } },
+   "module": { "plan": "ellipse", "a": 11, "b": 8.5, "wallHeight": 3.8, "roofRise": 2.2, "oculus": 0.5, "shell": 0.5,
+     "arches": [ { "deg": 90, "width": 7, "height": 4.4, "role": "entrance" } ],
+     "artworkSize": [1.7, 2.25], "artworkCentre": 1.86, "archMargin": 1.2 },
+   "joins": { "gallery": "people", "arch": 3 },
+   "note": "Behind the Main Pavilion's right gate (founder, 29 Nov): a closed room, in preparation, until the themed rooms (nature, innovation, special exhibitions) are designed. Since 1 Dec the first themed room, Africa, to scale, has a page of its own (link): the right gate's sign and the list of rooms lead there."
+  },
+  {
+   "id": "nature",
+   "status": "planned",
+   "title": {
+    "en": "Nature and Landscapes",
+    "fr": "Nature et paysages"
+   },
+   "theme": {
+    "en": "Themed room",
+    "fr": "Salle thématique"
+   }
+  },
+  {
+   "id": "innovation",
+   "status": "planned",
+   "title": {
+    "en": "Innovation and Contemporary Africa",
+    "fr": "Innovation et Afrique contemporaine"
+   },
+   "theme": {
+    "en": "Themed room",
+    "fr": "Salle thématique"
+   }
+  },
+  {
+   "id": "special",
+   "status": "planned",
+   "title": {
+    "en": "Special Exhibitions",
+    "fr": "Expositions temporaires"
+   },
+   "theme": {
+    "en": "Themed room",
+    "fr": "Salle thématique"
+   }
+  }
+ ],
+ "light": {
+  "sunDirection": [
+   -0.38,
+   0.86,
+   0.34
+  ],
+  "sunColor": [
+   1.0,
+   0.97,
+   0.92
+  ],
+  "sunIntensity": 3.8,
+  "skyRadiance": [
+   0.84,
+   0.89,
+   0.97
+  ],
+  "skyGain": 5.9,
+  "entranceRadiance": [
+   1.0,
+   0.98,
+   0.95
+  ],
+  "passageRadiance": [
+   0.95,
+   0.96,
+   0.98
+  ],
+  "bounce": [
+   0.4,
+   0.4,
+   0.4
+  ],
+  "sunFromPanorama": true
+ },
+ "motion": {
+  "note": "Scroll-scrubbed glide. wheel/touch/mouse: metres of route per pixel of scroll or drag; omega: how tightly the camera chases the scroll target (higher = snappier); vmax m/s, amax m/s2; lead: how far the target may run ahead (m); turn limits in deg/s and deg/s2.",
+  "wheel": 0.0035,
+  "touch": 0.016,
+  "mouse": 0.01,
+  "keySpeed": 2.0,
+  "omega": 4.4,
+  "vmax": 2.5,
+  "amax": 4.5,
+  "lead": 1.2,
+  "browseSpeed": 2.2,
+  "browseAccel": 3.0,
+  "turnMax": 55,
+  "turnAccel": 140,
+  "turnOmega": 6.0,
+  "calibration": "Measured on the founder’s shutabug.com recording (24 Nov 2026): works sweep ~30 % of the screen width per second while walking, full speed in ~0.5 s, reversal ~0.5 s, ease-out ~1 s, painting zoom ~0.7 s.",
+  "choreo": {
+   "fovReveal": 8,
+   "fovNear": -3,
+   "pitchGlide": 2,
+   "pitchReveal": 6,
+   "omega": 4.2,
+   "pitchRate": 5,
+   "fovRate": 9,
+   "note": "Field of view in degrees around the base (58 desktop, 70 phone portrait). Reveal: entering a gallery / nearing a passage. Near: approaching a portrait. Rates cap how fast pitch (deg/s) and field of view (deg/s) may change.",
+   "selected": "From the 4 x 4 x 3 test matrix (docs/refinement-02/camera-matrix-*.png): walking 58 deg / 2 deg; arriving or near a passage 66 deg / 6 deg with the gaze opening towards the room or arch; at a portrait 55 deg aimed at the canvas centre. Tilts of 6 deg or more beside the wall make the canvases lean."
+  },
+  "assistDelay": 0.25,
+  "assistRange": 1.6,
+  "assistFace": 0.5,
+  "assistTau": 0.3,
+  "cruiseAngle": -22,
+  "cruisePitch": 5,
+  "cruiseSpeed": [
+   1.0,
+   2.0
+  ],
+  "cruiseTau": 0.55,
+  "cruiseFov": 12,
+  "cruiseNote": "While travelling faster than ~1-2 m/s the gaze opens 22 deg into the room (tilt 5 deg, +4 deg field of view) so the sky opening and ceiling stay present; slowing near a work restores the straight-on view. From the gaze x tilt matrix (docs/refinement-02/camera-matrix-gaze.png).",
+  "cruiseInset": 1.8
+ },
+ "environment": {
+  "image": "assets/env/panorama.webp",
+  "topDeg": 64.7,
+  "spanDeg": 120,
+  "note": "Founder's 360° panorama (2172 x 724 = 360° x 120°, horizon at row 390), kept at full width; the step between its ends is smoothed over 48 px. Seam turned east (a solid wall). The 3D sun is aimed at the painted sun (sunU, sunElevationDeg) so shadows and the picture agree.",
+  "seamAzimuthDeg": 0,
+  "sunU": 0.0806,
+  "sunElevationDeg": 35.7
+ },
+ "floor": "terrazzo+lines",
+ "wallStrips": {
+  "note": "One picture of each gallery's walls, unrolled from the room's centre, for the page that shows that gallery only as a shell. Drawn by tools/wall_strips.cjs; draw again when a wall changes. Rows from the top: one per gallery and language.",
+  "image": "assets/gates/wall-strips.webp",
+  "y0": 0,
+  "y1": 3.9,
+  "rowHeight": 128,
+  "rows": { "history": { "en": 0, "fr": 1 }, "gate-2": { "en": 2, "fr": 3 } },
+  "credits": { "history": "gates/gate-01-gha-iii/images.json", "gate-2": "gates/gate-02-gha-iv/walls/images.json" }
+ }
+}

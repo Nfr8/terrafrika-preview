@@ -1,0 +1,82 @@
+{
+ "title": "Gallery IV · Journeys of the Age: Africa, 1100 to 1600",
+ "hosts": {"A": "Ama", "D": "Daniel"},
+ "note": "Every line is tagged with the chapter and page of UNESCO General History of Africa vol. IV (full edition, ed. D. T. Niane, 1984) it rests on, as 'chapter, p. page'. Lines tagged '-' carry no fact. Hosts are synthetic voices (Kokoro-82M). The background sounds and music are synthesised for this podcast. No quotation is invented: the book is paraphrased throughout.",
+ "segments": [
+  {"id": "open", "title": "Opening", "ambience": "night", "lines": [
+   ["A", "Welcome back to Terrafrica. I'm Ama.", "-"],
+   ["D", "And I'm Daniel. As before, we are both synthetic voices, and everything we say rests on one book. This is Gallery IV of the museum: Africa from about 1100 to 1600.", "-"],
+   ["A", "Our guide is Volume Four of UNESCO's General History of Africa, edited by the Guinean historian Djibril Tamsir Niane and published in 1984.", "1, p. 1"],
+   ["D", "Niane opens with a warning. Where a people left no written records, that does not mean they had no history. Much of this story comes from oral tradition and from archaeology, not only from books.", "1, p. 1"],
+   ["A", "He sees three big movements in these centuries: Islam spreading, trade growing on every side, and kingdoms and empires rising across the continent. Let's follow them.", "1, pp. 1–5"]
+  ]},
+  {"id": "sahara", "title": "A desert crossed like a sea", "ambience": "desert", "lines": [
+   ["D", "Start with the Sahara. The book compares it to a sea with shores. Caravans of six thousand, sometimes twelve thousand camels crossed it.", "25, p. 615; 1, p. 3"],
+   ["A", "And the crossing took at least two months by camel. In the thirteen-fifties, Ibn Battuta went from Sijilmasa in Morocco, through the salt mines of Teghazza, to Walata, and on to the capital of Mali.", "25, pp. 615–616"],
+   ["D", "With guides from the Messufa, a desert people. Ten days out of Walata, his caravan paid a Messufa rider a hundred mithqal of gold to ride ahead, so that water would be sent out to meet it. If the rider failed, the caravan could die of thirst.", "25, p. 616"],
+   ["A", "What did they carry south? Salt, above all. A load of Teghazza salt cost eight to ten mithqal at Walata, and up to forty at the capital of Mali.", "25, pp. 617–618"],
+   ["D", "And people paid with shells. Cowries from the Maldives, in the Indian Ocean, were money in Mali. Ibn Battuta saw eleven hundred and fifty of them sold for one gold dinar.", "1, p. 8"]
+  ]},
+  {"id": "mali", "title": "Sundiata and the making of Mali", "ambience": "savanna", "lines": [
+   ["A", "Mali begins with a battle. In 1235, at Kirina, Sundiata defeated Sumanguru, the king of Soso.", "1, p. 7"],
+   ["D", "And notice how we know this. Niane says it was the study of oral tradition that brought to light the whole Soso chapter, between the fall of Ghana and the rise of Mali.", "1, p. 7"],
+   ["A", "The tradition is still alive. Every seven years, the Diabate griots re-roof the Kamablon, a sacred hut at Kangaba, and recite the epic of Sundiata.", "6, pp. 127, 146"],
+   ["D", "And the alliances Sundiata is said to have founded still shape how people greet each other. A Traore and a Diop, a Conde and a Ndiaye, treat each other as kin, with joking and teasing.", "6, p. 134 n. 43"],
+   ["A", "That is tradition, not a written record. The museum marks the difference on every stop of the journeys.", "-"]
+  ]},
+  {"id": "musa", "title": "Mansa Musa's gold", "ambience": "court", "lines": [
+   ["D", "Then the most famous journey of all. On his pilgrimage to Mecca in 1324, Mansa Musa passed through Cairo, and spent and gave away so much gold that its price there stayed low for a long time.", "6, p. 148; 15, p. 382"],
+   ["A", "Back home he paid his architect twelve thousand mithqal of gold for an audience hall at Niani: a square room under a dome, plastered and painted. Built of earth, it was worn down by rain to rubble.", "6, pp. 149–150"],
+   ["D", "In Cairo he also told a story. A king of Mali before him, he said, sent two hundred ships into the Atlantic. Only one came back. So the king set out himself with two thousand ships, and was never seen again.", "26, pp. 664–666"],
+   ["A", "That is Musa's account, reported by the Egyptian writer al-Umari. What it means is still debated. The book does not claim that anyone crossed the ocean.", "26, pp. 664–666"],
+   ["D", "Europe heard of the gold too. A generation later, an atlas made in Majorca showed the king of Mali holding a nugget of gold. You can see him on the wall of this gallery.", "25, p. 617"]
+  ]},
+  {"id": "niger", "title": "Songhay, Timbuktu and the Niger", "ambience": "river", "lines": [
+   ["A", "Along the Niger, power moved east, to the Songhay of Gao. In 1496 and 1497, Askiya Muhammad went to Mecca with eight hundred horsemen, and came back as caliph of the Sudan.", "8, p. 194"],
+   ["D", "In the sixteenth century, Timbuktu had about a hundred and eighty Koranic schools.", "8, p. 209"],
+   ["A", "And a gravestone at Gao names a woman, Hawa, daughter of Muhammad, who died in 1140. A single stone, and a person comes back into history.", "8, p. 190"],
+   ["D", "Mali itself declined slowly. In 1599 its ruler lost a battle near Jenne. The book tells that the men who beat him still bared their heads and saluted him as sultan.", "7, p. 184"]
+  ]},
+  {"id": "chad", "title": "Lake Chad and the Hausa cities", "ambience": "lake", "lines": [
+   ["D", "East of the Niger lay Kanem, around Lake Chad. In 1268 its ruler sent a giraffe to the sultan of Tunis, where it caused a sensation.", "10, p. 250 n. 33"],
+   ["A", "Kanem's king Dunama Dibbalemi is said to have had forty-one thousand horses. Yet another writer says Kanem's horses were particularly small. The book gives both.", "10, p. 251"],
+   ["D", "The kings even kept a fleet on the lake, sailing from an arsenal on the shore.", "10, p. 253"],
+   ["A", "Further west, the Hausa cities. Muhammad Rumfa of Kano founded the Kurmi market. And Amina of Zazzau is remembered as a warrior and a builder of walls.", "11, pp. 272–275"],
+   ["D", "The book insists on one point: Amina was a princess, never a queen.", "11, p. 275"]
+  ]},
+  {"id": "forest", "title": "Forest kingdoms and bronze", "ambience": "forest", "lines": [
+   ["A", "Now south, towards the forest. The book says the forest was a filter, not a barrier. Kola nuts, which spoil easily, were already reaching North Africa in the twelfth century.", "25, p. 625; 12, p. 304"],
+   ["D", "In Benin, Ewuare rebuilt the city, named it Edo, and built a great wall that archaeologists have since dug into.", "14, pp. 352–354"],
+   ["A", "And at Igbo-Ukwu, in eastern Nigeria, about eight hundred bronzes came to light. Some dates make them ninth century, older than Ife or Benin. The book treats that as a puzzle still to be solved.", "14, pp. 361–362"],
+   ["D", "On the coast of what is now Sierra Leone, Bulom carvers made ivory salt cellars and spoons to Portuguese order, showing Portuguese ships and soldiers through African eyes.", "12, p. 310"]
+  ]},
+  {"id": "nile", "title": "The Nile and the Ethiopian highlands", "ambience": "highland", "lines": [
+   ["A", "On the Nile, Christian Nubia was fading. In 1317 the old royal cathedral of Dongola was opened as a mosque. An Arabic tablet records the day: the twenty-ninth of May.", "16, p. 404"],
+   ["D", "In Ethiopia, the Solomonid kings kept their princes on Mount Geshen, the mountain of the kings. Shut away from politics, many became poets and composers of church music.", "17, pp. 433–434"],
+   ["A", "And the king's court never stood still. The royal camp moved across the country, as big as a town, with merchants, priests, soldiers and petitioners.", "17, p. 437"],
+   ["D", "Zera-Yakob once held an Egyptian sultan's envoy for four years. In Cairo, the sultan answered by having the patriarch of Alexandria beaten.", "17, pp. 451–452"]
+  ]},
+  {"id": "coast", "title": "The Swahili coast and the Indian Ocean", "ambience": "sea", "lines": [
+   ["D", "Then the ocean. Along the east coast, Swahili towns traded across the Indian Ocean. Ibn Battuta called Kilwa one of the most beautiful towns in the world.", "18, p. 455; 26, p. 658"],
+   ["A", "Kilwa's chronicle tells that the island was bought for a length of cloth as long as its coastline. That is the chronicle's story, not established fact.", "18, p. 465"],
+   ["D", "What is certain is in the buildings. Builders set Chinese and Persian porcelain bowls into the domes and vaults. And the palace of Husuni Kubwa, with its pool, has no parallel on the coast.", "18, p. 471"],
+   ["A", "China came too. Zheng He's fleet reached Malindi, and a giraffe was taken to Peking in 1415.", "26, p. 658"],
+   ["D", "And Madagascar joined it all: rice-growing from Indonesia, zebu cattle and yams from Africa, and scribes who wrote Malagasy in Arabic script, the sorabe.", "24, pp. 599, 609"]
+  ]},
+  {"id": "south", "title": "Stone and metal in the south", "ambience": "stone", "lines": [
+   ["A", "Inland, on the Zimbabwe plateau, the Great Enclosure. Its outer wall averages seven point three metres high and five and a half metres thick at the base, built of granite that splits naturally into slabs.", "21, pp. 540–542"],
+   ["D", "A coin of a Kilwa sultan turned up there, hundreds of kilometres from the sea.", "21, p. 534 n. 10"],
+   ["A", "For a long time, colonial writers claimed that Africans could not have built it. The book rejects that firmly: the Shona built Great Zimbabwe.", "1, pp. 9–11; 27, p. 678"],
+   ["D", "It also records a loss. Early in the twentieth century, a British company called Rhodesian Ancient Ruins pillaged royal tombs of this civilisation.", "27, p. 677"],
+   ["A", "Across central Africa, chiefs carried iron double bells that could imitate the tones of speech. Messengers used them like talking drums.", "22, pp. 561–562; 25, p. 630"]
+  ]},
+  {"id": "close", "title": "A turning point", "ambience": "night", "lines": [
+   ["D", "The book ends at a turning point. Gunpowder, the compass and the caravel gave Europe the seas, and American silver and gold soon outweighed the gold of Africa.", "27, p. 673"],
+   ["A", "But Niane's conclusion is that these five centuries belong to Africa's own history: kingdoms, cities and trade built by Africans, connected in every direction.", "27, pp. 673, 678; 25, p. 614"],
+   ["D", "In this room, fourteen journeys are drawn on the floor. Each stop says whether it rests on a written source, tradition, archaeology, or debate.", "-"],
+   ["A", "The walls hold twenty plates from the book, the atlas, and eleven written portraits. Thank you for listening.", "-"],
+   ["D", "Ama and Daniel are synthetic voices. The sounds and music you heard were made for this podcast. Our source was the UNESCO General History of Africa, Volume Four.", "-"]
+  ]}
+ ],
+ "pronunciation": {"mithqal": "mithkal", "Teghazza": "Teh-GAZ-za", "Messufa": "Mes-SOO-fa", "Sijilmasa": "Si-jil-MAH-sa", "Sumanguru": "Soo-man-GOO-roo", "Kamablon": "Kah-MAH-blon", "Diabate": "Jah-BAH-tay", "Askiya": "AS-kee-ya", "Dibbalemi": "Dib-ba-LEH-mi", "Kanem": "KAH-nem", "Ewuare": "Eh-WOO-ah-ray", "Igbo-Ukwu": "EEG-bo OOK-woo", "Bulom": "BOO-lom", "Geshen": "GEH-shen", "Zera-Yakob": "ZEH-ra YAH-kob", "Husuni Kubwa": "Hoo-SOO-nee KOOB-wa", "Zheng He": "Jung Huh", "Malindi": "Ma-LIN-dee", "sorabe": "so-RAH-bay", "Rumfa": "ROOM-fa", "Zazzau": "Zaz-ZOW"}
+}

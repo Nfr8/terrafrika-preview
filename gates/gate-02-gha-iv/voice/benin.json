@@ -1,0 +1,26 @@
+{
+ "en": {
+  "benin--intro": 27.59,
+  "benin--before": 21.94,
+  "benin--struggle": 18.29,
+  "benin--usurper": 27.08,
+  "benin--edo": 24.56,
+  "benin--dig": 30.55,
+  "benin--palace": 27.48,
+  "benin--rule": 24.5,
+  "benin--wars": 29.02,
+  "benin--itsekiri": 25.86
+ },
+ "fr": {
+  "benin--intro": 27.66,
+  "benin--before": 21.59,
+  "benin--struggle": 19.12,
+  "benin--usurper": 25.61,
+  "benin--edo": 24.11,
+  "benin--dig": 26.82,
+  "benin--palace": 25.03,
+  "benin--rule": 22.45,
+  "benin--wars": 26.01,
+  "benin--itsekiri": 24.99
+ }
+}

@@ -1,0 +1,4002 @@
+{
+ "note": "Journeys drawn on the floor map of Gate 2. Every beat paraphrases UNESCO General History of Africa vol. IV (ed. D. T. Niane, 1984) with its book page; no invented scene or quotation. 'kind' is the evidence the beat rests on: written, tradition, archaeology or debated. Positions are approximate. The way between named places is not recorded in the book: the line only joins them, and the page says so.",
+ "map": {
+  "image": "assets/gates/gate-01/map.jpg",
+  "lon": [
+   -20,
+   60
+  ],
+  "lat": [
+   -36,
+   40
+  ],
+  "size": [
+   22,
+   20.9
+  ],
+  "credit": {
+   "en": "Floor map: Terrafrika, on NASA Earth Observatory Blue Marble colour and Natural Earth relief and coasts (public domain). No modern borders. Positions approximate.",
+   "fr": "Carte au sol : Terrafrika, sur les couleurs Blue Marble de la NASA Earth Observatory et le relief et les côtes de Natural Earth (domaine public). Sans frontières modernes. Positions approximatives."
+  }
+ },
+ "kinds": {
+  "written": {
+   "en": "Written source",
+   "fr": "Source écrite"
+  },
+  "tradition": {
+   "en": "Tradition",
+   "fr": "Tradition"
+  },
+  "archaeology": {
+   "en": "Archaeology",
+   "fr": "Archéologie"
+  },
+  "debated": {
+   "en": "Debated",
+   "fr": "Débattu"
+  }
+ },
+ "journeys": [
+  {
+   "id": "mansa-musa",
+   "title": {
+    "en": "The pilgrimage of Mansa Musa",
+    "fr": "Le pèlerinage de Mansa Musa"
+   },
+   "dates": {
+    "en": "1324–5",
+    "fr": "1324-1325"
+   },
+   "intro": {
+    "en": "Mansa Musa, emperor of Mali, travelled from his capital to Mecca and back. The book dates the pilgrimage to 1325 in one chapter and to 1324 in another. The points of light stand for his caravan; no one is pictured.",
+    "fr": "Mansa Musa, empereur du Mali, se rendit de sa capitale à La Mecque, puis revint. Le livre date le pèlerinage de 1325 dans un chapitre et de 1324 dans un autre. Les points de lumière figurent sa caravane ; personne n’est représenté."
+   },
+   "route": {
+    "en": "The book names the places but not the road between them. The dotted line only joins them.",
+    "fr": "Le livre nomme les lieux, mais pas la route qui les relie. Le pointillé ne fait que les joindre."
+   },
+   "stops": [
+    {
+     "id": "niani-out",
+     "place": {
+      "en": "Niani",
+      "fr": "Niani"
+     },
+     "ll": [
+      -8.38,
+      11.37
+     ],
+     "kind": "written",
+     "head": {
+      "en": "Setting out",
+      "fr": "Le départ"
+     },
+     "text": {
+      "en": "Musa prepared his pilgrimage with care. As custom required, he raised special contributions from every trading town and province, then left his capital, Niani, with a vast following. His general Saran Mandian had already brought the Saharan nomads to submit, which made the journey safer.",
+      "fr": "Musa prépara son pèlerinage avec soin. Selon la coutume, il leva des contributions spéciales sur chaque ville marchande et chaque province, puis quitta sa capitale, Niani, avec une suite immense. Son général Saran Mandian avait déjà soumis les nomades du Sahara, ce qui rendait le voyage plus sûr."
+     },
+     "src": {
+      "en": "D. T. Niane, ch. 6, p. 149",
+      "fr": "D. T. Niane, chap. 6, p. 149"
+     }
+    },
+    {
+     "id": "timbuktu-out",
+     "place": {
+      "en": "Timbuktu",
+      "fr": "Tombouctou"
+     },
+     "ll": [
+      -3.0,
+      16.77
+     ],
+     "side": "left",
+     "kind": "tradition",
+     "head": {
+      "en": "A caravan without end",
+      "fr": "Une caravane sans fin"
+     },
+     "text": {
+      "en": "Early in the 16th century the Timbuktu scholar Mahmud Ka'ti recorded a written tradition: the head of the caravan had already reached Timbuktu while the emperor was still in his palace.",
+      "fr": "Au début du XVIe siècle, le lettré de Tombouctou Mahmud Ka’ti consigna une tradition écrite : la tête de la caravane était déjà à Tombouctou alors que l’empereur se trouvait encore dans son palais."
+     },
+     "src": {
+      "en": "Mahmud Ka'ti, as reported by D. T. Niane, ch. 6, p. 149",
+      "fr": "Mahmud Ka’ti, cité par D. T. Niane, chap. 6, p. 149"
+     }
+    },
+    {
+     "id": "sahara",
+     "place": {
+      "en": "Across the Sahara",
+      "fr": "À travers le Sahara"
+     },
+     "ll": [
+      12.0,
+      24.5
+     ],
+     "kind": "debated",
+     "marker": false,
+     "head": {
+      "en": "How many?",
+      "fr": "Combien ?"
+     },
+     "text": {
+      "en": "Arab writers spoke of 60,000 porters and 500 servants decked in gold, each carrying a golden staff. The book's author thinks these figures are probably exaggerated. They show how great Mali's power seemed to others.",
+      "fr": "Des auteurs arabes parlent de 60 000 porteurs et de 500 serviteurs parés d’or, chacun portant un bâton d’or. L’auteur du livre juge ces chiffres probablement exagérés. Ils montrent combien la puissance du Mali impressionnait."
+     },
+     "src": {
+      "en": "D. T. Niane, ch. 6, p. 149 and n. 62 (figures after M. Delafosse, 1913)",
+      "fr": "D. T. Niane, chap. 6, p. 149 et n. 62 (chiffres d’après M. Delafosse, 1913)"
+     },
+     "label": {
+      "en": "Sahara",
+      "fr": "Sahara"
+     }
+    },
+    {
+     "id": "cairo-gold",
+     "place": {
+      "en": "Cairo",
+      "fr": "Le Caire"
+     },
+     "ll": [
+      31.24,
+      30.04
+     ],
+     "kind": "written",
+     "head": {
+      "en": "Gold in Cairo",
+      "fr": "L’or au Caire"
+     },
+     "text": {
+      "en": "Cairo received him with the honours due to a great sultan. He gave away so much gold that the market for gold there stayed depressed for a long time. Ordinary Cairenes remembered the gold above all.",
+      "fr": "Le Caire le reçut avec les honneurs dus à un grand sultan. Il distribua tant d’or que le marché de l’or y resta déprimé pendant longtemps. Le petit peuple du Caire en retint surtout l’or."
+     },
+     "src": {
+      "en": "D. T. Niane, ch. 6, pp. 148–9; J. C. Garcin, ch. 15, p. 382",
+      "fr": "D. T. Niane, chap. 6, p. 148-149 ; J. C. Garcin, chap. 15, p. 382"
+     }
+    },
+    {
+     "id": "cairo-told",
+     "place": {
+      "en": "Cairo",
+      "fr": "Le Caire"
+     },
+     "ll": [
+      31.24,
+      30.04
+     ],
+     "kind": "written",
+     "marker": false,
+     "head": {
+      "en": "What he told Cairo",
+      "fr": "Ce qu’il raconta au Caire"
+     },
+     "text": {
+      "en": "To the official who looked after the pilgrims, Musa described his empire, not without some exaggeration. He claimed the sole right to gold. His colours were yellow on red. Copper from his mine at Takedda, he said, sold in the south for two-thirds of its weight in gold.",
+      "fr": "Au fonctionnaire chargé des pèlerins, Musa décrivit son empire, non sans quelque exagération. Il revendiquait seul le droit sur l’or. Ses couleurs étaient le jaune sur fond rouge. Le cuivre de sa mine de Takedda, disait-il, se vendait au sud contre les deux tiers de son poids en or."
+     },
+     "src": {
+      "en": "Ibn Amir Hajib, reported by al-'Umari; D. T. Niane, ch. 6, p. 150",
+      "fr": "Ibn Amir Hajib, rapporté par al-‘Umari ; D. T. Niane, chap. 6, p. 150"
+     }
+    },
+    {
+     "id": "mecca",
+     "place": {
+      "en": "Mecca",
+      "fr": "La Mecque"
+     },
+     "ll": [
+      39.83,
+      21.42
+     ],
+     "kind": "tradition",
+     "head": {
+      "en": "Houses for pilgrims",
+      "fr": "Des maisons pour les pèlerins"
+     },
+     "text": {
+      "en": "Oral tradition says Musa bought land and houses in Cairo and Mecca to lodge pilgrims from the Sudan. The book stresses something larger: he built lasting trade and cultural ties with the lands he crossed.",
+      "fr": "La tradition orale rapporte que Musa acheta des terres et des maisons au Caire et à La Mecque pour loger les pèlerins du Soudan. Le livre souligne un fait plus large : il noua des liens commerciaux et culturels durables avec les pays traversés."
+     },
+     "src": {
+      "en": "D. T. Niane, ch. 6, p. 149",
+      "fr": "D. T. Niane, chap. 6, p. 149"
+     }
+    },
+    {
+     "id": "gao",
+     "place": {
+      "en": "Gao",
+      "fr": "Gao"
+     },
+     "ll": [
+      -0.04,
+      16.27
+     ],
+     "side": "right",
+     "kind": "written",
+     "head": {
+      "en": "An architect comes home",
+      "fr": "Un architecte au retour"
+     },
+     "text": {
+      "en": "Musa returned with a famous architect, Ishak al-Tuedjin. At Gao he built the great mosque, of which only some foundations and part of the mihrab survive.",
+      "fr": "Musa revint avec un architecte célèbre, Ishak al-Tuedjin. À Gao, celui-ci bâtit la grande mosquée, dont il ne subsiste que quelques fondations et une partie du mihrab."
+     },
+     "src": {
+      "en": "D. T. Niane, ch. 6, p. 149",
+      "fr": "D. T. Niane, chap. 6, p. 149"
+     }
+    },
+    {
+     "id": "timbuktu-back",
+     "place": {
+      "en": "Timbuktu",
+      "fr": "Tombouctou"
+     },
+     "ll": [
+      -3.0,
+      16.77
+     ],
+     "kind": "written",
+     "head": {
+      "en": "A mosque and a palace",
+      "fr": "Une mosquée et un palais"
+     },
+     "text": {
+      "en": "In Timbuktu the architect built another great mosque, the djinguereber, and a royal palace, the madugu.",
+      "fr": "À Tombouctou, l’architecte bâtit une autre grande mosquée, le djinguereber, et un palais royal, le madugu."
+     },
+     "src": {
+      "en": "D. T. Niane, ch. 6, p. 149",
+      "fr": "D. T. Niane, chap. 6, p. 149"
+     }
+    },
+    {
+     "id": "niani-hall",
+     "place": {
+      "en": "Niani",
+      "fr": "Niani"
+     },
+     "ll": [
+      -8.38,
+      11.37
+     ],
+     "kind": "written",
+     "head": {
+      "en": "The audience hall",
+      "fr": "La salle d’audience"
+     },
+     "text": {
+      "en": "His finest work, Ibn Khaldun reports, was an audience hall at Niani: a square room under a dome, plastered and painted with arabesques. The mansa gave him 12,000 mithqals of gold dust. Built of earth, it was worn away by years of rain and the destructions of Niani, until only clay and rubble were left.",
+      "fr": "Son chef-d’œuvre, selon Ibn Khaldun, fut une salle d’audience à Niani : une pièce carrée sous une coupole, enduite et peinte d’arabesques. Le mansa lui donna 12 000 mithqals de poudre d’or. Bâtie en terre, elle fut usée par les pluies et les destructions de Niani, jusqu’à n’être plus qu’argile et gravats."
+     },
+     "src": {
+      "en": "Ibn Khaldun, reported by D. T. Niane, ch. 6, pp. 149–50",
+      "fr": "Ibn Khaldun, cité par D. T. Niane, chap. 6, p. 149-150"
+     }
+    },
+    {
+     "id": "atlantic",
+     "place": {
+      "en": "The ocean, westward",
+      "fr": "L’océan, vers l’ouest"
+     },
+     "ll": [
+      -17.5,
+      12.6
+     ],
+     "kind": "debated",
+     "fleet": [
+      [
+       -17.5,
+       12.6
+      ],
+      [
+       -20.5,
+       12.0
+      ]
+     ],
+     "head": {
+      "en": "Where the record stops",
+      "fr": "Là où s’arrêtent les sources"
+     },
+     "text": {
+      "en": "In Cairo, Musa also said that his predecessor would not accept that the ocean could not be crossed. After 200 ships failed to come back, the king sailed himself with 2,000 more and never returned. What became of the fleet, and how far Musa should be believed, are still open questions. The idea that it reached America is unproved.",
+      "fr": "Au Caire, Musa raconta aussi que son prédécesseur refusait d’admettre qu’on ne pouvait traverser l’océan. Après 200 navires qui ne revinrent pas, le roi partit lui-même avec 2 000 autres et ne revint jamais. Le sort de la flotte, et la confiance à accorder à Musa, restent des questions ouvertes. L’idée qu’elle ait atteint l’Amérique n’est pas prouvée."
+     },
+     "src": {
+      "en": "al-'Umari, reported by D. T. Niane, ch. 6, pp. 150–1 and nn. 67–9; J. Devisse, ch. 26, pp. 664–6",
+      "fr": "al-‘Umari, cité par D. T. Niane, chap. 6, p. 150-151 et n. 67-69 ; J. Devisse, chap. 26, p. 664-666"
+     },
+     "label": {
+      "en": "The ocean",
+      "fr": "L’océan"
+     }
+    },
+    {
+     "id": "map-1375",
+     "place": {
+      "en": "Majorca, 1375",
+      "fr": "Majorque, 1375"
+     },
+     "ll": [
+      2.65,
+      39.57
+     ],
+     "kind": "written",
+     "overview": true,
+     "head": {
+      "en": "Mali on the map of the world",
+      "fr": "Le Mali sur la carte du monde"
+     },
+     "text": {
+      "en": "The pilgrimage made Mali famous. Egypt, the Maghrib, Portugal and the merchant cities of Italy took a growing interest in it. By 1375, mapmakers working in Majorca showed the king of Mali holding a nugget of gold.",
+      "fr": "Le pèlerinage rendit le Mali célèbre. L’Égypte, le Maghreb, le Portugal et les villes marchandes d’Italie s’y intéressèrent de plus en plus. Dès 1375, des cartographes de Majorque représentaient le roi du Mali tenant une pépite d’or."
+     },
+     "src": {
+      "en": "D. T. Niane, ch. 6, p. 148 and n. 62; ch. 25, p. 617",
+      "fr": "D. T. Niane, chap. 6, p. 148 et n. 62 ; chap. 25, p. 617"
+     }
+    }
+   ]
+  },
+  {
+   "id": "atlantic",
+   "zoom": 0.75,
+   "title": {
+    "en": "The fleets that sailed west",
+    "fr": "Les flottes parties vers l’ouest"
+   },
+   "dates": {
+    "en": "before c. 1312",
+    "fr": "avant 1312 environ"
+   },
+   "intro": {
+    "en": "In Cairo, Mansa Musa told an official how his predecessor had tried to cross the ocean. The account survives only through the Arab writer al-'Umari. No other source, and no archaeology, tells us more. What happened to the fleets is one of the great open questions of the period.",
+    "fr": "Au Caire, Mansa Musa raconta à un fonctionnaire comment son prédécesseur avait tenté de traverser l’océan. Le récit ne nous est parvenu que par l’auteur arabe al-Umari. Aucune autre source, aucune fouille n’en dit davantage. Le sort des flottes est l’une des grandes questions ouvertes de la période."
+   },
+   "route": {
+    "en": "The book does not say where the fleets set out; the coastal point is only a place to start. The lights go beyond the edge of the map, where the record stops.",
+    "fr": "Le livre ne dit pas d’où partirent les flottes ; le point sur la côte n’est qu’un point de départ. Les lumières passent au-delà du bord de la carte, là où s’arrêtent les sources."
+   },
+   "stops": [
+    {
+     "id": "told",
+     "place": {
+      "en": "Cairo",
+      "fr": "Le Caire"
+     },
+     "ll": [
+      31.24,
+      30.04
+     ],
+     "kind": "written",
+     "offroute": true,
+     "head": {
+      "en": "A story told in Cairo",
+      "fr": "Un récit fait au Caire"
+     },
+     "text": {
+      "en": "Al-'Umari reports Musa's account. His predecessor on the throne of Mali did not believe the ocean could not be crossed; he longed to reach the other side. He fitted out 200 vessels filled with men, and as many again with gold, water and food for several years, and ordered them not to return before reaching the other side, or running out of food and water.",
+      "fr": "Al-Umari rapporte le récit de Musa. Son prédécesseur sur le trône du Mali ne croyait pas que l’océan fût infranchissable ; il désirait passionnément en atteindre l’autre rive. Il équipa 200 navires remplis d’hommes, et autant d’autres chargés d’or, d’eau et de vivres pour plusieurs années, avec l’ordre de ne revenir qu’une fois l’autre rive atteinte, ou les vivres et l’eau épuisés."
+     },
+     "src": {
+      "en": "al-'Umari, reported by J. Devisse with S. Labib, ch. 26, p. 664",
+      "fr": "al-'Umari, cité par J. Devisse avec S. Labib, chap. 26, p. 664"
+     }
+    },
+    {
+     "id": "one",
+     "place": {
+      "en": "The Atlantic coast",
+      "fr": "La côte atlantique"
+     },
+     "label": {
+      "en": "The coast",
+      "fr": "La côte"
+     },
+     "ll": [
+      -16.6,
+      13.4
+     ],
+     "kind": "written",
+     "fleet": [
+      [
+       -16.6,
+       13.4
+      ],
+      [
+       -31.0,
+       12.6
+      ]
+     ],
+     "head": {
+      "en": "One ship comes back",
+      "fr": "Un seul navire revient"
+     },
+     "text": {
+      "en": "Time passed and none returned. At last a single vessel came back. Its master said they had sailed a long time until a river with a violent current appeared in the middle of the sea. His was the last ship; the others sailed on into it and were not seen again. He turned back.",
+      "fr": "Le temps passa, et aucun ne revint. Enfin un seul navire rentra. Son capitaine raconta qu’ils avaient longtemps navigué, jusqu’à ce qu’apparaisse au milieu de la mer un fleuve au courant violent. Son navire était le dernier ; les autres y entrèrent et on ne les revit plus. Lui fit demi-tour."
+     },
+     "counter": {
+      "label": {
+       "en": "Sailed · returned",
+       "fr": "Partis · revenu"
+      },
+      "value": {
+       "en": "200 · 1",
+       "fr": "200 · 1"
+      }
+     },
+     "src": {
+      "en": "al-'Umari, reported by J. Devisse with S. Labib, ch. 26, pp. 664–5",
+      "fr": "al-'Umari, cité par J. Devisse avec S. Labib, chap. 26, p. 664-5"
+     }
+    },
+    {
+     "id": "two",
+     "place": {
+      "en": "The Atlantic coast",
+      "fr": "La côte atlantique"
+     },
+     "ll": [
+      -16.6,
+      13.4
+     ],
+     "kind": "written",
+     "fleet": [
+      [
+       -16.6,
+       13.4
+      ],
+      [
+       -31.0,
+       12.6
+      ]
+     ],
+     "head": {
+      "en": "The king sails himself",
+      "fr": "Le roi part lui-même"
+     },
+     "text": {
+      "en": "The king rejected the master's explanation. He ordered 2,000 vessels to be fitted out, 1,000 for himself and his men and 1,000 for food and water. He made Musa his deputy, embarked with his companions and sailed away. 'That was the last we saw of them,' Musa said.",
+      "fr": "Le roi rejeta l’explication du capitaine. Il fit équiper 2 000 navires, 1 000 pour lui et ses hommes, 1 000 pour les vivres et l’eau. Il fit de Musa son lieutenant, embarqua avec ses compagnons et partit. « Ce fut la dernière fois que nous les vîmes », dit Musa."
+     },
+     "counter": {
+      "label": {
+       "en": "The second fleet",
+       "fr": "La seconde flotte"
+      },
+      "value": {
+       "en": "2,000 vessels",
+       "fr": "2 000 navires"
+      }
+     },
+     "src": {
+      "en": "al-'Umari, reported by J. Devisse with S. Labib, ch. 26, p. 665",
+      "fr": "al-'Umari, cité par J. Devisse avec S. Labib, chap. 26, p. 665"
+     }
+    },
+    {
+     "id": "which",
+     "place": {
+      "en": "Mali",
+      "fr": "Mali"
+     },
+     "ll": [
+      -8.38,
+      11.38
+     ],
+     "kind": "debated",
+     "head": {
+      "en": "Which king?",
+      "fr": "Quel roi ?"
+     },
+     "text": {
+      "en": "Al-'Umari does not name him. In one chapter the book calls him Mansa Abu Bakr, Musa's predecessor. In another, the list of reigns it reproduces from Delafosse puts a different king, Muhammad, just before Musa. The name of the king who sailed is not settled.",
+      "fr": "Al-Umari ne le nomme pas. Dans un chapitre, le livre l’appelle Mansa Abu Bakr, prédécesseur de Musa. Dans un autre, la liste des règnes qu’il reprend de Delafosse place un autre roi, Muhammad, juste avant Musa. Le nom du roi navigateur n’est pas établi."
+     },
+     "src": {
+      "en": "M. Ly-Tall, ch. 7, p. 174; D. T. Niane, ch. 6, p. 148",
+      "fr": "M. Ly-Tall, chap. 7, p. 174 ; D. T. Niane, chap. 6, p. 148"
+     }
+    },
+    {
+     "id": "america",
+     "place": {
+      "en": "Beyond the map",
+      "fr": "Au-delà de la carte"
+     },
+     "label": {
+      "en": "The ocean",
+      "fr": "L’océan"
+     },
+     "ll": [
+      -19.0,
+      12.0
+     ],
+     "kind": "debated",
+     "fleet": [
+      [
+       -16.6,
+       13.4
+      ],
+      [
+       -31.0,
+       12.6
+      ]
+     ],
+     "head": {
+      "en": "Did they reach America?",
+      "fr": "Ont-ils atteint l’Amérique ?"
+     },
+     "text": {
+      "en": "Some writers have seen in this account a discovery of America by Mali sailors before Columbus; Van Sertima even found Mande elements in Mexican cultures. The book calls the theory enticing but unproved. Raymond Mauny argued that the ships of the time made such a voyage impossible, and that it left no known trace. J. Devisse answers that Africans had long sailed their coasts, and that the venture deserves to be taken seriously, even a small landing in South America; its economic consequences, he adds, were none.",
+      "fr": "Certains auteurs ont vu dans ce récit une découverte de l’Amérique par des marins du Mali avant Colomb ; Van Sertima a même cru trouver des éléments mandingues dans des cultures du Mexique. Le livre juge la théorie séduisante mais non prouvée. Raymond Mauny soutenait que les navires de l’époque rendaient un tel voyage impossible, et qu’il ne laissa aucune trace connue. J. Devisse répond que les Africains naviguaient depuis longtemps le long de leurs côtes, et que l’entreprise mérite d’être prise au sérieux, jusqu’à l’hypothèse d’un petit débarquement en Amérique du Sud ; ses conséquences économiques, ajoute-t-il, furent nulles."
+     },
+     "src": {
+      "en": "D. T. Niane, ch. 6, p. 151 nn. 68–9; J. Devisse with S. Labib, ch. 26, pp. 665–6",
+      "fr": "D. T. Niane, chap. 6, p. 151 n. 68-69 ; J. Devisse avec S. Labib, chap. 26, p. 665-666"
+     }
+    },
+    {
+     "id": "why",
+     "place": {
+      "en": "Mali",
+      "fr": "Mali"
+     },
+     "ll": [
+      -8.38,
+      11.38
+     ],
+     "kind": "debated",
+     "overview": true,
+     "head": {
+      "en": "Why the ocean?",
+      "fr": "Pourquoi l’océan ?"
+     },
+     "text": {
+      "en": "Devisse finds it not at all surprising that a mansa tried to master an ocean others were beginning to explore. To Mali's rulers, he suggests, the sea was a space to be explored, like the desert or the forest, and Mali had its own provinces on the coast. Musa's tone suggests he thought the venture unrealistic, perhaps only because it failed.",
+      "fr": "Devisse ne trouve pas surprenant qu’un mansa ait tenté de maîtriser un océan que d’autres commençaient à explorer. Pour les souverains du Mali, suggère-t-il, la mer était un espace à explorer, comme le désert ou la forêt, et le Mali avait ses propres provinces côtières. Le ton de Musa laisse penser qu’il jugeait l’entreprise irréaliste, peut-être seulement parce qu’elle avait échoué."
+     },
+     "src": {
+      "en": "J. Devisse with S. Labib, ch. 26, p. 666",
+      "fr": "J. Devisse avec S. Labib, chap. 26, p. 666"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ibn-battuta-sahara",
+   "title": {
+    "en": "Ibn Battuta crosses the Sahara",
+    "fr": "Ibn Battuta traverse le Sahara"
+   },
+   "dates": {
+    "en": "c. 1352–3",
+    "fr": "vers 1352-1353"
+   },
+   "intro": {
+    "en": "The traveller Ibn Battuta went from Morocco to the capital of Mali and back. The book follows his caravan as the model of a Saharan crossing, and dates his stay in Mali to 1353. With him travel the goods that made the desert worth crossing: salt, gold, copper, and enslaved people. The points of light stand for the caravan; no one is pictured.",
+    "fr": "Le voyageur Ibn Battuta alla du Maroc à la capitale du Mali, puis revint. Le livre suit sa caravane comme le modèle d’une traversée du Sahara, et date son séjour au Mali de 1353. Avec lui voyagent les biens qui faisaient traverser le désert : le sel, l’or, le cuivre, et des personnes réduites en esclavage. Les points de lumière figurent la caravane ; personne n’est représenté."
+   },
+   "route": {
+    "en": "The book names the stages and the days between them, not the road itself. The dotted line only joins the places.",
+    "fr": "Le livre nomme les étapes et les jours de marche, pas la route elle-même. Le pointillé ne fait que joindre les lieux."
+   },
+   "stops": [
+    {
+     "id": "sijilmasa",
+     "place": {
+      "en": "Sijilmasa",
+      "fr": "Sijilmasa"
+     },
+     "ll": [
+      -4.27,
+      31.28
+     ],
+     "kind": "written",
+     "head": {
+      "en": "Camels for the desert",
+      "fr": "Des chameaux pour le désert"
+     },
+     "text": {
+      "en": "Sijilmasa was the meeting point for those leaving Morocco for the Sudan. Ibn Battuta bought camels there and fed them for four months. The caravan obeyed one chief: no one was to lag behind, hurry ahead or stray, or he could be lost in the desert. Messufa nomads served as guides.",
+      "fr": "Sijilmasa était le point de rassemblement de ceux qui quittaient le Maroc pour le Soudan. Ibn Battuta y acheta des chameaux et les nourrit pendant quatre mois. La caravane obéissait à un seul chef : nul ne devait traîner, aller trop vite ni s’écarter, sous peine de se perdre dans le désert. Des nomades messufa servaient de guides."
+     },
+     "src": {
+      "en": "Ibn Battuta, reported by D. T. Niane, ch. 25, p. 616",
+      "fr": "Ibn Battuta, cité par D. T. Niane, chap. 25, p. 616"
+     }
+    },
+    {
+     "id": "teghazza",
+     "place": {
+      "en": "Teghazza",
+      "fr": "Teghazza"
+     },
+     "ll": [
+      -5.0,
+      23.6
+     ],
+     "kind": "written",
+     "head": {
+      "en": "A town of salt",
+      "fr": "Une ville de sel"
+     },
+     "text": {
+      "en": "After 25 days the caravan reached Teghazza, a salt mine in the middle of the desert, and rested for ten days. People from the Sudan came all this way for salt. Small as the place was, a great deal of gold dust changed hands there.",
+      "fr": "Après 25 jours, la caravane atteignit Teghazza, une mine de sel en plein désert, et s’y reposa dix jours. Les gens du Soudan venaient jusque-là chercher du sel. Si petite que fût la ville, beaucoup de poudre d’or y changeait de mains."
+     },
+     "src": {
+      "en": "Ibn Battuta, reported by D. T. Niane, ch. 25, pp. 616–18",
+      "fr": "Ibn Battuta, cité par D. T. Niane, chap. 25, p. 616-18"
+     }
+    },
+    {
+     "id": "messenger",
+     "place": {
+      "en": "Ten days before Walata",
+      "fr": "À dix jours de Walata"
+     },
+     "ll": [
+      -6.3,
+      19.6
+     ],
+     "kind": "written",
+     "head": {
+      "en": "A rider goes ahead",
+      "fr": "Un messager part devant"
+     },
+     "text": {
+      "en": "Ten days out of Walata, the caravan sent a Messufa messenger ahead with letters, so that houses would be rented and water brought out four days' travel to meet it. He was paid 100 mithqal of gold. If he failed to arrive, the caravan was doomed; it seldom happened, because the Messufa knew the desert well.",
+      "fr": "À dix jours de Walata, la caravane envoya devant elle un messager messufa porteur de lettres, pour que l’on loue des maisons et que l’on vienne à sa rencontre avec de l’eau, à quatre jours de marche. Il était payé 100 mithqals d’or. S’il n’arrivait pas, la caravane était perdue ; cela arrivait rarement, car les Messufa connaissaient bien le désert."
+     },
+     "counter": {
+      "label": {
+       "en": "The messenger's fee",
+       "fr": "Le salaire du messager"
+      },
+      "value": {
+       "en": "100 mithqal",
+       "fr": "100 mithqals"
+      }
+     },
+     "src": {
+      "en": "Ibn Battuta, reported by D. T. Niane, ch. 25, p. 616",
+      "fr": "Ibn Battuta, cité par D. T. Niane, chap. 25, p. 616"
+     },
+     "label": {
+      "en": "Messenger",
+      "fr": "Messager"
+     }
+    },
+    {
+     "id": "monod",
+     "place": {
+      "en": "Mauritania: a lost caravan?",
+      "fr": "Mauritanie : une caravane perdue ?"
+     },
+     "ll": [
+      -10.4,
+      20.8
+     ],
+     "kind": "archaeology",
+     "side": "left",
+     "head": {
+      "en": "What the sand kept",
+      "fr": "Ce que le sable a gardé"
+     },
+     "text": {
+      "en": "In 1964 the naturalist Théodore Monod found a large quantity of cowries, copper bars and scraps of cloth buried in the sand of Mauritania. They may well have been the goods of a caravan that came to grief in the desert. Radiocarbon dates them to between about 1055 and 1275. The book does not give the exact place; the marker is approximate.",
+      "fr": "En 1964, le naturaliste Théodore Monod découvrit une grande quantité de cauris, de barres de cuivre et de morceaux d’étoffe enfouis dans le sable de Mauritanie. Ce furent sans doute les marchandises d’une caravane perdue dans le désert. Le radiocarbone les date d’environ 1055 à 1275. Le livre ne donne pas le lieu exact ; le repère est approximatif."
+     },
+     "src": {
+      "en": "D. T. Niane, ch. 25, p. 616 and n. 5",
+      "fr": "D. T. Niane, chap. 25, p. 616 et n. 5"
+     },
+     "offroute": true,
+     "label": {
+      "en": "Lost caravan?",
+      "fr": "Caravane perdue ?"
+     }
+    },
+    {
+     "id": "walata",
+     "place": {
+      "en": "Walata",
+      "fr": "Walata"
+     },
+     "ll": [
+      -7.03,
+      17.3
+     ],
+     "kind": "written",
+     "head": {
+      "en": "The first city of Mali",
+      "fr": "La première ville du Mali"
+     },
+     "text": {
+      "en": "After two months on the road, the caravan reached Walata. A governor of the emperor of Mali lived there, and goods passed through customs. Black African and Berber Arab merchants met in its markets, which explains why Ibn Battuta stayed some 51 days. Here a load of salt from Teghazza sold for 8 to 10 mithqal.",
+      "fr": "Après deux mois de route, la caravane atteignit Walata. Un gouverneur de l’empereur du Mali y résidait, et les marchandises passaient la douane. Marchands africains noirs et marchands arabo-berbères s’y rencontraient, ce qui explique les quelque 51 jours qu’Ibn Battuta y passa. Ici, une charge de sel de Teghazza se vendait 8 à 10 mithqals."
+     },
+     "counter": {
+      "label": {
+       "en": "A load of salt at Walata",
+       "fr": "Une charge de sel à Walata"
+      },
+      "value": {
+       "en": "8–10 mithqal",
+       "fr": "8 à 10 mithqals"
+      }
+     },
+     "src": {
+      "en": "Ibn Battuta, reported by D. T. Niane, ch. 25, pp. 616–18",
+      "fr": "Ibn Battuta, cité par D. T. Niane, chap. 25, p. 616-18"
+     }
+    },
+    {
+     "id": "malli",
+     "place": {
+      "en": "Malli (Niani)",
+      "fr": "Malli (Niani)"
+     },
+     "ll": [
+      -8.38,
+      11.38
+     ],
+     "kind": "written",
+     "head": {
+      "en": "Salt worth its weight",
+      "fr": "Le prix du sel"
+     },
+     "text": {
+      "en": "Twenty-four days later he reached Malli, the capital of the mansas, which the book identifies with Niani. Inside the empire the roads were safe; one could travel alone without fear of thieves. Here the same load of salt fetched 20 to 30 mithqal, sometimes 40. Cut into small pieces, salt served as money. He stayed nine months.",
+      "fr": "Vingt-quatre jours plus tard, il atteignit Malli, la capitale des mansas, que le livre identifie à Niani. Dans l’empire, les routes étaient sûres ; on pouvait voyager seul sans craindre les voleurs. Ici, la même charge de sel valait 20 à 30 mithqals, parfois 40. Coupé en petits morceaux, le sel servait de monnaie. Il y resta neuf mois."
+     },
+     "counter": {
+      "label": {
+       "en": "The same load at Malli",
+       "fr": "La même charge à Malli"
+      },
+      "value": {
+       "en": "20–40 mithqal",
+       "fr": "20 à 40 mithqals"
+      }
+     },
+     "src": {
+      "en": "Ibn Battuta, reported by D. T. Niane, ch. 6, p. 151; ch. 25, pp. 616–18",
+      "fr": "Ibn Battuta, cité par D. T. Niane, chap. 6, p. 151 ; chap. 25, p. 616-618"
+     },
+     "label": {
+      "en": "Malli",
+      "fr": "Malli"
+     }
+    },
+    {
+     "id": "audience",
+     "place": {
+      "en": "Malli (Niani)",
+      "fr": "Malli (Niani)"
+     },
+     "ll": [
+      -8.38,
+      11.38
+     ],
+     "kind": "written",
+     "head": {
+      "en": "The mansa's audience",
+      "fr": "L’audience du mansa"
+     },
+     "text": {
+      "en": "The mansa then was Sulayman, Musa's brother. Ibn Battuta describes two audiences: one in the domed hall built for Musa, and one in the open air under a tree, on a throne mounted with gold and ivory. The griot stood before the assembly as spokesman and master of ceremonies. Subjects came forward humbly, covering themselves with dust and saying 'M'fa Mansa', 'my lord, my father'.",
+      "fr": "Le mansa était alors Sulayman, frère de Musa. Ibn Battuta décrit deux audiences : l’une dans la salle à coupole bâtie pour Musa, l’autre en plein air sous un arbre, sur un trône orné d’or et d’ivoire. Le griot se tenait devant l’assemblée, porte-parole et maître de cérémonie. Les sujets s’approchaient humblement, se couvrant de poussière et disant « M’fa Mansa », « mon seigneur, mon père »."
+     },
+     "src": {
+      "en": "Ibn Battuta, reported by D. T. Niane, ch. 6, pp. 151–2",
+      "fr": "Ibn Battuta, cité par D. T. Niane, chap. 6, p. 151-2"
+     }
+    },
+    {
+     "id": "gold",
+     "place": {
+      "en": "Bambuk, Bure, Galam",
+      "fr": "Bambouk, Bouré, Galam"
+     },
+     "ll": [
+      -10.6,
+      12.9
+     ],
+     "kind": "written",
+     "side": "left",
+     "head": {
+      "en": "Where the gold came from",
+      "fr": "D’où venait l’or"
+     },
+     "text": {
+      "en": "Gold came from Galam, Bambuk and Bure, and also from the forest regions of today's Ivory Coast, Ghana and Nigeria. The people of the Sudan always kept the Arabs in complete ignorance of where the mines were and how they were worked. In Cairo, Musa himself hid the truth among many explanations. How much gold left Mali, the book says, would be hazardous to estimate.",
+      "fr": "L’or venait du Galam, du Bambouk et du Bouré, mais aussi des régions forestières de l’actuelle Côte d’Ivoire, du Ghana et du Nigeria. Les gens du Soudan tenaient toujours les Arabes dans l’ignorance complète de l’emplacement des mines et de leur exploitation. Au Caire, Musa lui-même noya la vérité dans de nombreuses explications. Combien d’or quittait le Mali, dit le livre, il serait hasardeux de l’estimer."
+     },
+     "src": {
+      "en": "D. T. Niane, ch. 25, p. 617",
+      "fr": "D. T. Niane, chap. 25, p. 617"
+     },
+     "offroute": true,
+     "label": {
+      "en": "Gold fields",
+      "fr": "Champs aurifères"
+     }
+    },
+    {
+     "id": "takedda",
+     "place": {
+      "en": "Takedda",
+      "fr": "Takedda"
+     },
+     "ll": [
+      6.8,
+      17.4
+     ],
+     "kind": "written",
+     "side": "right",
+     "head": {
+      "en": "Copper for gold",
+      "fr": "Le cuivre contre l’or"
+     },
+     "text": {
+      "en": "On the way back Ibn Battuta passed Takedda, the great copper market. Copper was cast in thick and thin bars: 400 thick bars, or 600 to 700 thin ones, to a mithqal of gold. With them people bought wood, meat, sorghum, butter and wheat. Musa had told Cairo that this copper sold in the south for about two-thirds of its weight in gold.",
+      "fr": "Au retour, Ibn Battuta passa par Takedda, le grand marché du cuivre. Le cuivre y était coulé en barres épaisses et minces : 400 barres épaisses, ou 600 à 700 minces, pour un mithqal d’or. On s’en servait pour acheter bois, viande, sorgho, beurre et blé. Musa avait dit au Caire que ce cuivre se vendait au sud pour près des deux tiers de son poids en or."
+     },
+     "counter": {
+      "label": {
+       "en": "Copper bars to one mithqal of gold",
+       "fr": "Barres de cuivre pour un mithqal d’or"
+      },
+      "value": {
+       "en": "400 thick · 600–700 thin",
+       "fr": "400 épaisses · 600 à 700 minces"
+      }
+     },
+     "src": {
+      "en": "Ibn Battuta, reported by D. T. Niane, ch. 25, pp. 618–19",
+      "fr": "Ibn Battuta, cité par D. T. Niane, chap. 25, p. 618-19"
+     }
+    },
+    {
+     "id": "tuat",
+     "place": {
+      "en": "Tuat",
+      "fr": "Touat"
+     },
+     "ll": [
+      -0.3,
+      27.9
+     ],
+     "kind": "written",
+     "head": {
+      "en": "People sold north",
+      "fr": "Des personnes vendues vers le nord"
+     },
+     "text": {
+      "en": "From Takedda, Ibn Battuta set out for Tuat with a large caravan that included about 600 enslaved women. The book notes how much this tells us: a single caravan could take this many people from the Sudan to North Africa.",
+      "fr": "De Takedda, Ibn Battuta partit pour le Touat avec une grande caravane qui comptait environ 600 femmes réduites en esclavage. Le livre souligne ce que cela révèle : une seule caravane pouvait emmener autant de personnes du Soudan vers l’Afrique du Nord."
+     },
+     "src": {
+      "en": "Ibn Battuta, reported by D. T. Niane, ch. 25, p. 619",
+      "fr": "Ibn Battuta, cité par D. T. Niane, chap. 25, p. 619"
+     }
+    },
+    {
+     "id": "how-many",
+     "place": {
+      "en": "The Sahara",
+      "fr": "Le Sahara"
+     },
+     "ll": [
+      2.0,
+      24.5
+     ],
+     "kind": "debated",
+     "overview": true,
+     "head": {
+      "en": "How many were taken?",
+      "fr": "Combien de personnes ?"
+     },
+     "text": {
+      "en": "The historian Raymond Mauny tentatively estimated that 20,000 enslaved people a year were sent north across the Sahara, 2 million in a century. The chapter's author argues that in this period the north wanted gold above all, and that the trade in people should not be given too much weight. The figures remain an estimate, and historians weigh them differently.",
+      "fr": "L’historien Raymond Mauny a estimé, à titre provisoire, à 20 000 par an le nombre de personnes réduites en esclavage envoyées au nord à travers le Sahara, soit 2 millions par siècle. L’auteur du chapitre soutient qu’à cette époque le nord voulait avant tout de l’or, et qu’il ne faut pas surestimer la traite des personnes. Ces chiffres restent une estimation, que les historiens pèsent diversement."
+     },
+     "src": {
+      "en": "D. T. Niane, ch. 25, p. 619 and n. 16 (R. Mauny, 1961)",
+      "fr": "D. T. Niane, chap. 25, p. 619 et n. 16 (R. Mauny, 1961)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "great-zimbabwe",
+   "title": {
+    "en": "Great Zimbabwe, at full scale",
+    "fr": "Le Grand Zimbabwe, en grandeur réelle"
+   },
+   "dates": {
+    "en": "c. 1000–1500",
+    "fr": "vers 1000-1500"
+   },
+   "intro": {
+    "en": "Great Zimbabwe stands on the granite plateau between the Zambezi and the Limpopo. Almost everything we know of it comes from archaeology. The book's dates come from research of about 1980; newer work may date the stages differently.",
+    "fr": "Le Grand Zimbabwe se dresse sur le plateau granitique entre le Zambèze et le Limpopo. Presque tout ce que l’on en sait vient de l’archéologie. Les dates du livre reposent sur des recherches d’environ 1980 ; des travaux plus récents peuvent dater les étapes autrement."
+   },
+   "route": {
+    "en": "When the wall rises, it is shown at its true height, standing on the map where the site lies.",
+    "fr": "Quand le mur s’élève, il est montré à sa vraie hauteur, debout sur la carte à l’emplacement du site."
+   },
+   "stops": [
+    {
+     "id": "plateau",
+     "place": {
+      "en": "Great Zimbabwe",
+      "fr": "Grand Zimbabwe"
+     },
+     "ll": [
+      30.93,
+      -20.27
+     ],
+     "kind": "archaeology",
+     "head": {
+      "en": "Farmers among the hills",
+      "fr": "Des cultivateurs entre les collines"
+     },
+     "text": {
+      "en": "The valleys between well-watered hills offered light, easily tilled soils. Later Iron Age people settled here about the tenth or eleventh century; the date is still uncertain. Little is known about them. By the twelfth century their pottery was better finished, they made clay figurines, and more glass beads and other imports appear.",
+      "fr": "Les vallées entre des collines bien arrosées offraient des sols légers et faciles à travailler. Des populations de l’âge du fer récent s’y installèrent vers le Xe ou le XIe siècle ; la date reste incertaine. On sait peu de choses d’elles. Au XIIe siècle, leur poterie était mieux finie, elles modelaient des figurines d’argile, et davantage de perles de verre et d’importations apparaissent."
+     },
+     "src": {
+      "en": "B. M. Fagan, ch. 21, p. 532",
+      "fr": "B. M. Fagan, chap. 21, p. 532"
+     }
+    },
+    {
+     "id": "acropolis",
+     "place": {
+      "en": "Great Zimbabwe",
+      "fr": "Grand Zimbabwe"
+     },
+     "ll": [
+      30.93,
+      -20.27
+     ],
+     "kind": "archaeology",
+     "head": {
+      "en": "Stone on the hill",
+      "fr": "La pierre sur la colline"
+     },
+     "text": {
+      "en": "On the hill now called the Acropolis, the most intensive occupation began about the eleventh century. No stone walls were built until the thirteenth century, when small pole-and-mud huts gave way to more substantial mud houses and a stone retaining wall was raised for the western enclosure.",
+      "fr": "Sur la colline appelée aujourd’hui l’Acropole, l’occupation la plus dense commença vers le XIe siècle. Aucun mur de pierre ne fut bâti avant le XIIIe siècle : les petites huttes de pieux et de terre firent alors place à des maisons de terre plus solides, et un mur de soutènement en pierre fut élevé pour l’enclos occidental."
+     },
+     "src": {
+      "en": "B. M. Fagan, ch. 21, p. 535",
+      "fr": "B. M. Fagan, chap. 21, p. 535"
+     }
+    },
+    {
+     "id": "enclosure",
+     "place": {
+      "en": "Great Zimbabwe",
+      "fr": "Grand Zimbabwe"
+     },
+     "ll": [
+      30.93,
+      -20.27
+     ],
+     "kind": "archaeology",
+     "piece": {
+      "id": "enclosure",
+      "kind": "wall",
+      "height": 7.3,
+      "base": 5.5,
+      "top": [
+       1.3,
+       3.6
+      ],
+      "length": 20,
+      "radius": 16,
+      "chevron": true,
+      "view": {
+       "at": [
+        3.0,
+        1.62,
+        11.0
+       ],
+       "look": [
+        5.6,
+        3.3,
+        -0.5
+       ]
+      }
+     },
+     "head": {
+      "en": "The Great Enclosure",
+      "fr": "Le Grand Enclos"
+     },
+     "text": {
+      "en": "The first buildings in the valley below the hill date from the thirteenth or fourteenth century. The Great Enclosure was built step by step in the century that followed. Its outer wall averages 7.3 m in height. It is 5.5 m thick at the base and between 1.3 and 3.6 m at the top: a rubble core, faced on each side with level courses of free-standing stone. Along 52 m, it is decorated with a chevron pattern.",
+      "fr": "Les premiers bâtiments de la vallée, au pied de la colline, datent du XIIIe ou du XIVe siècle. Le Grand Enclos fut construit peu à peu au siècle suivant. Son mur extérieur mesure en moyenne 7,3 m de haut. Il a 5,5 m d’épaisseur à la base et entre 1,3 et 3,6 m au sommet : un cœur de blocage, parementé de chaque côté d’assises horizontales de pierre sèche. Sur 52 m, il porte un décor de chevrons."
+     },
+     "counter": {
+      "label": {
+       "en": "The wall, on average",
+       "fr": "Le mur, en moyenne"
+      },
+      "value": {
+       "en": "7.3 m high · 5.5 m thick",
+       "fr": "7,3 m de haut · 5,5 m d’épaisseur"
+      }
+     },
+     "note": {
+      "en": "Reconstruction of dimensions, not of appearance: the height and thicknesses are the book's (p. 540); the length shown, the curve and the place of the chevron band are not given there.",
+      "fr": "Reconstitution des dimensions, non de l’aspect : la hauteur et les épaisseurs sont celles du livre (p. 540) ; la longueur montrée, la courbe et la place de la frise de chevrons n’y sont pas données."
+     },
+     "src": {
+      "en": "B. M. Fagan, ch. 21, p. 540",
+      "fr": "B. M. Fagan, chap. 21, p. 540"
+     }
+    },
+    {
+     "id": "granite",
+     "place": {
+      "en": "Great Zimbabwe",
+      "fr": "Grand Zimbabwe"
+     },
+     "ll": [
+      30.93,
+      -20.27
+     ],
+     "kind": "archaeology",
+     "piece": {
+      "id": "enclosure",
+      "kind": "wall",
+      "height": 7.3,
+      "base": 5.5,
+      "top": [
+       1.3,
+       3.6
+      ],
+      "length": 20,
+      "radius": 16,
+      "chevron": true,
+      "view": {
+       "at": [
+        3.0,
+        1.62,
+        11.0
+       ],
+       "look": [
+        5.6,
+        3.3,
+        -0.5
+       ]
+      }
+     },
+     "head": {
+      "en": "Stone that comes away in layers",
+      "fr": "Une pierre qui se détache en couches"
+     },
+     "text": {
+      "en": "Near Great Zimbabwe the granite peels away naturally in layers about 50 to 100 cm thick. The builders could take as many blocks as they needed, with very little dressing of the stone. Stone was chosen because it lasted, and because it was there in abundance.",
+      "fr": "Près du Grand Zimbabwe, le granite se détache naturellement en couches d’environ 50 à 100 cm d’épaisseur. Les bâtisseurs pouvaient prendre autant de blocs qu’il leur fallait, en les taillant très peu. On choisit la pierre parce qu’elle durait, et parce qu’elle abondait."
+     },
+     "note": {
+      "en": "Reconstruction of dimensions, not of appearance: the height and thicknesses are the book's (p. 540); the length shown, the curve and the place of the chevron band are not given there.",
+      "fr": "Reconstitution des dimensions, non de l’aspect : la hauteur et les épaisseurs sont celles du livre (p. 540) ; la longueur montrée, la courbe et la place de la frise de chevrons n’y sont pas données."
+     },
+     "src": {
+      "en": "B. M. Fagan, ch. 21, p. 540",
+      "fr": "B. M. Fagan, chap. 21, p. 540"
+     }
+    },
+    {
+     "id": "tower",
+     "place": {
+      "en": "Great Zimbabwe",
+      "fr": "Grand Zimbabwe"
+     },
+     "ll": [
+      30.93,
+      -20.27
+     ],
+     "kind": "debated",
+     "piece": {
+      "id": "enclosure",
+      "kind": "wall",
+      "height": 7.3,
+      "base": 5.5,
+      "top": [
+       1.3,
+       3.6
+      ],
+      "length": 20,
+      "radius": 16,
+      "chevron": true,
+      "view": {
+       "at": [
+        3.0,
+        1.62,
+        11.0
+       ],
+       "look": [
+        5.6,
+        3.3,
+        -0.5
+       ]
+      }
+     },
+     "head": {
+      "en": "A narrow way to a tower",
+      "fr": "Un étroit passage vers une tour"
+     },
+     "text": {
+      "en": "Inside, an unfinished earlier wall forms a narrow passage between two walls. It leads to a skilfully built conical tower that dominated the Great Enclosure. What the tower meant is unknown. Inside the enclosure were the foundations of substantial pole-and-mud houses.",
+      "fr": "À l’intérieur, un mur plus ancien, inachevé, forme un étroit passage entre deux murs. Il mène à une tour conique, habilement construite, qui dominait le Grand Enclos. Ce que signifiait la tour reste inconnu. Dans l’enclos se trouvaient les fondations de solides maisons de pieux et de terre."
+     },
+     "note": {
+      "en": "The tower is not shown: the book gives no measurements for it.",
+      "fr": "La tour n’est pas montrée : le livre n’en donne pas les dimensions."
+     },
+     "src": {
+      "en": "B. M. Fagan, ch. 21, p. 540",
+      "fr": "B. M. Fagan, chap. 21, p. 540"
+     }
+    },
+    {
+     "id": "builders",
+     "place": {
+      "en": "Great Zimbabwe",
+      "fr": "Grand Zimbabwe"
+     },
+     "ll": [
+      30.93,
+      -20.27
+     ],
+     "kind": "archaeology",
+     "piece": {
+      "id": "enclosure",
+      "kind": "wall",
+      "height": 7.3,
+      "base": 5.5,
+      "top": [
+       1.3,
+       3.6
+      ],
+      "length": 20,
+      "radius": 16,
+      "chevron": true,
+      "view": {
+       "at": [
+        3.0,
+        1.62,
+        11.0
+       ],
+       "look": [
+        5.6,
+        3.3,
+        -0.5
+       ]
+      }
+     },
+     "head": {
+      "en": "An African architecture",
+      "fr": "Une architecture africaine"
+     },
+     "text": {
+      "en": "Some writers once claimed that Arabs designed the Great Enclosure, comparing the tower to East African mosques. The book answers that its architecture is a logical extension of the great enclosures and chiefs' quarters built of grass, mud and poles in other African states, here built in stone. All serious scholars, it says, now see Great Zimbabwe as an essentially African development, built from local materials.",
+      "fr": "Certains auteurs ont prétendu que des Arabes avaient conçu le Grand Enclos, en comparant la tour aux mosquées d’Afrique de l’Est. Le livre répond que cette architecture prolonge logiquement les grands enclos et les quartiers de chefs bâtis en herbe, en terre et en pieux dans d’autres États africains, mais ici construits en pierre. Tous les chercheurs sérieux, dit-il, voient désormais le Grand Zimbabwe comme une création essentiellement africaine, faite de matériaux locaux."
+     },
+     "src": {
+      "en": "B. M. Fagan, ch. 21, pp. 532, 540",
+      "fr": "B. M. Fagan, chap. 21, p. 532, 540"
+     }
+    },
+    {
+     "id": "kilwa",
+     "place": {
+      "en": "Kilwa",
+      "fr": "Kilwa"
+     },
+     "ll": [
+      39.51,
+      -8.96
+     ],
+     "kind": "archaeology",
+     "head": {
+      "en": "From the coast",
+      "fr": "Depuis la côte"
+     },
+     "text": {
+      "en": "By the fourteenth century the trade of the East African coast reached far inland. At Great Zimbabwe, archaeologists recovered large quantities of imported glass beads, and Chinese, Persian and Syrian china, glass and porcelain. A coin of al-Hasan ibn Sulayman, sultan of Kilwa around 1320–33, was found there too.",
+      "fr": "Au XIVe siècle, le commerce de la côte est-africaine pénétrait loin à l’intérieur. Au Grand Zimbabwe, les archéologues ont retrouvé de grandes quantités de perles de verre importées, et des céramiques, verres et porcelaines de Chine, de Perse et de Syrie. On y a aussi trouvé une pièce d’al-Hasan ibn Sulayman, sultan de Kilwa vers 1320-1333."
+     },
+     "src": {
+      "en": "B. M. Fagan, ch. 21, pp. 534 n. 10, 540",
+      "fr": "B. M. Fagan, chap. 21, p. 534 n. 10, 540"
+     }
+    },
+    {
+     "id": "looted",
+     "place": {
+      "en": "Great Zimbabwe",
+      "fr": "Grand Zimbabwe"
+     },
+     "ll": [
+      30.93,
+      -20.27
+     ],
+     "kind": "written",
+     "head": {
+      "en": "What was taken",
+      "fr": "Ce qui a été emporté"
+     },
+     "text": {
+      "en": "The Great Enclosure and the upper levels of the Acropolis held many gold and copper ornaments and fine soapstone bowls and carvings. Early treasure hunters removed them. At the beginning of the twentieth century a British company, Rhodesian Ancient Ruins Ltd, pillaged the royal tombs of the Zimbabwe–Mapungubwe civilisation over a few decades.",
+      "fr": "Le Grand Enclos et les niveaux supérieurs de l’Acropole renfermaient de nombreux ornements d’or et de cuivre, et de beaux bols et sculptures en stéatite. Les premiers chasseurs de trésors les ont emportés. Au début du XXe siècle, une compagnie britannique, la Rhodesian Ancient Ruins Ltd, pilla en quelques décennies les tombes royales de la civilisation Zimbabwe-Mapungubwe."
+     },
+     "src": {
+      "en": "B. M. Fagan, ch. 21, p. 540; D. T. Niane, ch. 27 (Conclusion), p. 677",
+      "fr": "B. M. Fagan, chap. 21, p. 540 ; D. T. Niane, chap. 27 (conclusion), p. 677"
+     }
+    },
+    {
+     "id": "abandon",
+     "place": {
+      "en": "Great Zimbabwe",
+      "fr": "Grand Zimbabwe"
+     },
+     "ll": [
+      30.93,
+      -20.27
+     ],
+     "kind": "debated",
+     "head": {
+      "en": "Why it was left",
+      "fr": "Pourquoi on l’a quitté"
+     },
+     "text": {
+      "en": "Towards the end of the fifteenth century Great Zimbabwe fell into disuse and was largely abandoned. Power shifted south and west. The book suggests a reason: farming depended on shifting cultivation, with no irrigation or fertiliser, so once the land nearby was exhausted, people had to move on. This is an interpretation, not a record.",
+      "fr": "Vers la fin du XVe siècle, le Grand Zimbabwe tomba en désuétude et fut en grande partie abandonné. Le pouvoir se déplaça vers le sud et l’ouest. Le livre avance une raison : l’agriculture reposait sur des cultures itinérantes, sans irrigation ni engrais ; une fois les terres proches épuisées, il fallait partir. C’est une interprétation, non un témoignage."
+     },
+     "src": {
+      "en": "B. M. Fagan, ch. 21, p. 548",
+      "fr": "B. M. Fagan, chap. 21, p. 548"
+     }
+    },
+    {
+     "id": "mutapa",
+     "place": {
+      "en": "Towards the Zambezi",
+      "fr": "Vers le Zambèze"
+     },
+     "ll": [
+      31.0,
+      -16.6
+     ],
+     "kind": "tradition",
+     "head": {
+      "en": "The Mwene Mutapa",
+      "fr": "Le Mwene Mutapa"
+     },
+     "text": {
+      "en": "Oral traditions tell of hereditary rulers who followed: the first Mwene Mutapa was Mutota. His son Mutope extended the kingdom northwards and moved its headquarters away from Great Zimbabwe. About 1490 the southern part broke away under Changamire.",
+      "fr": "Les traditions orales évoquent les souverains héréditaires qui suivirent : le premier Mwene Mutapa fut Mutota. Son fils Mutope étendit le royaume vers le nord et éloigna sa capitale du Grand Zimbabwe. Vers 1490, la partie méridionale fit sécession sous Changamire."
+     },
+     "src": {
+      "en": "B. M. Fagan, ch. 21, p. 548",
+      "fr": "B. M. Fagan, chap. 21, p. 548"
+     },
+     "side": "right"
+    },
+    {
+     "id": "150",
+     "place": {
+      "en": "The Zambezi–Limpopo watershed",
+      "fr": "La ligne de partage Zambèze-Limpopo"
+     },
+     "ll": [
+      30.5,
+      -19.0
+     ],
+     "kind": "archaeology",
+     "overview": true,
+     "head": {
+      "en": "One of about 150",
+      "fr": "Un site parmi quelque 150"
+     },
+     "text": {
+      "en": "Great Zimbabwe is unique only in its scale. It is the largest of an estimated 150 ruins in the granite country of the Zambezi–Limpopo watershed, other enclosures with free-standing walls and mud-and-pole huts inside them.",
+      "fr": "Le Grand Zimbabwe n’est unique que par sa taille. C’est la plus grande d’environ 150 ruines du pays granitique entre Zambèze et Limpopo, d’autres enclos aux murs de pierre sèche, avec des huttes de pieux et de terre à l’intérieur."
+     },
+     "src": {
+      "en": "B. M. Fagan, ch. 21, p. 542",
+      "fr": "B. M. Fagan, chap. 21, p. 542"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sundiata",
+   "zoom": 0.55,
+   "title": {
+    "en": "Sundiata: from exile to Kurukan Fuga",
+    "fr": "Soundiata : de l’exil à Kouroukan Fouga"
+   },
+   "dates": {
+    "en": "c. 1220–1235",
+    "fr": "vers 1220-1235"
+   },
+   "intro": {
+    "en": "This story lives above all in oral tradition, kept by griots and still recited today. Written sources say little: no Arab author of the thirteenth century mentions Sundiata. Almost every stop here is marked 'tradition': listen to it as the Mande tell it, not as a record. The book dates the war to 1220–35, a chronology it calls only relative.",
+    "fr": "Cette histoire vit avant tout dans la tradition orale, gardée par les griots et récitée aujourd’hui encore. Les sources écrites en disent peu : aucun auteur arabe du XIIIe siècle ne mentionne Soundiata. Presque chaque étape est marquée « tradition » : écoutez-la comme les Mandingues la racontent, non comme un témoignage. Le livre date la guerre de 1220-1235, une chronologie qu’il dit seulement relative."
+   },
+   "route": {
+    "en": "Places are approximate. Two of them have no point: the book cannot place Kirina, and no one has yet searched for the ruins of Soso.",
+    "fr": "Les lieux sont approximatifs. Deux d’entre eux n’ont pas de point : le livre ne peut situer Kirina, et personne n’a encore cherché les ruines de Sosso."
+   },
+   "stops": [
+    {
+     "id": "childhood",
+     "place": {
+      "en": "Manding",
+      "fr": "Manding"
+     },
+     "ll": [
+      -8.38,
+      11.38
+     ],
+     "kind": "tradition",
+     "head": {
+      "en": "A difficult childhood",
+      "fr": "Une enfance difficile"
+     },
+     "text": {
+      "en": "Tradition says Sundiata had a difficult childhood and could not walk for a long time, so that his mother, Sogolon Conde, was mocked by the king's other wives. When he began to walk he became the leader of his age-group. Persecuted by his half-brother Dankaran Tuman, he had to flee with his mother and his brother, Mande Bugari.",
+      "fr": "La tradition rapporte que Soundiata eut une enfance difficile et fut longtemps infirme, si bien que sa mère, Sogolon Condé, était raillée par les autres épouses du roi. Quand il se mit à marcher, il devint le chef de sa classe d’âge. Persécuté par son demi-frère Dankaran Touman, il dut fuir avec sa mère et son frère, Mandé Bougari."
+     },
+     "src": {
+      "en": "Oral tradition, as told by D. T. Niane, ch. 6, p. 131",
+      "fr": "Tradition orale, rapportée par D. T. Niane, chap. 6, p. 131"
+     }
+    },
+    {
+     "id": "koumbi",
+     "place": {
+      "en": "Koumbi",
+      "fr": "Koumbi"
+     },
+     "ll": [
+      -7.96,
+      15.77
+     ],
+     "kind": "tradition",
+     "head": {
+      "en": "Exile",
+      "fr": "L’exil"
+     },
+     "text": {
+      "en": "The exile lasted many years. No Malinke chief dared to take them in, so he went to Ghana, where he was well received at Koumbi.",
+      "fr": "L’exil dura de longues années. Aucun chef malinké n’osa les accueillir ; il se rendit donc au Ghana, où il fut bien reçu à Koumbi."
+     },
+     "src": {
+      "en": "Oral tradition, as told by D. T. Niane, ch. 6, p. 131",
+      "fr": "Tradition orale, rapportée par D. T. Niane, chap. 6, p. 131"
+     }
+    },
+    {
+     "id": "mema",
+     "place": {
+      "en": "Mema",
+      "fr": "Méma"
+     },
+     "ll": [
+      -4.6,
+      15.1
+     ],
+     "kind": "tradition",
+     "head": {
+      "en": "At the court of Mema",
+      "fr": "À la cour du Méma"
+     },
+     "text": {
+      "en": "He settled at Mema with his mother and brother. Its king, Mansa Tunkara, valued the young man's courage and gave him important responsibilities. It was at Mema that messengers from Manding found him; the delegation included marabouts. The king gave him soldiers.",
+      "fr": "Il s’établit au Méma avec sa mère et son frère. Le roi, Mansa Tounkara, apprécia le courage du jeune homme et lui confia d’importantes responsabilités. C’est au Méma que les messagers du Manding le trouvèrent ; la délégation comptait des marabouts. Le roi lui donna des soldats."
+     },
+     "note": {
+      "en": "Mema was a region; the point is approximate.",
+      "fr": "Le Méma était une région ; le point est approximatif."
+     },
+     "src": {
+      "en": "Oral tradition, as told by D. T. Niane, ch. 6, pp. 131–2",
+      "fr": "Tradition orale, rapportée par D. T. Niane, chap. 6, p. 131-2"
+     }
+    },
+    {
+     "id": "sibi",
+     "place": {
+      "en": "Sibi",
+      "fr": "Sibi"
+     },
+     "ll": [
+      -8.33,
+      12.38
+     ],
+     "kind": "tradition",
+     "side": "left",
+     "head": {
+      "en": "The oath on the plain",
+      "fr": "Le serment dans la plaine"
+     },
+     "text": {
+      "en": "The clan generals, many of them of Sundiata's own age-group, agreed to fight for a common cause. They met him on the plain of Sibi, between Siguiri and Kangaba, and sealed their alliance. Fakoli, Sumaguru's nephew and general, joined them after Sumaguru took his wife, Keleya Konkon.",
+      "fr": "Les généraux des clans, souvent de la même classe d’âge que Soundiata, s’accordèrent à combattre pour une cause commune. Ils le retrouvèrent dans la plaine de Sibi, entre Siguiri et Kangaba, et scellèrent leur alliance. Fakoli, neveu et général de Soumaoro, les rejoignit après que Soumaoro lui eut pris sa femme, Keleya Konkon."
+     },
+     "src": {
+      "en": "Oral tradition, as told by D. T. Niane, ch. 6, pp. 131–2",
+      "fr": "Tradition orale, rapportée par D. T. Niane, chap. 6, p. 131-2"
+     }
+    },
+    {
+     "id": "secret",
+     "place": {
+      "en": "Sibi",
+      "fr": "Sibi"
+     },
+     "ll": [
+      -8.33,
+      12.38
+     ],
+     "kind": "tradition",
+     "head": {
+      "en": "The secret",
+      "fr": "Le secret"
+     },
+     "text": {
+      "en": "His sister Nana Triban, who had been forced to marry Sumaguru, escaped from Soso and joined him with Balla Fasseke, griot of the Keita family. They brought the key to Sumaguru's strength: tradition says iron could not harm him, and his totem was a white cockspur.",
+      "fr": "Sa sœur Nana Triban, que l’on avait forcée à épouser Soumaoro, s’échappa de Sosso et le rejoignit avec Balla Fasséké, griot de la famille Keita. Ils apportaient la clé de la force de Soumaoro : selon la tradition, le fer ne pouvait le blesser, et son totem était un ergot de coq blanc."
+     },
+     "src": {
+      "en": "Oral tradition, as told by D. T. Niane, ch. 6, p. 132",
+      "fr": "Tradition orale, rapportée par D. T. Niane, chap. 6, p. 132"
+     }
+    },
+    {
+     "id": "kirina",
+     "place": {
+      "en": "Kirina",
+      "fr": "Kirina"
+     },
+     "ll": [
+      -8.0,
+      12.6
+     ],
+     "kind": "tradition",
+     "nomark": true,
+     "head": {
+      "en": "Kirina",
+      "fr": "Kirina"
+     },
+     "text": {
+      "en": "After two indecisive battles came the decisive encounter at Kirina. Sumaguru's army was large and his cavalry famous, but the Soso were routed. Where Kirina lay is unknown: tradition says the village of that name is a recent foundation. How large either army was, the book says, it is difficult to suggest.",
+      "fr": "Après deux batailles indécises vint l’affrontement décisif de Kirina. L’armée de Soumaoro était nombreuse et sa cavalerie fameuse, mais les Sosso furent mis en déroute. On ignore où se trouvait Kirina : la tradition dit que le village de ce nom est une fondation récente. Quant à la taille des armées, dit le livre, il est difficile d’avancer un chiffre."
+     },
+     "note": {
+      "en": "No point is drawn: the book cannot place the battle.",
+      "fr": "Aucun point n’est tracé : le livre ne peut situer la bataille."
+     },
+     "src": {
+      "en": "Oral tradition, as told by D. T. Niane, ch. 6, p. 132",
+      "fr": "Tradition orale, rapportée par D. T. Niane, chap. 6, p. 132"
+     }
+    },
+    {
+     "id": "kulikoro",
+     "place": {
+      "en": "Kulikoro",
+      "fr": "Koulikoro"
+     },
+     "ll": [
+      -7.56,
+      12.86
+     ],
+     "kind": "tradition",
+     "side": "right",
+     "head": {
+      "en": "The pursuit",
+      "fr": "La poursuite"
+     },
+     "text": {
+      "en": "Sundiata pursued Sumaguru as far as Kulikoro but did not capture him. Then he marched on the town of Soso and razed it to the ground. The book notes that no research has yet tried to find the ruins of Soso.",
+      "fr": "Soundiata poursuivit Soumaoro jusqu’à Koulikoro sans parvenir à le capturer. Puis il marcha sur la ville de Sosso et la rasa. Le livre note qu’aucune recherche n’a encore tenté de retrouver les ruines de Sosso."
+     },
+     "src": {
+      "en": "Oral tradition, as told by D. T. Niane, ch. 6, pp. 124–5, 132",
+      "fr": "Tradition orale, rapportée par D. T. Niane, chap. 6, p. 124-5, 132"
+     }
+    },
+    {
+     "id": "fuga",
+     "place": {
+      "en": "Kurukan Fuga",
+      "fr": "Kouroukan Fouga"
+     },
+     "ll": [
+      -8.41,
+      11.94
+     ],
+     "kind": "tradition",
+     "side": "left",
+     "head": {
+      "en": "The great assembly",
+      "fr": "La grande assemblée"
+     },
+     "text": {
+      "en": "According to tradition, the allies met in a great assembly on the plain of Kurukan Fuga, near Kangaba. Sundiata was proclaimed mansa. Kings were to come from his line, and princes were to take their first wife from the Conde clan. The people were divided into 16 clans of quiver-bearing free men, 5 marabout clans and 4 clans of specialised trades, among them the griots. Joking relationships were established, and the Somono and Bozo boatmen were proclaimed 'masters of the waters'.",
+      "fr": "Selon la tradition, les alliés se réunirent en une grande assemblée dans la plaine de Kouroukan Fouga, près de Kangaba. Soundiata y fut proclamé mansa. Les rois devaient venir de sa lignée, et les princes prendre leur première épouse dans le clan Condé. Le peuple fut réparti en 16 clans d’hommes libres porteurs de carquois, 5 clans maraboutiques et 4 clans de métiers, dont les griots. Des parentés à plaisanterie furent établies, et les bateliers somono et bozo proclamés « maîtres des eaux »."
+     },
+     "counter": {
+      "label": {
+       "en": "Clans named by the assembly",
+       "fr": "Clans nommés par l’assemblée"
+      },
+      "value": {
+       "en": "16 · 5 · 4",
+       "fr": "16 · 5 · 4"
+      }
+     },
+     "src": {
+      "en": "Oral tradition, as told by D. T. Niane, ch. 6, p. 134",
+      "fr": "Tradition orale, rapportée par D. T. Niane, chap. 6, p. 134"
+     }
+    },
+    {
+     "id": "cousins",
+     "place": {
+      "en": "Kurukan Fuga",
+      "fr": "Kouroukan Fouga"
+     },
+     "ll": [
+      -8.41,
+      11.94
+     ],
+     "kind": "tradition",
+     "head": {
+      "en": "Joking cousins, still today",
+      "fr": "Cousins à plaisanterie, aujourd’hui encore"
+     },
+     "text": {
+      "en": "The joking relationships helped to ease tensions between peoples, and they still matter in the western Sudan. Among the Wolof, a man of the Conde clan is treated as a brother by the Ndiaye, and a Traore by the Diop; a Traore settling in Wolof country can even take the name Diop. The book adds a caution: many things credited to Sundiata belong to much later times.",
+      "fr": "Les parentés à plaisanterie aidaient à apaiser les tensions entre peuples, et elles comptent encore dans le Soudan occidental. Chez les Wolof, un homme du clan Condé est traité en frère par les Ndiaye, et un Traoré par les Diop ; un Traoré installé en pays wolof peut même prendre le nom de Diop. Le livre ajoute une mise en garde : beaucoup de choses attribuées à Soundiata appartiennent à des temps bien plus tardifs."
+     },
+     "src": {
+      "en": "D. T. Niane, ch. 6, pp. 133–4 and n. 43",
+      "fr": "D. T. Niane, chap. 6, p. 133-4 and n. 43"
+     }
+    },
+    {
+     "id": "khaldun",
+     "place": {
+      "en": "Ibn Khaldun, in the Maghrib",
+      "fr": "Ibn Khaldoun, au Maghreb"
+     },
+     "ll": [
+      10.18,
+      36.8
+     ],
+     "kind": "written",
+     "offroute": true,
+     "head": {
+      "en": "What was written",
+      "fr": "Ce qui fut écrit"
+     },
+     "text": {
+      "en": "Without two North African writers, European historians would have gone on treating Sundiata as a myth. Writing in the 1370s, Ibn Khaldun named the king who defeated the Soso Mari Diata, 'Mari' meaning amir and 'Diata' lion, and added that he reigned twenty years, 'I have been told'. He is the only writer of the time to mention the Soso. Ibn Battuta, in 1353, says Mari Diata was converted to Islam by a man called Mudrik.",
+      "fr": "Sans deux auteurs d’Afrique du Nord, les historiens européens auraient continué à tenir Soundiata pour un mythe. Écrivant dans les années 1370, Ibn Khaldoun nomma le roi vainqueur des Sosso Mari Diata, « Mari » signifiant émir et « Diata » lion, et ajouta qu’il régna vingt ans, « m’a-t-on dit ». Il est le seul auteur de l’époque à mentionner les Sosso. Ibn Battuta, en 1353, dit que Mari Diata fut converti à l’islam par un certain Moudrik."
+     },
+     "src": {
+      "en": "D. T. Niane, ch. 6, pp. 130–2",
+      "fr": "D. T. Niane, chap. 6, p. 130-2"
+     }
+    },
+    {
+     "id": "muslim",
+     "place": {
+      "en": "Manding",
+      "fr": "Manding"
+     },
+     "ll": [
+      -8.38,
+      11.38
+     ],
+     "kind": "debated",
+     "head": {
+      "en": "Champion of Islam, or liberator?",
+      "fr": "Champion de l’islam, ou libérateur ?"
+     },
+     "text": {
+      "en": "The written and the spoken memories disagree. Ibn Battuta makes Sundiata a convert, and the delegation that fetched him from exile included marabouts. The oral traditions remember only the liberator of the Malinke, the protector of the oppressed, not a spreader of Islam.",
+      "fr": "La mémoire écrite et la mémoire parlée ne s’accordent pas. Ibn Battuta fait de Soundiata un converti, et la délégation venue le chercher en exil comptait des marabouts. Les traditions orales ne se souviennent que du libérateur des Malinké, du protecteur des opprimés, non d’un propagateur de l’islam."
+     },
+     "src": {
+      "en": "D. T. Niane, ch. 6, pp. 132, 135",
+      "fr": "D. T. Niane, chap. 6, p. 132, 135"
+     }
+    },
+    {
+     "id": "kangaba",
+     "place": {
+      "en": "Kangaba",
+      "fr": "Kangaba"
+     },
+     "ll": [
+      -8.41,
+      11.94
+     ],
+     "kind": "tradition",
+     "head": {
+      "en": "Every seven years",
+      "fr": "Tous les sept ans"
+     },
+     "text": {
+      "en": "The story is still told. Every seven years the Diabate griots of Keyla, near Kangaba, rebuild the roof of the Kamablon, the sanctuary hut of Kangaba where objects said to have belonged to Sundiata are kept, and recite the history of Sundiata and the origin of the empire. Such sanctuaries are kept for a small circle of initiates.",
+      "fr": "L’histoire se raconte encore. Tous les sept ans, les griots Diabaté de Keyla, près de Kangaba, refont le toit du Kamablon, la case-sanctuaire de Kangaba où sont gardés des objets que l’on dit avoir appartenu à Soundiata, et récitent l’histoire de Soundiata et l’origine de l’empire. Ces sanctuaires sont réservés à un petit cercle d’initiés."
+     },
+     "src": {
+      "en": "D. T. Niane, ch. 6, p. 127 n. 28, pp. 133, 146",
+      "fr": "D. T. Niane, chap. 6, p. 127 n. 28, p. 133, 146"
+     }
+    }
+   ]
+  },
+  {
+   "id": "kilwa",
+   "title": {
+    "en": "Down the east coast to Kilwa",
+    "fr": "Le long de la côte est, jusqu’à Kilwa"
+   },
+   "dates": {
+    "en": "1331",
+    "fr": "1331"
+   },
+   "intro": {
+    "en": "In 1331 Ibn Battuta sailed along the whole east coast of Africa, as far as Kilwa. He is the main Arabic source for this coast in the fourteenth century: an outside Muslim visitor, whose judgements are his own. Archaeology at Kilwa fills in the setting.",
+    "fr": "En 1331, Ibn Battuta longea toute la côte orientale de l’Afrique, jusqu’à Kilwa. Il est la principale source arabe sur cette côte au XIVe siècle : un visiteur musulman venu d’ailleurs, dont les jugements sont les siens. L’archéologie de Kilwa complète le décor."
+   },
+   "route": {
+    "en": "The book names the towns but not the ship's course, nor where else he called. The dotted line only joins the places.",
+    "fr": "Le livre nomme les villes, mais pas la route du navire ni ses autres escales. Le pointillé ne fait que joindre les lieux."
+   },
+   "stops": [
+    {
+     "id": "redsea",
+     "place": {
+      "en": "The Egyptian Red Sea coast",
+      "fr": "La côte égyptienne de la mer Rouge"
+     },
+     "label": {
+      "en": "Red Sea",
+      "fr": "Mer Rouge"
+     },
+     "ll": [
+      34.6,
+      25.0
+     ],
+     "kind": "written",
+     "head": {
+      "en": "The whole coast",
+      "fr": "Toute la côte"
+     },
+     "text": {
+      "en": "The book says Ibn Battuta skirted the whole east coast of Africa, from the Egyptian Red Sea coast to Kilwa. His account is what we know of the fourteenth century between Zeila and Mogadishu.",
+      "fr": "Le livre dit qu’Ibn Battuta longea toute la côte orientale de l’Afrique, de la côte égyptienne de la mer Rouge jusqu’à Kilwa. Son récit est ce que l’on sait du XIVe siècle entre Zeila et Mogadiscio."
+     },
+     "src": {
+      "en": "Ibn Battuta, reported by T. Tamrat, ch. 17, p. 428",
+      "fr": "Ibn Battuta, cité par T. Tamrat, chap. 17, p. 428"
+     }
+    },
+    {
+     "id": "zeila",
+     "place": {
+      "en": "Zeila",
+      "fr": "Zeila"
+     },
+     "ll": [
+      43.47,
+      11.35
+     ],
+     "kind": "written",
+     "head": {
+      "en": "Camels, sheep and fishing",
+      "fr": "Chameaux, moutons et pêche"
+     },
+     "text": {
+      "en": "Zeila was a town of a black community, the Berbera, whom the book takes to be Somali. It lived by trade, by breeding camels and sheep, and by fishing. Ibn Battuta also noticed the problems of a crowded town: its planning and its sanitation.",
+      "fr": "Zeila était une ville peuplée d’une communauté noire, les Berbera, que le livre identifie aux Somali. Elle vivait du commerce, de l’élevage des chameaux et des moutons, et de la pêche. Ibn Battuta remarqua aussi les problèmes d’une ville surpeuplée : son urbanisme et son hygiène."
+     },
+     "src": {
+      "en": "Ibn Battuta, reported by T. Tamrat, ch. 17, pp. 428–9",
+      "fr": "Ibn Battuta, cité par T. Tamrat, chap. 17, p. 428-9"
+     }
+    },
+    {
+     "id": "moga-port",
+     "place": {
+      "en": "Mogadishu",
+      "fr": "Mogadiscio"
+     },
+     "ll": [
+      45.34,
+      2.04
+     ],
+     "kind": "written",
+     "head": {
+      "en": "A swarm of small boats",
+      "fr": "Une nuée de petites barques"
+     },
+     "text": {
+      "en": "Mogadishu was a large commercial port. Every arriving ship was surrounded by a swarm of sunbuk, small craft used for fishing and for carrying goods to the edges of the town.",
+      "fr": "Mogadiscio était un grand port de commerce. Chaque navire qui arrivait était entouré d’une nuée de sunbuk, de petites embarcations servant à la pêche et au transport des marchandises vers les abords de la ville."
+     },
+     "src": {
+      "en": "Ibn Battuta, reported by T. Tamrat, ch. 17, p. 429",
+      "fr": "Ibn Battuta, cité par T. Tamrat, chap. 17, p. 429"
+     }
+    },
+    {
+     "id": "moga-agent",
+     "place": {
+      "en": "Mogadishu",
+      "fr": "Mogadiscio"
+     },
+     "ll": [
+      45.34,
+      2.04
+     ],
+     "kind": "written",
+     "head": {
+      "en": "Choose your agent",
+      "fr": "Choisir son agent"
+     },
+     "text": {
+      "en": "It was the custom for each merchant who arrived to choose one of the citizens as a confidential agent to manage his affairs. Mogadishu's sheep gave the wool for a cloth named after the town, sold as far as Egypt. People grew bananas, mangoes and vegetables, and rice was the staple food.",
+      "fr": "Chaque marchand qui arrivait avait coutume de choisir parmi les citoyens un agent de confiance pour gérer ses affaires. Les moutons de Mogadiscio fournissaient la laine d’une étoffe qui portait le nom de la ville et se vendait jusqu’en Égypte. On cultivait bananes, mangues et légumes, et le riz était l’aliment de base."
+     },
+     "src": {
+      "en": "Ibn Battuta, reported by V. V. Matveiev, ch. 18, p. 463; T. Tamrat, ch. 17, p. 429",
+      "fr": "Ibn Battuta, cité par V. V. Matveiev, chap. 18, p. 463 ; T. Tamrat, chap. 17, p. 429"
+     }
+    },
+    {
+     "id": "moga-sultan",
+     "place": {
+      "en": "Mogadishu",
+      "fr": "Mogadiscio"
+     },
+     "ll": [
+      45.34,
+      2.04
+     ],
+     "kind": "written",
+     "head": {
+      "en": "The sultan, a shaykh",
+      "fr": "Le sultan, un cheikh"
+     },
+     "text": {
+      "en": "The sultan of Mogadishu, Ibn Battuta says, was a shaykh, at the head of a firm organisation of powerful merchants, lawyers and officials. He stresses the many students of the Koran, and that most people followed the Shafi'i rite. In 1331 he describes the town as profoundly Islamised.",
+      "fr": "Le sultan de Mogadiscio, dit Ibn Battuta, était un cheikh, à la tête d’une organisation solide de puissants marchands, juristes et fonctionnaires. Il insiste sur les nombreux étudiants du Coran, et sur la prédominance du rite chaféite. En 1331, il décrit la ville comme profondément islamisée."
+     },
+     "src": {
+      "en": "Ibn Battuta, reported by T. Tamrat, ch. 17, p. 429; V. V. Matveiev, ch. 18, p. 468",
+      "fr": "Ibn Battuta, cité par T. Tamrat, chap. 17, p. 429 ; V. V. Matveiev, chap. 18, p. 468"
+     }
+    },
+    {
+     "id": "kilwa-town",
+     "place": {
+      "en": "Kilwa",
+      "fr": "Kilwa"
+     },
+     "ll": [
+      39.51,
+      -8.96
+     ],
+     "kind": "written",
+     "head": {
+      "en": "'One of the most beautiful towns'",
+      "fr": "« L’une des plus belles villes »"
+     },
+     "text": {
+      "en": "Ibn Battuta called Kilwa one of the most beautiful towns in the world. Of its people he wrote that faith and righteousness were their foremost qualities, and that their sultan honoured the faithful and the noble. Kilwa had its kadis, judges of Muslim law.",
+      "fr": "Ibn Battuta appela Kilwa l’une des plus belles villes du monde. De ses habitants, il écrivit que la foi et la droiture étaient leurs premières qualités, et que leur sultan honorait les croyants et les nobles. Kilwa avait ses cadis, juges de la loi musulmane."
+     },
+     "src": {
+      "en": "Ibn Battuta, reported by V. V. Matveiev, ch. 18, pp. 468–9; J. Devisse, ch. 26, p. 658",
+      "fr": "Ibn Battuta, cité par V. V. Matveiev, chap. 18, p. 468-469 ; J. Devisse, chap. 26, p. 658"
+     }
+    },
+    {
+     "id": "kilwa-stone",
+     "place": {
+      "en": "Kilwa",
+      "fr": "Kilwa"
+     },
+     "ll": [
+      39.51,
+      -8.96
+     ],
+     "kind": "archaeology",
+     "head": {
+      "en": "Domes set with porcelain",
+      "fr": "Des coupoles serties de porcelaine"
+     },
+     "text": {
+      "en": "In the fourteenth century Kilwa grew rich in building as in trade. Builders laid undressed stone in coral-lime mortar and raised domes, vaults and stone columns, found then only at Kilwa. They set glazed bowls of Chinese and Persian porcelain into the vaults and cupolas. The archaeologist Chittick dated the palace and trading centre of Husuni Kubwa to this century, from the name of the sultan al-Hasan ibn Sulayman inscribed there.",
+      "fr": "Au XIVe siècle, Kilwa s’enrichit dans la construction comme dans le commerce. Les bâtisseurs posaient la pierre brute dans un mortier de chaux de corail et élevaient coupoles, voûtes et colonnes de pierre, que l’on ne trouvait alors qu’à Kilwa. Ils sertissaient des bols vernissés de porcelaine chinoise et persane dans les voûtes et les coupoles. L’archéologue Chittick data de ce siècle le palais et centre de commerce de Husuni Kubwa, d’après le nom du sultan al-Hasan ibn Sulayman qui y figure."
+     },
+     "note": {
+      "en": "The book's dates follow Chittick's work of the 1960s–70s; newer research may differ.",
+      "fr": "Les dates du livre suivent les travaux de Chittick des années 1960-1970 ; des recherches plus récentes peuvent différer."
+     },
+     "src": {
+      "en": "V. V. Matveiev, ch. 18, pp. 470–1",
+      "fr": "V. V. Matveiev, chap. 18, p. 470-471"
+     }
+    },
+    {
+     "id": "kilwa-cloth",
+     "place": {
+      "en": "Kilwa",
+      "fr": "Kilwa"
+     },
+     "ll": [
+      39.51,
+      -8.96
+     ],
+     "kind": "tradition",
+     "head": {
+      "en": "An island for a length of cloth",
+      "fr": "Une île pour une longueur d’étoffe"
+     },
+     "text": {
+      "en": "The Kilwa Chronicle tells that the island of Kilwa was bought for a length of cloth as long as the island's whole shoreline. It is a story, not a record, but it shows how much cloth mattered in the trade of the coast.",
+      "fr": "La Chronique de Kilwa raconte que l’île fut achetée pour une longueur d’étoffe égale à tout le tour de son rivage. C’est un récit, non un témoignage, mais il montre combien l’étoffe comptait dans le commerce de la côte."
+     },
+     "src": {
+      "en": "The Kilwa Chronicle, reported by V. V. Matveiev, ch. 18, p. 465",
+      "fr": "La Chronique de Kilwa, citée par V. V. Matveiev, chap. 18, p. 465"
+     }
+    },
+    {
+     "id": "kilwa-trade",
+     "place": {
+      "en": "Kilwa",
+      "fr": "Kilwa"
+     },
+     "ll": [
+      39.51,
+      -8.96
+     ],
+     "kind": "written",
+     "head": {
+      "en": "What the coast sold",
+      "fr": "Ce que vendait la côte"
+     },
+     "text": {
+      "en": "The coast's main exports were ivory and gold, and also enslaved people: Ibn Battuta refers to slave raids. Rhinoceros horn, ambergris, pearls and shells went out too. Celadon and blue-and-white porcelain came in, and great quantities of cotton cloth, some imported, some made locally.",
+      "fr": "Les principales exportations de la côte étaient l’ivoire et l’or, et aussi des personnes réduites en esclavage : Ibn Battuta mentionne des razzias d’esclaves. Partaient aussi corne de rhinocéros, ambre gris, perles et coquillages. Arrivaient céladons et porcelaines bleu et blanc, et de grandes quantités d’étoffe de coton, importée ou faite sur place."
+     },
+     "src": {
+      "en": "V. V. Matveiev, ch. 18, p. 465",
+      "fr": "V. V. Matveiev, chap. 18, p. 465"
+     }
+    },
+    {
+     "id": "sofala",
+     "place": {
+      "en": "Sofala",
+      "fr": "Sofala"
+     },
+     "ll": [
+      34.75,
+      -20.16
+     ],
+     "kind": "written",
+     "offroute": true,
+     "side": "right",
+     "head": {
+      "en": "Gold from a month inland",
+      "fr": "L’or, à un mois de l’intérieur"
+     },
+     "text": {
+      "en": "At Kilwa, Ibn Battuta heard of the gold trade of Sofala, further south. The gold, he wrote, came from 'Yufi in the land of the Limis', a month's journey inland from Sofala. No one knows where Yufi was. He did not go there himself.",
+      "fr": "À Kilwa, Ibn Battuta entendit parler du commerce de l’or de Sofala, plus au sud. L’or, écrivit-il, venait de « Yufi, au pays des Limis », à un mois de marche de Sofala vers l’intérieur. Nul ne sait où se trouvait Yufi. Il n’y alla pas lui-même."
+     },
+     "counter": {
+      "label": {
+       "en": "From Sofala to the gold",
+       "fr": "De Sofala à l’or"
+      },
+      "value": {
+       "en": "a month's journey",
+       "fr": "un mois de marche"
+      }
+     },
+     "src": {
+      "en": "Ibn Battuta, reported by B. M. Fagan, ch. 21, p. 534 and n. 10",
+      "fr": "Ibn Battuta, cité par B. M. Fagan, chap. 21, p. 534 and n. 10"
+     }
+    },
+    {
+     "id": "link",
+     "place": {
+      "en": "Kilwa and the interior",
+      "fr": "Kilwa et l’intérieur"
+     },
+     "ll": [
+      35.0,
+      -14.0
+     ],
+     "kind": "debated",
+     "overview": true,
+     "head": {
+      "en": "A link to Great Zimbabwe?",
+      "fr": "Un lien avec le Grand Zimbabwe ?"
+     },
+     "text": {
+      "en": "Perhaps it is not without significance, writes the archaeologist B. M. Fagan, that Ibn Battuta heard of Sofala's gold at Kilwa. A coin of a Kilwa sultan was found at Great Zimbabwe, far inland. How exactly the coast and the plateau were linked remains a question of interpretation.",
+      "fr": "Ce n’est peut-être pas sans importance, écrit l’archéologue B. M. Fagan, qu’Ibn Battuta ait entendu parler de l’or de Sofala à Kilwa. Une pièce d’un sultan de Kilwa a été trouvée au Grand Zimbabwe, loin à l’intérieur. Comment la côte et le plateau étaient liés reste une question d’interprétation."
+     },
+     "src": {
+      "en": "B. M. Fagan, ch. 21, p. 534 and n. 10",
+      "fr": "B. M. Fagan, chap. 21, p. 534 and n. 10"
+     }
+    }
+   ]
+  },
+  {
+   "id": "askiya",
+   "title": {
+    "en": "Askiya Muhammad goes to Mecca",
+    "fr": "L’askia Mohammed va à La Mecque"
+   },
+   "dates": {
+    "en": "1496–7",
+    "fr": "1496-1497"
+   },
+   "intro": {
+    "en": "A new ruler of Songhay makes the pilgrimage and comes home 'caliph of the Sudan'. Compare it with Mansa Musa's journey: Musa's is known from Arab writers of his own century, Askiya's mainly from the two Timbuktu chronicles, written about a hundred and fifty years later, in the mid-seventeenth century.",
+    "fr": "Un nouveau souverain du Songhay fait le pèlerinage et revient « calife du Soudan ». Comparez avec le voyage de Mansa Musa : celui de Musa est connu par des auteurs arabes de son siècle, celui de l’askia surtout par les deux chroniques de Tombouctou, écrites quelque cent cinquante ans plus tard, au milieu du XVIIe siècle."
+   },
+   "route": {
+    "en": "The book gives no route. The dotted line only joins the places it names.",
+    "fr": "Le livre ne donne aucun itinéraire. Le pointillé ne fait que joindre les lieux qu’il nomme."
+   },
+   "stops": [
+    {
+     "id": "seize",
+     "place": {
+      "en": "Gao",
+      "fr": "Gao"
+     },
+     "ll": [
+      -0.04,
+      16.27
+     ],
+     "kind": "written",
+     "head": {
+      "en": "A new dynasty",
+      "fr": "Une nouvelle dynastie"
+     },
+     "text": {
+      "en": "After the death of Sunni 'Ali in 1492, his son refused to become a Muslim. An Islamic faction rose against him and defeated him at Anfao, near Gao. Muhammad Ture seized power, took the title of askiya and founded an Islamic dynasty. The book's author describes him as illiterate but a fervent Muslim, moderate and far-sighted.",
+      "fr": "Après la mort de Sonni Ali en 1492, son fils refusa de se convertir à l’islam. Une faction musulmane se souleva et le vainquit à Anfao, près de Gao. Mohammed Touré prit le pouvoir, porta le titre d’askia et fonda une dynastie musulmane. L’auteur du chapitre le décrit comme illettré mais musulman fervent, modéré et clairvoyant."
+     },
+     "src": {
+      "en": "S. M. Cissoko, ch. 8, p. 193",
+      "fr": "S. M. Cissoko, chap. 8, p. 193"
+     }
+    },
+    {
+     "id": "setout",
+     "place": {
+      "en": "Gao",
+      "fr": "Gao"
+     },
+     "ll": [
+      -0.04,
+      16.27
+     ],
+     "kind": "written",
+     "head": {
+      "en": "Piety and policy",
+      "fr": "Piété et politique"
+     },
+     "text": {
+      "en": "The great event of the start of his reign was not a conquest but his pilgrimage. For reasons of both piety and policy, he set out for Mecca in 1496–7, with an army of 800 horsemen and many scholars, carrying nearly 300,000 dinars for his expenses.",
+      "fr": "Le grand événement du début de son règne ne fut pas une conquête mais son pèlerinage. Pour des raisons à la fois de piété et de politique, il partit pour La Mecque en 1496-1497, avec une armée de 800 cavaliers et de nombreux lettrés, emportant près de 300 000 dinars pour ses dépenses."
+     },
+     "counter": {
+      "label": {
+       "en": "With him",
+       "fr": "Avec lui"
+      },
+      "value": {
+       "en": "800 horsemen · 300,000 dinars",
+       "fr": "800 cavaliers · 300 000 dinars"
+      }
+     },
+     "note": {
+      "en": "These figures come from chronicles written about 150 years later.",
+      "fr": "Ces chiffres viennent de chroniques écrites quelque 150 ans plus tard."
+     },
+     "src": {
+      "en": "The Timbuktu chronicles, reported by S. M. Cissoko, ch. 8, p. 194",
+      "fr": "Les chroniques de Tombouctou, citées par S. M. Cissoko, chap. 8, p. 194"
+     }
+    },
+    {
+     "id": "cairo",
+     "place": {
+      "en": "Cairo",
+      "fr": "Le Caire"
+     },
+     "ll": [
+      31.24,
+      30.04
+     ],
+     "kind": "written",
+     "head": {
+      "en": "Advice in Cairo",
+      "fr": "Des conseils au Caire"
+     },
+     "text": {
+      "en": "In Cairo he visited one of the pillars of Islam, al-Suyuti, grand master of al-Azhar, who advised him on how to govern. Egypt had changed since Mansa Musa's day: the Mamluk sultans now taxed pilgrims heavily and saw them mainly as a source of gold.",
+      "fr": "Au Caire, il rendit visite à l’un des piliers de l’islam, al-Suyuti, grand maître d’al-Azhar, qui le conseilla sur l’art de gouverner. L’Égypte avait changé depuis Mansa Musa : les sultans mamelouks taxaient désormais lourdement les pèlerins et voyaient surtout en eux une source d’or."
+     },
+     "src": {
+      "en": "S. M. Cissoko, ch. 8, p. 194; J. C. Garcin, ch. 15, p. 394",
+      "fr": "S. M. Cissoko, chap. 8, p. 194 ; J. C. Garcin, chap. 15, p. 394"
+     }
+    },
+    {
+     "id": "mecca",
+     "place": {
+      "en": "Mecca",
+      "fr": "La Mecque"
+     },
+     "ll": [
+      39.83,
+      21.42
+     ],
+     "kind": "written",
+     "head": {
+      "en": "Caliph of the Sudan",
+      "fr": "Calife du Soudan"
+     },
+     "text": {
+      "en": "In Mecca he bought a concession for pilgrims from the Sudan. From the sharif of Mecca he obtained the title and insignia of caliph of the Sudan, and an ambassador, Sharif al-Sakli, who was sent to his empire.",
+      "fr": "À La Mecque, il acheta une concession pour les pèlerins du Soudan. Du chérif de La Mecque, il obtint le titre et les insignes de calife du Soudan, et un ambassadeur, le chérif al-Sakli, qui fut envoyé dans son empire."
+     },
+     "src": {
+      "en": "The Timbuktu chronicles, reported by S. M. Cissoko, ch. 8, p. 194",
+      "fr": "Les chroniques de Tombouctou, citées par S. M. Cissoko, chap. 8, p. 194"
+     }
+    },
+    {
+     "id": "home",
+     "place": {
+      "en": "Gao",
+      "fr": "Gao"
+     },
+     "ll": [
+      -0.04,
+      16.27
+     ],
+     "kind": "written",
+     "head": {
+      "en": "Home, legitimised",
+      "fr": "Le retour, légitimé"
+     },
+     "text": {
+      "en": "He came back to the Sudan legitimised in Muslim eyes, his power acknowledged by all. He appointed kadis in the Muslim cities, reorganised the court and its protocol, tried to bring in accurate weights and measures and had them inspected, and kept the markets in order with a large staff of inspectors. The book's author calls him an enlightened sovereign.",
+      "fr": "Il revint au Soudan légitimé aux yeux des musulmans, son pouvoir reconnu de tous. Il nomma des cadis dans les villes musulmanes, réorganisa la cour et son protocole, chercha à introduire des poids et mesures exacts et à les faire contrôler, et tint les marchés en ordre grâce à de nombreux inspecteurs. L’auteur du chapitre l’appelle un souverain éclairé."
+     },
+     "src": {
+      "en": "S. M. Cissoko, ch. 8, p. 194",
+      "fr": "S. M. Cissoko, chap. 8, p. 194"
+     }
+    },
+    {
+     "id": "canal",
+     "place": {
+      "en": "Timbuktu",
+      "fr": "Tombouctou"
+     },
+     "ll": [
+      -3.0,
+      16.77
+     ],
+     "kind": "tradition",
+     "head": {
+      "en": "A canal to Timbuktu",
+      "fr": "Un canal vers Tombouctou"
+     },
+     "text": {
+      "en": "He is said to have dug a canal between Kabara, the river port, and Timbuktu. The story is oral tradition recorded in Timbuktu, where people still point out the course of the canal.",
+      "fr": "On dit qu’il fit creuser un canal entre Kabara, le port fluvial, et Tombouctou. Le récit vient de la tradition orale recueillie à Tombouctou, où l’on montre encore le tracé du canal."
+     },
+     "src": {
+      "en": "Oral tradition, reported by S. M. Cissoko, ch. 8, p. 194 n. 14",
+      "fr": "Tradition orale, rapportée par S. M. Cissoko, chap. 8, p. 194 n. 14"
+     },
+     "offroute": true,
+     "side": "left"
+    },
+    {
+     "id": "cost",
+     "place": {
+      "en": "Gao",
+      "fr": "Gao"
+     },
+     "ll": [
+      -0.04,
+      16.27
+     ],
+     "kind": "written",
+     "head": {
+      "en": "The other side of the reign",
+      "fr": "L’autre face du règne"
+     },
+     "text": {
+      "en": "He encouraged farming by setting up many farming settlements of enslaved people brought back from his wars. With scholars at his side, he attacked the old cults, hunted down Sunni's companions as 'bad Muslims', imposed Maliki law on a number of communities and waged holy war against the Mossi.",
+      "fr": "Il encouragea l’agriculture en créant de nombreux villages de culture peuplés de captifs ramenés de ses guerres. Entouré de lettrés, il s’attaqua aux anciens cultes, pourchassa les compagnons de Sonni comme « mauvais musulmans », imposa le droit malékite à plusieurs communautés et mena la guerre sainte contre les Mossi."
+     },
+     "src": {
+      "en": "S. M. Cissoko, ch. 8, pp. 194, 208",
+      "fr": "S. M. Cissoko, chap. 8, p. 194, 208"
+     }
+    },
+    {
+     "id": "portraits",
+     "place": {
+      "en": "Gao",
+      "fr": "Gao"
+     },
+     "ll": [
+      -0.04,
+      16.27
+     ],
+     "kind": "debated",
+     "overview": true,
+     "head": {
+      "en": "Who wrote the story?",
+      "fr": "Qui a écrit l’histoire ?"
+     },
+     "text": {
+      "en": "Our main sources, the two Timbuktu chronicles, were written by Sudanese authors in the mid-seventeenth century. The Muslim scholars of Timbuktu, two centuries after his time, described Sunni 'Ali, the ruler before Askiya Muhammad, as cruel, tyrannical and debauched; he had kept the old religion of Songhay. Historians have since rehabilitated him. It helps to remember who wrote the story.",
+      "fr": "Nos principales sources, les deux chroniques de Tombouctou, furent écrites par des auteurs soudanais au milieu du XVIIe siècle. Les lettrés musulmans de Tombouctou, deux siècles après lui, ont décrit Sonni Ali, le prédécesseur de l’askia Mohammed, comme cruel, tyrannique et débauché ; il était resté fidèle à la religion ancienne du Songhay. Les historiens l’ont depuis réhabilité. Il est utile de se rappeler qui a écrit l’histoire."
+     },
+     "src": {
+      "en": "S. M. Cissoko, ch. 8, p. 193 and n. 11; p. 187 n. 1",
+      "fr": "S. M. Cissoko, chap. 8, p. 193 et n. 11 ; p. 187 n. 1"
+     }
+    }
+   ]
+  },
+  {
+   "id": "china",
+   "title": {
+    "en": "Porcelain, fleets and a giraffe",
+    "fr": "Porcelaine, flottes et girafe"
+   },
+   "dates": {
+    "en": "c. 1150–1450",
+    "fr": "vers 1150-1450"
+   },
+   "intro": {
+    "en": "For centuries Chinese porcelain reached the East African coast on other people's ships. Then, early in the fifteenth century, Chinese fleets came themselves, twice, and an African delegation went to the emperor's court. Most of this story is told by objects found in the ground and by Chinese records.",
+    "fr": "Pendant des siècles, la porcelaine chinoise atteignit la côte est-africaine sur les navires des autres. Puis, au début du XVe siècle, des flottes chinoises vinrent elles-mêmes, à deux reprises, et une délégation africaine se rendit à la cour de l’empereur. L’essentiel de cette histoire est raconté par des objets trouvés dans le sol et par des archives chinoises."
+   },
+   "route": {
+    "en": "Peking lies beyond the edge of this map. The book does not give the fleets' courses; the line only joins the places it names.",
+    "fr": "Pékin se trouve au-delà du bord de cette carte. Le livre ne donne pas la route des flottes ; le trait ne fait que joindre les lieux qu’il nomme."
+   },
+   "stops": [
+    {
+     "id": "sung",
+     "place": {
+      "en": "Kilwa",
+      "fr": "Kilwa"
+     },
+     "ll": [
+      39.51,
+      -8.96
+     ],
+     "kind": "archaeology",
+     "head": {
+      "en": "A bowl from far away",
+      "fr": "Un bol venu de loin"
+     },
+     "text": {
+      "en": "In the middle of the twelfth century Kilwa began to import Chinese Sung porcelain, with a little celadon. It came on Arab and Persian ships: Chinese vessels did not yet sail these waters.",
+      "fr": "Au milieu du XIIe siècle, Kilwa commença à importer de la porcelaine chinoise Song, avec un peu de céladon. Elle arrivait sur des navires arabes et persans : les vaisseaux chinois ne naviguaient pas encore dans ces eaux."
+     },
+     "src": {
+      "en": "V. V. Matveiev, ch. 18, pp. 460, 467",
+      "fr": "V. V. Matveiev, chap. 18, p. 460, 467"
+     }
+    },
+    {
+     "id": "walls",
+     "place": {
+      "en": "Kilwa",
+      "fr": "Kilwa"
+     },
+     "ll": [
+      39.51,
+      -8.96
+     ],
+     "kind": "archaeology",
+     "head": {
+      "en": "Porcelain in the walls",
+      "fr": "La porcelaine dans les murs"
+     },
+     "text": {
+      "en": "By the fifteenth century there was twice as much Chinese porcelain at Kilwa as Muslim earthenware, celadon and blue-and-white in about equal amounts. Builders set glazed bowls into vaults and domes. On Pate Island a Chinese plate was set into a tomb at Siyu, and on Mafia plates were set into the kibla wall of the Juma mosque.",
+      "fr": "Au XVe siècle, il y avait à Kilwa deux fois plus de porcelaine chinoise que de céramique musulmane, céladons et bleu et blanc à parts à peu près égales. Les bâtisseurs sertissaient des bols vernissés dans les voûtes et les coupoles. Sur l’île de Pate, une assiette chinoise fut sertie dans une tombe à Siyu ; à Mafia, des assiettes dans le mur de la qibla de la mosquée Juma."
+     },
+     "src": {
+      "en": "V. V. Matveiev, ch. 18, pp. 462 (pl. 18.1–18.2), 465, 471",
+      "fr": "V. V. Matveiev, chap. 18, p. 462 (pl. 18.1-18.2), 465, 471"
+     }
+    },
+    {
+     "id": "fleet",
+     "place": {
+      "en": "Malindi",
+      "fr": "Malindi"
+     },
+     "ll": [
+      40.12,
+      -3.22
+     ],
+     "kind": "written",
+     "fleet": [
+      [
+       40.12,
+       -3.22
+      ],
+      [
+       62.0,
+       6.0
+      ]
+     ],
+     "head": {
+      "en": "The fleet of Zheng He",
+      "fr": "La flotte de Zheng He"
+     },
+     "text": {
+      "en": "A Chinese fleet of ships enormous for their time, under Zheng He, a Muslim from Yunnan, made seven great voyages across the Indian Ocean between 1405 and 1433. Twice it called at the African coast. On the first of these voyages it sailed as far as Malindi.",
+      "fr": "Une flotte chinoise aux navires immenses pour l’époque, commandée par Zheng He, un musulman du Yunnan, fit sept grands voyages à travers l’océan Indien entre 1405 et 1433. À deux reprises, elle fit escale sur la côte africaine. Lors du premier de ces voyages, elle alla jusqu’à Malindi."
+     },
+     "counter": {
+      "label": {
+       "en": "A Chinese ship · a Portuguese ship",
+       "fr": "Un navire chinois · un navire portugais"
+      },
+      "value": {
+       "en": "1,500 tonnes · 300 tonnes",
+       "fr": "1 500 tonnes · 300 tonnes"
+      }
+     },
+     "note": {
+      "en": "The book gives the dates of the African calls as 1417–19 and 1431–33 in one chapter, and 1417–19 and 1421–22 in another.",
+      "fr": "Le livre date les escales africaines de 1417-1419 et 1431-1433 dans un chapitre, de 1417-1419 et 1421-1422 dans un autre."
+     },
+     "src": {
+      "en": "J. Devisse, ch. 26, p. 658 and n. 69; V. V. Matveiev, ch. 18, p. 467",
+      "fr": "J. Devisse, chap. 26, p. 658 et n. 69 ; V. V. Matveiev, chap. 18, p. 467"
+     }
+    },
+    {
+     "id": "giraffe",
+     "place": {
+      "en": "Malindi",
+      "fr": "Malindi"
+     },
+     "ll": [
+      40.12,
+      -3.22
+     ],
+     "kind": "written",
+     "fleet": [
+      [
+       40.12,
+       -3.22
+      ],
+      [
+       62.0,
+       6.0
+      ]
+     ],
+     "head": {
+      "en": "A giraffe for the emperor",
+      "fr": "Une girafe pour l’empereur"
+     },
+     "text": {
+      "en": "A delegation from Malindi had gone to the imperial court at Peking to present a giraffe, in 1415. On its first voyage to Africa the fleet brought the delegation home. A Chinese painting of 1444 shows a giraffe, no doubt that one. In 1470 the Ming chronicles described a zebra precisely.",
+      "fr": "Une délégation de Malindi s’était rendue à la cour impériale de Pékin pour y présenter une girafe, en 1415. Lors de son premier voyage en Afrique, la flotte ramena la délégation chez elle. Une peinture chinoise de 1444 montre une girafe, sans doute celle-là. En 1470, les chroniques Ming décrivirent précisément un zèbre."
+     },
+     "note": {
+      "en": "The lights leave the map towards China; Peking lies beyond its edge.",
+      "fr": "Les lumières quittent la carte vers la Chine ; Pékin se trouve au-delà de son bord."
+     },
+     "src": {
+      "en": "J. Devisse, ch. 26, p. 658",
+      "fr": "J. Devisse, chap. 26, p. 658"
+     }
+    },
+    {
+     "id": "exports",
+     "place": {
+      "en": "Brava and Mogadishu",
+      "fr": "Brava et Mogadiscio"
+     },
+     "label": {
+      "en": "Brava, Mogadishu",
+      "fr": "Brava, Mogadiscio"
+     },
+     "ll": [
+      44.6,
+      1.5
+     ],
+     "kind": "written",
+     "head": {
+      "en": "What China wanted",
+      "fr": "Ce que voulait la Chine"
+     },
+     "text": {
+      "en": "Brava and Mogadishu are named in the reports of the second voyage. Chinese sources list four main exports from East Africa, gold, amber, yellow sandalwood and ivory, and also the slave trade. Fifteenth-century Chinese sources describe the houses of Kilwa, four and five storeys high.",
+      "fr": "Brava et Mogadiscio sont nommées dans les rapports du second voyage. Les sources chinoises citent quatre grandes exportations d’Afrique orientale, l’or, l’ambre, le santal jaune et l’ivoire, et aussi la traite des esclaves. Des sources chinoises du XVe siècle décrivent les maisons de Kilwa, hautes de quatre et cinq étages."
+     },
+     "src": {
+      "en": "J. Devisse, ch. 26, p. 658",
+      "fr": "J. Devisse, chap. 26, p. 658"
+     }
+    },
+    {
+     "id": "after",
+     "place": {
+      "en": "Songo Mnara",
+      "fr": "Songo Mnara"
+     },
+     "ll": [
+      39.56,
+      -9.07
+     ],
+     "kind": "archaeology",
+     "side": "right",
+     "head": {
+      "en": "After the fleets",
+      "fr": "Après les flottes"
+     },
+     "text": {
+      "en": "The voyages were suddenly stopped by events inside China. Porcelain and silk went on reaching East African markets on Arab, Persian and Gujarati ships. On the coral island of Songo Mnara, near Kilwa, the archaeologist Mathew found glazed ware from Thailand and much Chinese porcelain from about 1127 to 1450.",
+      "fr": "Les voyages furent brusquement interrompus par des événements intérieurs à la Chine. Porcelaine et soie continuèrent d’arriver sur les marchés est-africains à bord de navires arabes, persans et gujaratis. Sur l’île corallienne de Songo Mnara, près de Kilwa, l’archéologue Mathew trouva des céramiques glaçurées de Thaïlande et beaucoup de porcelaine chinoise datée d’environ 1127 à 1450."
+     },
+     "src": {
+      "en": "J. Devisse, ch. 26, pp. 658–9",
+      "fr": "J. Devisse, chap. 26, p. 658-9"
+     }
+    },
+    {
+     "id": "kanem",
+     "place": {
+      "en": "Another giraffe: Kanem to Tunis",
+      "fr": "Une autre girafe : du Kanem à Tunis"
+     },
+     "label": {
+      "en": "Tunis",
+      "fr": "Tunis"
+     },
+     "ll": [
+      10.18,
+      36.8
+     ],
+     "kind": "written",
+     "offroute": true,
+     "head": {
+      "en": "A giraffe that caused a stir",
+      "fr": "Une girafe qui fit sensation"
+     },
+     "text": {
+      "en": "Africa's giraffes had travelled as gifts before. Ibn Khaldun records that in 1268 the ruler of Kanem and lord of Bornu, by Lake Chad, sent a giraffe to the Hafsid sultan al-Mustansir, and that it caused a great stir in Tunis.",
+      "fr": "Les girafes d’Afrique avaient déjà voyagé comme présents. Ibn Khaldoun rapporte qu’en 1268 le souverain du Kanem, seigneur du Bornou, près du lac Tchad, envoya une girafe au sultan hafside al-Mustansir, et qu’elle fit grande sensation à Tunis."
+     },
+     "src": {
+      "en": "Ibn Khaldun, reported by D. Lange, ch. 10, p. 250 n. 33",
+      "fr": "Ibn Khaldoun, cité par D. Lange, chap. 10, p. 250 n. 33"
+     }
+    }
+   ]
+  },
+  {
+   "id": "kongo",
+   "title": {
+    "en": "Ships down the coast: the slave trade begins, Kongo meets Portugal",
+    "fr": "Des navires le long de la côte : la traite commence, le Kongo rencontre le Portugal"
+   },
+   "dates": {
+    "en": "1444–1494",
+    "fr": "1444-1494"
+   },
+   "intro": {
+    "en": "In the last decades of the period, Portuguese ships worked their way down the Atlantic coast. They came for gold, and they began the Atlantic slave trade. In 1483 they reached the river Zaire (Congo) and the kingdom of Kongo. This journey tells both stories, from Portuguese records and from Kongo tradition, as the book reports them.",
+    "fr": "Dans les dernières décennies de la période, des navires portugais descendirent peu à peu la côte atlantique. Ils venaient pour l’or, et ils commencèrent la traite atlantique des esclaves. En 1483, ils atteignirent le fleuve Zaïre (Congo) et le royaume du Kongo. Ce voyage raconte les deux histoires, d’après les archives portugaises et la tradition kongo, telles que le livre les rapporte."
+   },
+   "route": {
+    "en": "The line follows the coast in the order the book gives; it is not a ship's course. Lagos, in Portugal, lies beyond the edge of this map.",
+    "fr": "Le trait suit la côte dans l’ordre du livre ; ce n’est pas la route d’un navire. Lagos, au Portugal, se trouve au-delà du bord de cette carte."
+   },
+   "stops": [
+    {
+     "id": "arguin",
+     "place": {
+      "en": "Arguin",
+      "fr": "Arguin"
+     },
+     "ll": [
+      -16.0,
+      20.4
+     ],
+     "kind": "written",
+     "side": "right",
+     "head": {
+      "en": "Goods for human beings",
+      "fr": "Des marchandises contre des êtres humains"
+     },
+     "text": {
+      "en": "In 1444 a company was set up at Lagos, in Portugal, to exploit the slave trade; that year 240 enslaved Africans were shared out at Lagos between Prince Henry, the church, the Franciscans and the merchants. In 1448 a 'regular trade', the exchange of goods for human beings, was established at Arguin, on this coast. It probably supplied several hundred people a year.",
+      "fr": "En 1444, une compagnie fut fondée à Lagos, au Portugal, pour exploiter la traite des esclaves ; cette année-là, 240 Africains réduits en esclavage furent répartis à Lagos entre le prince Henri, l’Église, les franciscains et les marchands. En 1448, un « commerce régulier », l’échange de marchandises contre des êtres humains, fut établi à Arguin, sur cette côte. Il fournit sans doute plusieurs centaines de personnes par an."
+     },
+     "src": {
+      "en": "J. Devisse with S. Labib, ch. 26, p. 670",
+      "fr": "J. Devisse avec S. Labib, chap. 26, p. 670"
+     }
+    },
+    {
+     "id": "senegambia",
+     "place": {
+      "en": "Cape Verde to Sine-Salum",
+      "fr": "Du cap Vert au Siné-Saloum"
+     },
+     "label": {
+      "en": "Cape Verde",
+      "fr": "Cap-Vert"
+     },
+     "ll": [
+      -16.6,
+      14.2
+     ],
+     "kind": "written",
+     "side": "right",
+     "head": {
+      "en": "Further south",
+      "fr": "Plus au sud"
+     },
+     "text": {
+      "en": "After 1460, some 1,000 people were taken from the land between Cape Verde and Sine-Salum. Further south, the book says, numbers for the fifteenth century are difficult to establish. Arrivals in Portugal are estimated at some 880 a year.",
+      "fr": "Après 1460, quelque 1 000 personnes furent enlevées dans la région comprise entre le cap Vert et le Siné-Saloum. Plus au sud, dit le livre, les chiffres du XVe siècle sont difficiles à établir. Les arrivées au Portugal sont estimées à quelque 880 par an."
+     },
+     "src": {
+      "en": "J. Devisse with S. Labib, ch. 26, p. 670",
+      "fr": "J. Devisse avec S. Labib, chap. 26, p. 670"
+     }
+    },
+    {
+     "id": "mouth",
+     "place": {
+      "en": "The mouth of the Zaire",
+      "fr": "L’embouchure du Zaïre"
+     },
+     "label": {
+      "en": "River mouth",
+      "fr": "Embouchure"
+     },
+     "ll": [
+      12.35,
+      -6.1
+     ],
+     "kind": "written",
+     "side": "left",
+     "head": {
+      "en": "A river like a road, 1483",
+      "fr": "Un fleuve comme une route, 1483"
+     },
+     "text": {
+      "en": "Since the fourteenth century the Portuguese and the Spaniards had dreamed of the famous Prester John as an ally against the Muslims. In 1483 Diogo Cão thought he had found the way to his kingdom through the mouth of the Congo. But no part of black Africa turned out to be Christian, or ready to fight Islam.",
+      "fr": "Depuis le XIVe siècle, Portugais et Espagnols rêvaient du fameux Prêtre Jean comme d’un allié contre les musulmans. En 1483, Diogo Cão crut avoir trouvé le chemin de son royaume par l’embouchure du Congo. Mais aucune partie de l’Afrique noire ne se révéla chrétienne, ni prête à combattre l’islam."
+     },
+     "src": {
+      "en": "J. Devisse with S. Labib, ch. 26, p. 668",
+      "fr": "J. Devisse avec S. Labib, chap. 26, p. 668"
+     },
+     "zoom": 0.42
+    },
+    {
+     "id": "rapids",
+     "place": {
+      "en": "The Yelada rapids",
+      "fr": "Les rapides de Yelada"
+     },
+     "label": {
+      "en": "Rapids",
+      "fr": "Rapides"
+     },
+     "ll": [
+      13.85,
+      -5.83
+     ],
+     "kind": "written",
+     "head": {
+      "en": "The way is barred",
+      "fr": "Le passage est barré"
+     },
+     "text": {
+      "en": "The river was so wide that it looked like an easy way into the interior. Upstream it was barred by the impassable Yelada rapids. Every Portuguese attempt to reach inland by water in these years ended in failure.",
+      "fr": "Le fleuve était si large qu’il semblait offrir un accès facile à l’intérieur. En amont, il était barré par les infranchissables rapides de Yelada. Toutes les tentatives portugaises de ces années pour pénétrer l’intérieur par les fleuves échouèrent."
+     },
+     "note": {
+      "en": "Position approximate.",
+      "fr": "Position approximative."
+     },
+     "src": {
+      "en": "J. Devisse with S. Labib, ch. 26, p. 667",
+      "fr": "J. Devisse avec S. Labib, chap. 26, p. 667"
+     },
+     "zoom": 0.42
+    },
+    {
+     "id": "kingdom",
+     "place": {
+      "en": "Mbanza Kongo",
+      "fr": "Mbanza Kongo"
+     },
+     "ll": [
+      14.24,
+      -6.27
+     ],
+     "kind": "tradition",
+     "side": "right",
+     "head": {
+      "en": "A kingdom with its own past",
+      "fr": "Un royaume et son passé"
+     },
+     "text": {
+      "en": "Kongo tradition says the kingdom was founded by Lukeni Nimi, who crossed the river from Bungu and conquered the chiefdom of Mbanza Kongo; conquerors and natives later mixed, 'nobles with nobles, commoners with commoners'. Around 1483 its heart was six provinces: Soyo, Mbamba, Nsundi, Mpangu, Mbata and Mpemba, which held the capital.",
+      "fr": "La tradition kongo dit que le royaume fut fondé par Lukeni Nimi, qui traversa le fleuve depuis le Bungu et conquit la chefferie de Mbanza Kongo ; conquérants et autochtones se mêlèrent ensuite, « nobles avec nobles, gens du commun avec gens du commun ». Vers 1483, son cœur comptait six provinces : Soyo, Mbamba, Nsundi, Mpangu, Mbata et Mpemba, où se trouvait la capitale."
+     },
+     "src": {
+      "en": "Kongo tradition (first written down in 1624), reported by J. Vansina, ch. 22, pp. 551, 573–4",
+      "fr": "Tradition kongo (notée pour la première fois en 1624), rapportée par J. Vansina, chap. 22, p. 551, 573-4"
+     },
+     "zoom": 0.42
+    },
+    {
+     "id": "money",
+     "place": {
+      "en": "Mbanza Kongo",
+      "fr": "Mbanza Kongo"
+     },
+     "ll": [
+      14.24,
+      -6.27
+     ],
+     "kind": "written",
+     "head": {
+      "en": "Shell money",
+      "fr": "Une monnaie de coquillages"
+     },
+     "text": {
+      "en": "The Portuguese found that Kongo already counted in a unit of account of its own, the nzimbu shell. Money was circulating when they arrived, there was an aristocracy, and enslaved people worked the fields. The capital was often described by Portuguese writers, but its site has not yet been thoroughly excavated.",
+      "fr": "Les Portugais constatèrent que le Kongo comptait déjà dans sa propre unité de compte, le coquillage nzimbu. La monnaie circulait à leur arrivée, il existait une aristocratie, et des esclaves travaillaient les champs. La capitale fut souvent décrite par les auteurs portugais, mais son site n’a pas encore été fouillé à fond."
+     },
+     "src": {
+      "en": "J. Vansina, ch. 22, pp. 557, 573, 575",
+      "fr": "J. Vansina, chap. 22, p. 557, 573, 575"
+     },
+     "zoom": 0.42
+    },
+    {
+     "id": "baptism",
+     "place": {
+      "en": "Mbanza Kongo",
+      "fr": "Mbanza Kongo"
+     },
+     "ll": [
+      14.24,
+      -6.27
+     ],
+     "kind": "written",
+     "head": {
+      "en": "3 May 1491",
+      "fr": "3 mai 1491"
+     },
+     "text": {
+      "en": "In 1483, answering a Portuguese embassy, King Nkuwu of Kongo asked for a mission. It came in 1491. Franciscans baptised him on 3 May; with them came carpenters, stock-breeders and stonemasons to teach their trades.",
+      "fr": "En 1483, en réponse à une ambassade portugaise, le roi Nkuwu du Kongo demanda une mission. Elle arriva en 1491. Des franciscains le baptisèrent le 3 mai ; avec eux vinrent des charpentiers, des éleveurs et des maçons pour enseigner leurs métiers."
+     },
+     "src": {
+      "en": "J. Devisse with S. Labib, ch. 26, p. 671",
+      "fr": "J. Devisse avec S. Labib, chap. 26, p. 671"
+     },
+     "zoom": 0.42
+    },
+    {
+     "id": "turn",
+     "place": {
+      "en": "Mbanza Kongo",
+      "fr": "Mbanza Kongo"
+     },
+     "ll": [
+      14.24,
+      -6.27
+     ],
+     "kind": "written",
+     "head": {
+      "en": "A change of mind",
+      "fr": "Un revirement"
+     },
+     "text": {
+      "en": "In 1493 or 1494 serious difficulties arose: the king turned away from the new religion rather than give up having several wives. The book calls the relationship 'ambiguous', with no decisive consequences at the time. 'Apostasy' is the word of the Portuguese and the Church.",
+      "fr": "En 1493 ou 1494, de sérieuses difficultés surgirent : le roi se détourna de la nouvelle religion plutôt que de renoncer à avoir plusieurs épouses. Le livre qualifie la relation d’« ambiguë », sans conséquence décisive sur le moment. « Apostasie » est le mot des Portugais et de l’Église."
+     },
+     "src": {
+      "en": "J. Devisse with S. Labib, ch. 26, p. 671",
+      "fr": "J. Devisse avec S. Labib, chap. 26, p. 671"
+     },
+     "zoom": 0.42
+    },
+    {
+     "id": "howmany",
+     "place": {
+      "en": "The Atlantic coast",
+      "fr": "La côte atlantique"
+     },
+     "ll": [
+      0.0,
+      0.0
+     ],
+     "kind": "debated",
+     "overview": true,
+     "head": {
+      "en": "The beginning of a long story",
+      "fr": "Le début d’une longue histoire"
+     },
+     "text": {
+      "en": "The best-informed estimate cited by the book, by the historian P. D. Curtin, is that about 175,000 people were taken from Africa in the fifteenth century. It is an estimate, and others add to it. The Atlantic slave trade had begun; the next volume of the history, and the next gate, take up what followed.",
+      "fr": "L’estimation la mieux informée que cite le livre, due à l’historien P. D. Curtin, est qu’environ 175 000 personnes furent enlevées d’Afrique au XVe siècle. C’est une estimation, que d’autres complètent. La traite atlantique avait commencé ; le volume suivant de l’histoire, et la porte suivante, reprennent la suite."
+     },
+     "src": {
+      "en": "J. Devisse with S. Labib, ch. 26, p. 670 n. 121 (P. D. Curtin, 1969)",
+      "fr": "J. Devisse avec S. Labib, chap. 26, p. 670 n. 121 (P. D. Curtin, 1969)"
+     }
+    }
+   ],
+   "zoom": 0.7
+  },
+  {
+   "id": "benin",
+   "zoom": 0.45,
+   "title": {
+    "en": "Ewuare rebuilds Benin and names it Edo",
+    "fr": "Ewuare rebâtit le Bénin et le nomme Edo"
+   },
+   "dates": {
+    "en": "15th century",
+    "fr": "XVe siècle"
+   },
+   "intro": {
+    "en": "No written source of Ewuare's own time survives. What we know comes from the traditions kept by the Benin court, from European visitors of the sixteenth and seventeenth centuries, and from archaeology, which has confirmed part of the story. The book gives no dates for his reign beyond 'the fifteenth century'.",
+    "fr": "Aucune source écrite de l’époque d’Ewuare ne subsiste. Ce que l’on sait vient des traditions gardées par la cour du Bénin, des visiteurs européens des XVIe et XVIIe siècles, et de l’archéologie, qui a confirmé une partie du récit. Le livre ne donne pas d’autres dates pour son règne que « le XVe siècle »."
+   },
+   "route": {
+    "en": "This story stays close to Benin City; the camera comes in near. Positions are approximate.",
+    "fr": "Cette histoire reste proche de la ville de Bénin ; la caméra s’approche. Les positions sont approximatives."
+   },
+   "stops": [
+    {
+     "id": "before",
+     "place": {
+      "en": "Benin",
+      "fr": "Bénin"
+     },
+     "ll": [
+      5.63,
+      6.34
+     ],
+     "kind": "tradition",
+     "head": {
+      "en": "First among equals",
+      "fr": "Premier parmi ses pairs"
+     },
+     "text": {
+      "en": "Tradition says an earlier ruler of Benin moved to a larger palace after an armed struggle with the ozama, the powerful chiefs of the descent groups, and created new titles for his court. Even so, he and his successors were hardly more than first among equals beside the ozama.",
+      "fr": "La tradition rapporte qu’un ancien souverain du Bénin s’installa dans un palais plus vaste après une lutte armée contre les ozama, les puissants chefs des lignages, et créa de nouveaux titres pour sa cour. Malgré cela, lui et ses successeurs n’étaient guère plus que les premiers parmi leurs pairs face aux ozama."
+     },
+     "src": {
+      "en": "Benin court tradition, reported by A. F. C. Ryder, ch. 14, p. 352",
+      "fr": "Tradition de la cour du Bénin, rapportée par A. F. C. Ryder, chap. 14, p. 352"
+     }
+    },
+    {
+     "id": "struggle",
+     "place": {
+      "en": "Benin",
+      "fr": "Bénin"
+     },
+     "ll": [
+      5.63,
+      6.34
+     ],
+     "kind": "tradition",
+     "head": {
+      "en": "A struggle for the throne",
+      "fr": "Une lutte pour le trône"
+     },
+     "text": {
+      "en": "In the fifteenth century a great upheaval came. Tradition gives it to a ruler known as Ewuare, who took the throne by ousting and killing a younger brother. Much of the capital is said to have been destroyed in the struggle.",
+      "fr": "Au XVe siècle survint un grand bouleversement. La tradition l’attribue à un souverain connu sous le nom d’Ewuare, qui prit le trône en écartant et en tuant un frère cadet. Une grande partie de la capitale aurait été détruite dans la lutte."
+     },
+     "src": {
+      "en": "Benin court tradition, reported by A. F. C. Ryder, ch. 14, p. 352",
+      "fr": "Tradition de la cour du Bénin, rapportée par A. F. C. Ryder, chap. 14, p. 352"
+     }
+    },
+    {
+     "id": "usurper",
+     "place": {
+      "en": "Benin",
+      "fr": "Bénin"
+     },
+     "ll": [
+      5.63,
+      6.34
+     ],
+     "kind": "debated",
+     "head": {
+      "en": "Heir, usurper or conqueror?",
+      "fr": "Héritier, usurpateur ou conquérant ?"
+     },
+     "text": {
+      "en": "The chapter's author, A. F. C. Ryder, doubts the story of the elder and the younger brother. It looks, he writes, like an attempt to keep the line of kings legitimate at a point where the list loses credibility. He is rather inclined to see in the violence of Ewuare's accession, and the deep changes that followed, a conquest of Benin by an outside power.",
+      "fr": "L’auteur du chapitre, A. F. C. Ryder, doute de l’histoire du frère aîné et du frère cadet. Elle ressemble, écrit-il, à une tentative de préserver la légitimité de la lignée royale à un moment où la liste perd sa crédibilité. Il incline plutôt à voir dans la violence de l’accession d’Ewuare, et dans les changements profonds qui suivirent, une conquête du Bénin par une puissance étrangère."
+     },
+     "src": {
+      "en": "A. F. C. Ryder, ch. 14, p. 352",
+      "fr": "A. F. C. Ryder, chap. 14, p. 352"
+     }
+    },
+    {
+     "id": "edo",
+     "place": {
+      "en": "Edo",
+      "fr": "Edo"
+     },
+     "ll": [
+      5.63,
+      6.34
+     ],
+     "kind": "tradition",
+     "head": {
+      "en": "A new plan, a new name",
+      "fr": "Un nouveau plan, un nouveau nom"
+     },
+     "text": {
+      "en": "Ewuare rebuilt his capital to a new plan and named it Edo, the name it still bears. In the centre a huge ditch and rampart were thrown up, cutting across older buildings. Within it a broad avenue separated the palace from the 'town', the quarters of the many guilds of craftsmen and ritual specialists who served the ruler.",
+      "fr": "Ewuare rebâtit sa capitale selon un nouveau plan et la nomma Edo, le nom qu’elle porte encore. Au centre, on creusa un immense fossé et on éleva un rempart, qui coupaient d’anciennes constructions. À l’intérieur, une large avenue séparait le palais de la « ville », les quartiers des nombreuses corporations d’artisans et de spécialistes rituels au service du souverain."
+     },
+     "src": {
+      "en": "Benin court tradition, reported by A. F. C. Ryder, ch. 14, p. 352",
+      "fr": "Tradition de la cour du Bénin, rapportée par A. F. C. Ryder, chap. 14, p. 352"
+     }
+    },
+    {
+     "id": "dig",
+     "place": {
+      "en": "Edo",
+      "fr": "Edo"
+     },
+     "ll": [
+      5.63,
+      6.34
+     ],
+     "kind": "archaeology",
+     "head": {
+      "en": "The spade confirms it",
+      "fr": "La fouille le confirme"
+     },
+     "text": {
+      "en": "Archaeology has confirmed the traditions that place the building of 'the great wall of Ewuare' and a major rebuilding of the palace in the fifteenth century. One excavation cut into the deepest part of the city walls. Digging also showed that Benin's famous lost-wax brass casting became important only in the sixteenth century, with large imports of European brass: no cast brass can be tied to Ewuare's time.",
+      "fr": "L’archéologie a confirmé les traditions qui placent au XVe siècle la construction du « grand mur d’Ewuare » et une importante reconstruction du palais. Une fouille a entaillé la partie la plus profonde des murs de la ville. Les fouilles ont aussi montré que la célèbre fonte du laiton à la cire perdue du Bénin ne prit de l’importance qu’au XVIe siècle, avec de grandes importations de laiton européen : aucun laiton coulé ne peut être rattaché à l’époque d’Ewuare."
+     },
+     "note": {
+      "en": "The book gives no measurements of the ditch or rampart, so they are not shown at full scale.",
+      "fr": "Le livre ne donne pas les dimensions du fossé ni du rempart : ils ne sont pas montrés en grandeur réelle."
+     },
+     "src": {
+      "en": "A. F. C. Ryder, ch. 14, p. 354; pl. 14.2, p. 355",
+      "fr": "A. F. C. Ryder, chap. 14, p. 354; pl. 14.2, p. 355"
+     }
+    },
+    {
+     "id": "palace",
+     "place": {
+      "en": "Edo",
+      "fr": "Edo"
+     },
+     "ll": [
+      5.63,
+      6.34
+     ],
+     "kind": "tradition",
+     "head": {
+      "en": "Every free man serves the palace",
+      "fr": "Chaque homme libre sert le palais"
+     },
+     "text": {
+      "en": "The palace had three departments, the wardrobe, the ruler's personal attendants and the women's quarters, each with three grades. There are grounds for thinking that every freeborn man had to serve a period in its lower ranks, then went home to his village. Ewuare also introduced facial marks for his subjects and called them 'slaves of the oba', a sign of their personal tie to the king.",
+      "fr": "Le palais comptait trois services, la garde-robe, les serviteurs personnels du souverain et les appartements des femmes, chacun à trois grades. On a des raisons de penser que chaque homme libre devait servir un temps dans ses rangs inférieurs, puis rentrait dans son village. Ewuare introduisit aussi des marques faciales pour ses sujets et les appela « esclaves de l’oba », signe de leur lien personnel avec le roi."
+     },
+     "src": {
+      "en": "Benin court tradition, reported by A. F. C. Ryder, ch. 14, pp. 352–3",
+      "fr": "Tradition de la cour du Bénin, rapportée par A. F. C. Ryder, chap. 14, p. 352-3"
+     }
+    },
+    {
+     "id": "rule",
+     "place": {
+      "en": "Edo",
+      "fr": "Edo"
+     },
+     "ll": [
+      5.63,
+      6.34
+     ],
+     "kind": "tradition",
+     "head": {
+      "en": "A king above the chiefs",
+      "fr": "Un roi au-dessus des chefs"
+     },
+     "text": {
+      "en": "He ruled with three bodies of titled chiefs, among them a new order of 'town' chiefs he created himself. He made the throne pass to the eldest son, giving his heir the title of edaiken, and brought in the yearly Igwe festival, in which the king's vital forces were renewed. Benin remembers him as a great magician.",
+      "fr": "Il gouvernait avec trois corps de chefs titrés, dont un nouvel ordre de chefs de la « ville » qu’il créa lui-même. Il fit passer le trône au fils aîné, donnant à son héritier le titre d’edaiken, et instaura la fête annuelle de l’Igwe, où les forces vitales du roi étaient renouvelées. Le Bénin se souvient de lui comme d’un grand magicien."
+     },
+     "src": {
+      "en": "Benin court tradition, reported by A. F. C. Ryder, ch. 14, p. 353",
+      "fr": "Tradition de la cour du Bénin, rapportée par A. F. C. Ryder, chap. 14, p. 353"
+     }
+    },
+    {
+     "id": "wars",
+     "place": {
+      "en": "Akure and Owo",
+      "fr": "Akure et Owo"
+     },
+     "label": {
+      "en": "Akure, Owo",
+      "fr": "Akure, Owo"
+     },
+     "ll": [
+      5.4,
+      7.22
+     ],
+     "kind": "tradition",
+     "head": {
+      "en": "A large kingdom, by war",
+      "fr": "Un grand royaume, par la guerre"
+     },
+     "text": {
+      "en": "Building a large kingdom meant constant war. Leading his armies himself, Ewuare conquered other Edo peoples, many Igbo west of the Niger and some eastern Yoruba, including, it is said, the towns of Akure and Owo. Distant conquests paid tribute; only the land within about 64 km of the capital was ruled directly, and there the king alone could impose death.",
+      "fr": "Bâtir un grand royaume signifiait une guerre constante. Menant lui-même ses armées, Ewuare soumit d’autres peuples edo, de nombreux Igbo à l’ouest du Niger et des Yoruba de l’Est, dont, dit-on, les villes d’Akure et d’Owo. Les conquêtes lointaines payaient tribut ; seul le territoire à environ 64 km de la capitale était gouverné directement, et là le roi seul pouvait imposer la mort."
+     },
+     "counter": {
+      "label": {
+       "en": "Ruled directly",
+       "fr": "Gouverné directement"
+      },
+      "value": {
+       "en": "within about 64 km",
+       "fr": "dans un rayon d’environ 64 km"
+      }
+     },
+     "src": {
+      "en": "Benin court tradition, reported by A. F. C. Ryder, ch. 14, p. 353",
+      "fr": "Tradition de la cour du Bénin, rapportée par A. F. C. Ryder, chap. 14, p. 353"
+     }
+    },
+    {
+     "id": "itsekiri",
+     "place": {
+      "en": "The Itsekiri",
+      "fr": "Les Itsekiri"
+     },
+     "ll": [
+      5.2,
+      5.8
+     ],
+     "kind": "tradition",
+     "nomark": true,
+     "head": {
+      "en": "A grandson called to rule",
+      "fr": "Un petit-fils appelé à régner"
+     },
+     "text": {
+      "en": "Some peoples may have asked for a ruler from Benin once Ewuare's dynasty was famous. The Itsekiri, an eastern branch of the Yoruba, received Ewuare's grandson Iginua as their ruler. He settled among them with Edo followers and founded a kingdom on the Benin pattern, which recognised the senior dynasty for centuries.",
+      "fr": "Certains peuples ont peut-être demandé un souverain venu du Bénin, une fois la dynastie d’Ewuare devenue prestigieuse. Les Itsekiri, une branche orientale des Yoruba, reçurent pour roi Iginua, petit-fils d’Ewuare. Il s’établit parmi eux avec des Edo et fonda un royaume sur le modèle du Bénin, qui reconnut pendant des siècles la primauté de la dynastie mère."
+     },
+     "note": {
+      "en": "No point is drawn: the book does not place the Itsekiri kingdom.",
+      "fr": "Aucun point n’est tracé : le livre ne situe pas le royaume itsekiri."
+     },
+     "src": {
+      "en": "Benin court tradition, reported by A. F. C. Ryder, ch. 14, p. 354",
+      "fr": "Tradition de la cour du Bénin, rapportée par A. F. C. Ryder, chap. 14, p. 354"
+     }
+    }
+   ]
+  },
+  {
+   "id": "timbuktu",
+   "zoom": 0.5,
+   "title": {
+    "en": "Timbuktu, city of scholars",
+    "fr": "Tombouctou, cité des savants"
+   },
+   "dates": {
+    "en": "c. 1100–1600",
+    "fr": "vers 1100-1600"
+   },
+   "intro": {
+    "en": "Timbuktu grew from a herders' camp into the 'holy town of the Sudan'. Most of its story comes from the two Timbuktu chronicles, written in the seventeenth century by scholars of the city itself, and from oral tradition.",
+    "fr": "Tombouctou passa d’un campement d’éleveurs à la « ville sainte du Soudan ». L’essentiel de son histoire vient des deux chroniques de Tombouctou, écrites au XVIIe siècle par des lettrés de la ville même, et de la tradition orale."
+   },
+   "route": {
+    "en": "The lights that appear around the city stand for its schools: a count made visible, not a map of where they stood.",
+    "fr": "Les lumières qui apparaissent autour de la ville figurent ses écoles : un nombre rendu visible, non un plan de leur emplacement."
+   },
+   "stops": [
+    {
+     "id": "camp",
+     "place": {
+      "en": "Timbuktu",
+      "fr": "Tombouctou"
+     },
+     "ll": [
+      -3.0,
+      16.77
+     ],
+     "kind": "written",
+     "head": {
+      "en": "Where land met water",
+      "fr": "Là où la terre rencontrait l’eau"
+     },
+     "text": {
+      "en": "Around 1100, the Timbuktu chronicle says, Tuareg came to these lands to pasture their herds and founded Timbuktu. At first it was where travellers by land met those who came by the river. The Songhay soon made it a crossroads of trade.",
+      "fr": "Vers 1100, dit la chronique de Tombouctou, des Touareg vinrent dans ces contrées faire paître leurs troupeaux et fondèrent Tombouctou. Au début, c’était là que les voyageurs venus par terre rencontraient ceux qui venaient par le fleuve. Les Songhay en firent vite un carrefour du commerce."
+     },
+     "src": {
+      "en": "The Ta'rikh al-Sudan, reported by D. T. Niane, ch. 6, p. 123",
+      "fr": "Le Ta’rikh al-Sudan, cité par D. T. Niane, chap. 6, p. 123"
+     }
+    },
+    {
+     "id": "mosque",
+     "place": {
+      "en": "Timbuktu",
+      "fr": "Tombouctou"
+     },
+     "ll": [
+      -3.0,
+      16.77
+     ],
+     "kind": "written",
+     "head": {
+      "en": "The great mosque",
+      "fr": "La grande mosquée"
+     },
+     "text": {
+      "en": "Mansa Musa's architect, Ishak al-Tuedjin, built the great mosque of Timbuktu, the djinguereber, and a royal palace. The chronicle credits Musa with the minaret of the great mosque.",
+      "fr": "L’architecte de Mansa Musa, Ishak al-Tuedjin, bâtit la grande mosquée de Tombouctou, le djinguereber, et un palais royal. La chronique attribue à Musa le minaret de la grande mosquée."
+     },
+     "src": {
+      "en": "D. T. Niane, ch. 6, p. 149; the Ta'rikh al-Sudan, reported by M. Izard, ch. 9, p. 212",
+      "fr": "D. T. Niane, chap. 6, p. 149 ; le Ta’rikh al-Sudan, cité par M. Izard, chap. 9, p. 212"
+     }
+    },
+    {
+     "id": "sack",
+     "place": {
+      "en": "Timbuktu",
+      "fr": "Tombouctou"
+     },
+     "ll": [
+      -3.0,
+      16.77
+     ],
+     "kind": "written",
+     "head": {
+      "en": "The city sacked",
+      "fr": "La ville saccagée"
+     },
+     "text": {
+      "en": "Under one of Musa's successors, the chronicle tells, the sultan of the Mossi attacked with a powerful army. The people of Mali fled and abandoned the city, which was pillaged and burned. The capture is usually dated around 1337. The Tuareg took Timbuktu around 1433, and Sunni 'Ali of Songhay in 1468.",
+      "fr": "Sous l’un des successeurs de Musa, raconte la chronique, le sultan des Mossi attaqua avec une puissante armée. Les gens du Mali s’enfuirent et abandonnèrent la ville, qui fut pillée et incendiée. On date généralement cette prise des environs de 1337. Les Touareg prirent Tombouctou vers 1433, et Sonni Ali du Songhay en 1468."
+     },
+     "src": {
+      "en": "The Ta'rikh al-Sudan, reported by M. Izard, ch. 9, p. 212; M. Ly-Tall, ch. 7, p. 174; S. M. Cissoko, ch. 8, p. 191",
+      "fr": "Le Ta’rikh al-Sudan, cité par M. Izard, chap. 9, p. 212 ; M. Ly-Tall, chap. 7, p. 174 ; S. M. Cissoko, chap. 8, p. 191"
+     }
+    },
+    {
+     "id": "three",
+     "place": {
+      "en": "Timbuktu",
+      "fr": "Tombouctou"
+     },
+     "ll": [
+      -3.0,
+      16.77
+     ],
+     "kind": "written",
+     "head": {
+      "en": "Three great mosques",
+      "fr": "Trois grandes mosquées"
+     },
+     "text": {
+      "en": "Timbuktu was known as the holy town of the Sudan for its three great mosques, the Jingereber, the Sidi Yahya and the Sankore, the last two built in the first half of the fifteenth century, and for its holy men and teachers. In the fourteenth and fifteenth centuries the Sudanese élite had trained in Fez and in Cairo.",
+      "fr": "Tombouctou était appelée la ville sainte du Soudan pour ses trois grandes mosquées, le Djingareyber, Sidi Yahya et Sankoré, ces deux dernières bâties dans la première moitié du XVe siècle, et pour ses saints hommes et ses maîtres. Aux XIVe et XVe siècles, l’élite soudanaise s’était formée à Fès et au Caire."
+     },
+     "src": {
+      "en": "S. M. Cissoko, ch. 8, p. 208",
+      "fr": "S. M. Cissoko, chap. 8, p. 208"
+     }
+    },
+    {
+     "id": "schools",
+     "place": {
+      "en": "Timbuktu",
+      "fr": "Tombouctou"
+     },
+     "ll": [
+      -3.0,
+      16.77
+     ],
+     "kind": "written",
+     "piece": {
+      "id": "schools",
+      "kind": "lights",
+      "count": 180,
+      "radius": 1.1,
+      "size": 0.12,
+      "label": {
+       "en": "≈ 180 schools",
+       "fr": "≈ 180 écoles"
+      }
+     },
+     "head": {
+      "en": "Some 180 schools",
+      "fr": "Quelque 180 écoles"
+     },
+     "text": {
+      "en": "In the sixteenth century Timbuktu had some 180 Koranic schools and thousands of students from every corner of the Sudan and the Sahel, living with their teachers or as lodgers. The teachers were unpaid, but their needs were provided for. The 'university' was not one institution but many independent schools, the Sankore mosque giving the higher teaching.",
+      "fr": "Au XVIe siècle, Tombouctou comptait quelque 180 écoles coraniques et des milliers d’étudiants venus de tout le Soudan et du Sahel, logés chez leurs maîtres ou en pension. Les maîtres n’étaient pas payés, mais on pourvoyait à leurs besoins. L’« université » n’était pas une institution unique mais de nombreuses écoles indépendantes, la mosquée de Sankoré assurant l’enseignement supérieur."
+     },
+     "counter": {
+      "label": {
+       "en": "Koranic schools, 16th century",
+       "fr": "Écoles coraniques, XVIe siècle"
+      },
+      "value": {
+       "en": "some 180",
+       "fr": "quelque 180"
+      }
+     },
+     "src": {
+      "en": "S. M. Cissoko, ch. 8, p. 209",
+      "fr": "S. M. Cissoko, chap. 8, p. 209"
+     }
+    },
+    {
+     "id": "subjects",
+     "place": {
+      "en": "Timbuktu",
+      "fr": "Tombouctou"
+     },
+     "ll": [
+      -3.0,
+      16.77
+     ],
+     "kind": "written",
+     "piece": {
+      "id": "schools",
+      "kind": "lights",
+      "count": 180,
+      "radius": 1.1,
+      "size": 0.12,
+      "label": {
+       "en": "≈ 180 schools",
+       "fr": "≈ 180 écoles"
+      }
+     },
+     "head": {
+      "en": "What was taught",
+      "fr": "Ce qu’on enseignait"
+     },
+     "text": {
+      "en": "Study had two levels: first reading and reciting the Koran, then the higher subjects: theology, exegesis, the traditions of the Prophet and Maliki law, with grammar, rhetoric, logic, astrology, astronomy, history and geography. Among the most famous teachers were Kadi Mahmud ibn 'Umar Akit (1463–1548), jurist and grammarian, and later Ahmad Baba (1566–1627).",
+      "fr": "L’étude avait deux degrés : d’abord la lecture et la récitation du Coran, puis les matières supérieures : théologie, exégèse, traditions du Prophète et droit malékite, avec grammaire, rhétorique, logique, astrologie, astronomie, histoire et géographie. Parmi les maîtres les plus célèbres figuraient le cadi Mahmud ibn Umar Akit (1463-1548), juriste et grammairien, et plus tard Ahmad Baba (1566-1627)."
+     },
+     "src": {
+      "en": "S. M. Cissoko, ch. 8, p. 209",
+      "fr": "S. M. Cissoko, chap. 8, p. 209"
+     }
+    },
+    {
+     "id": "size",
+     "place": {
+      "en": "Timbuktu",
+      "fr": "Tombouctou"
+     },
+     "ll": [
+      -3.0,
+      16.77
+     ],
+     "kind": "debated",
+     "head": {
+      "en": "How big was the city?",
+      "fr": "Quelle taille avait la ville ?"
+     },
+     "text": {
+      "en": "Under Askiya Dawud, in the sixteenth century, Timbuktu may have had some 80,000 inhabitants, the chapter's author suggests, calling it 'a very approximate figure'. The historian Raymond Mauny had proposed 25,000. Oral tradition says the tomb of Kadi Mahmud, now far outside the town, was once his house: the town was then much larger.",
+      "fr": "Sous l’askia Dawud, au XVIe siècle, Tombouctou comptait peut-être quelque 80 000 habitants, suggère l’auteur du chapitre, qui parle d’un « chiffre très approximatif ». L’historien Raymond Mauny avait proposé 25 000. La tradition orale dit que le tombeau du cadi Mahmud, aujourd’hui loin hors de la ville, était autrefois sa maison : la ville était alors bien plus étendue."
+     },
+     "counter": {
+      "label": {
+       "en": "Population estimates",
+       "fr": "Estimations de population"
+      },
+      "value": {
+       "en": "80,000 or 25,000?",
+       "fr": "80 000 ou 25 000 ?"
+      }
+     },
+     "src": {
+      "en": "S. M. Cissoko, ch. 8, p. 206 and n. 32",
+      "fr": "S. M. Cissoko, chap. 8, p. 206 and n. 32"
+     }
+    },
+    {
+     "id": "limits",
+     "place": {
+      "en": "Timbuktu",
+      "fr": "Tombouctou"
+     },
+     "ll": [
+      -3.0,
+      16.77
+     ],
+     "kind": "debated",
+     "overview": true,
+     "head": {
+      "en": "A learning for the few?",
+      "fr": "Un savoir pour quelques-uns ?"
+     },
+     "text": {
+      "en": "The chapter's author adds a caution: this Islamic learning was the culture of an urban élite and touched only a minority. It was written, it did not absorb the local languages and cultures, and it collapsed with the cities that gave rise to it. He also says almost nothing of the writing of the fifteenth and sixteenth centuries has survived; that judgement dates from the book's time.",
+      "fr": "L’auteur du chapitre ajoute une mise en garde : ce savoir islamique était la culture d’une élite urbaine et ne touchait qu’une minorité. Il était écrit, n’absorba pas les langues et cultures locales, et s’effondra avec les villes qui l’avaient fait naître. Il dit aussi que presque rien des écrits des XVe et XVIe siècles n’a survécu ; ce jugement date de l’époque du livre."
+     },
+     "src": {
+      "en": "S. M. Cissoko, ch. 8, pp. 209–10",
+      "fr": "S. M. Cissoko, chap. 8, p. 209-10"
+     }
+    }
+   ]
+  },
+  {
+   "id": "dongola",
+   "zoom": 0.6,
+   "title": {
+    "en": "Dongola: the cathedral becomes a mosque",
+    "fr": "Dongola : la cathédrale devient mosquée"
+   },
+   "dates": {
+    "en": "1272–1397",
+    "fr": "1272-1397"
+   },
+   "intro": {
+    "en": "Christian kingdoms ruled Nubia, on the middle Nile. Under pressure from Mamluk Egypt and from Arab groups moving in, the kingdom of Mukurra, with its capital at Dunkula (Old Dongola), changed from within. The story comes from Egyptian chronicles, one Arabic inscription, a graffito, and archaeology.",
+    "fr": "Des royaumes chrétiens régnaient sur la Nubie, sur le Nil moyen. Sous la pression de l’Égypte mamelouke et de groupes arabes venus s’y installer, le royaume de Mukurra, capitale Dunkula (Vieux Dongola), se transforma de l’intérieur. Le récit vient de chroniques égyptiennes, d’une inscription arabe, d’un graffito et de l’archéologie."
+   },
+   "route": {
+    "en": "Told neutrally, from the inscription and the chronicles: no side is the hero. Positions are approximate.",
+    "fr": "Raconté sans parti pris, d’après l’inscription et les chroniques : aucun camp n’est le héros. Les positions sont approximatives."
+   },
+   "stops": [
+    {
+     "id": "aydhab",
+     "place": {
+      "en": "'Aydhab",
+      "fr": "Aydhab"
+     },
+     "ll": [
+      35.67,
+      22.33
+     ],
+     "kind": "written",
+     "head": {
+      "en": "A raid on the Red Sea",
+      "fr": "Un raid sur la mer Rouge"
+     },
+     "text": {
+      "en": "The Mamluk sultan demanded that Nubia resume the old tribute of the bakt. Instead King Dawud of Nubia raided Egyptian lands, and in 1272 took 'Aydhab, a Red Sea port vital to Egypt's trade. Some have suggested he meant to help the crusaders; the book finds no evidence, and thinks booty and revenge more likely.",
+      "fr": "Le sultan mamelouk exigea que la Nubie reprenne le vieux tribut du baqt. Le roi Dawud de Nubie lança plutôt des raids en terre égyptienne, et prit en 1272 Aydhab, un port de la mer Rouge vital pour le commerce de l’Égypte. On a suggéré qu’il voulait aider les croisés ; le livre n’en trouve aucune preuve, et juge le butin et la vengeance plus probables."
+     },
+     "src": {
+      "en": "L. Kropáček, ch. 16, p. 402",
+      "fr": "L. Kropáček, chap. 16, p. 402"
+     }
+    },
+    {
+     "id": "oath",
+     "place": {
+      "en": "Cairo",
+      "fr": "Le Caire"
+     },
+     "ll": [
+      31.24,
+      30.04
+     ],
+     "kind": "written",
+     "head": {
+      "en": "The oath of 1276",
+      "fr": "Le serment de 1276"
+     },
+     "text": {
+      "en": "In 1276 Sultan Baybars sent a large army that defeated Dawud and gave the throne to his cousin and rival, Shakanda. By a solemn Christian oath Shakanda promised half the country's revenue each year; Nubians who did not become Muslims were to pay a poll tax. The sources say 10,000 captives were taken to Egypt as slaves; the book's author thinks the number certainly exaggerated.",
+      "fr": "En 1276, le sultan Baybars envoya une grande armée qui vainquit Dawud et donna le trône à son cousin et rival, Shakanda. Par un serment chrétien solennel, Shakanda promit chaque année la moitié des revenus du pays ; les Nubiens qui ne se convertiraient pas à l’islam paieraient une capitation. Les sources parlent de 10 000 captifs emmenés en Égypte comme esclaves ; l’auteur du chapitre juge ce chiffre certainement exagéré."
+     },
+     "counter": {
+      "label": {
+       "en": "Tribute promised each year",
+       "fr": "Tribut promis chaque année"
+      },
+      "value": {
+       "en": "half the revenue",
+       "fr": "la moitié des revenus"
+      }
+     },
+     "src": {
+      "en": "L. Kropáček, ch. 16, p. 403",
+      "fr": "L. Kropáček, chap. 16, p. 403"
+     }
+    },
+    {
+     "id": "mosque",
+     "place": {
+      "en": "Dunkula",
+      "fr": "Dunkula"
+     },
+     "ll": [
+      30.74,
+      18.22
+     ],
+     "kind": "written",
+     "head": {
+      "en": "29 May 1317",
+      "fr": "29 mai 1317"
+     },
+     "text": {
+      "en": "Cairo then put forward, for the first time, a Muslim candidate: Dawud's nephew, Sayf al-Din 'Abdallah Barshambu. His accession at Dunkula marks the beginning of the official conversion of Mukurra to Islam. An Arabic tablet records that the old royal cathedral of Dunkula was opened as a mosque on 16 Rabi' I 717: 29 May 1317.",
+      "fr": "Le Caire avança alors, pour la première fois, un candidat musulman : le neveu de Dawud, Sayf al-Din Abdallah Barshambu. Son accession à Dunkula marque le début de la conversion officielle de Mukurra à l’islam. Une tablette arabe rapporte que l’ancienne cathédrale royale de Dunkula fut ouverte comme mosquée le 16 rabi‘ I 717 : le 29 mai 1317."
+     },
+     "counter": {
+      "label": {
+       "en": "Recorded on an Arabic tablet",
+       "fr": "Gravé sur une tablette arabe"
+      },
+      "value": {
+       "en": "29 May 1317",
+       "fr": "29 mai 1317"
+      }
+     },
+     "src": {
+      "en": "L. Kropáček, ch. 16, p. 404",
+      "fr": "L. Kropáček, chap. 16, p. 404"
+     }
+    },
+    {
+     "id": "kanz",
+     "place": {
+      "en": "Dunkula",
+      "fr": "Dunkula"
+     },
+     "ll": [
+      30.74,
+      18.22
+     ],
+     "kind": "written",
+     "head": {
+      "en": "The sister's son",
+      "fr": "Le fils de la sœur"
+     },
+     "text": {
+      "en": "The new king's reign was short. Kanz al-Dawla, a Muslim with a better claim as the old king's sister's son, won support among Nubians and Arab groups, and defeated and killed the king sent from Cairo.",
+      "fr": "Le règne du nouveau roi fut bref. Kanz al-Dawla, un musulman au droit plus fort en tant que fils de la sœur de l’ancien roi, gagna l’appui de Nubiens et de groupes arabes, puis vainquit et tua le roi envoyé du Caire."
+     },
+     "src": {
+      "en": "L. Kropáček, ch. 16, p. 404",
+      "fr": "L. Kropáček, chap. 16, p. 404"
+     }
+    },
+    {
+     "id": "graffito",
+     "place": {
+      "en": "Aswan",
+      "fr": "Assouan"
+     },
+     "ll": [
+      32.9,
+      24.09
+     ],
+     "kind": "debated",
+     "side": "right",
+     "head": {
+      "en": "A Christian king in 1322?",
+      "fr": "Un roi chrétien en 1322 ?"
+     },
+     "text": {
+      "en": "Yet a pious graffito in Greek, in Old Nubian script, at the monastery of St Simeon at Aswan, dated 1322, praises King Kudanbes, 'great Christian monarch'. How it fits with the Arabic sources is not clear.",
+      "fr": "Pourtant, un pieux graffito en grec, en écriture vieux-nubienne, au monastère Saint-Siméon d’Assouan, daté de 1322, loue le roi Kudanbes, « grand monarque chrétien ». Comment il s’accorde avec les sources arabes n’est pas clair."
+     },
+     "src": {
+      "en": "L. Kropáček, ch. 16, p. 404 n. 8",
+      "fr": "L. Kropáček, chap. 16, p. 404 n. 8"
+     }
+    },
+    {
+     "id": "inside",
+     "place": {
+      "en": "Dunkula",
+      "fr": "Dunkula"
+     },
+     "ll": [
+      30.74,
+      18.22
+     ],
+     "kind": "debated",
+     "head": {
+      "en": "Turned inside out",
+      "fr": "Retourné comme un gant"
+     },
+     "text": {
+      "en": "Nubia was passed down through the mother's line, so the sons of Arab fathers and Nubian mothers inherited the right to rule. A Sudanese historian wrote that the Nubian kingdom was 'not so much overthrown as turned inside out'. Others speak of its submergence, or of its power absorbed by newcomers.",
+      "fr": "En Nubie, le pouvoir se transmettait par la lignée maternelle : les fils de pères arabes et de mères nubiennes héritaient du droit de régner. Un historien soudanais a écrit que le royaume nubien fut « moins renversé que retourné comme un gant ». D’autres parlent de sa submersion, ou de son pouvoir absorbé par les nouveaux venus."
+     },
+     "src": {
+      "en": "L. Kropáček, ch. 16, p. 405",
+      "fr": "L. Kropáček, chap. 16, p. 405"
+     }
+    },
+    {
+     "id": "end",
+     "place": {
+      "en": "Dunkula",
+      "fr": "Dunkula"
+     },
+     "ll": [
+      30.74,
+      18.22
+     ],
+     "kind": "written",
+     "head": {
+      "en": "Silence",
+      "fr": "Le silence"
+     },
+     "text": {
+      "en": "The struggles went on. After the fighting of 1365–6, Dunkula was held by Arab groups and the king withdrew to the castle of al-Daw. The last written mention of a Nubian king dates from 1397. Then the Egyptian sources fall silent.",
+      "fr": "Les luttes continuèrent. Après les combats de 1365-1366, Dunkula fut tenue par des groupes arabes et le roi se retira au château d’al-Daw. La dernière mention écrite d’un roi nubien date de 1397. Puis les sources égyptiennes se taisent."
+     },
+     "src": {
+      "en": "L. Kropáček, ch. 16, p. 404",
+      "fr": "L. Kropáček, chap. 16, p. 404"
+     }
+    },
+    {
+     "id": "ibrim",
+     "place": {
+      "en": "Kasr Ibrim",
+      "fr": "Qasr Ibrim"
+     },
+     "ll": [
+      31.99,
+      22.65
+     ],
+     "kind": "archaeology",
+     "side": "left",
+     "head": {
+      "en": "A bishop in 1372",
+      "fr": "Un évêque en 1372"
+     },
+     "text": {
+      "en": "The faith outlived the kingdom. At Kasr Ibrim, archaeologists of the early 1960s found the tomb of a bishop buried with his Coptic and Arabic scrolls: church dignitaries were still in office in 1372. At Faras, a church and monastery stood within the walls of an Arab citadel.",
+      "fr": "La foi survécut au royaume. À Qasr Ibrim, des archéologues du début des années 1960 trouvèrent la tombe d’un évêque enterré avec ses rouleaux coptes et arabes : des dignitaires de l’Église étaient encore en fonction en 1372. À Faras, une église et un monastère se dressaient dans l’enceinte d’une citadelle arabe."
+     },
+     "src": {
+      "en": "L. Kropáček, ch. 16, pp. 408–9 (pl. 16.1–16.2)",
+      "fr": "L. Kropáček, chap. 16, p. 408-9 (pl. 16.1-16.2)"
+     }
+    },
+    {
+     "id": "alvares",
+     "place": {
+      "en": "Heard in Ethiopia, 1520s",
+      "fr": "Entendu en Éthiopie, années 1520"
+     },
+     "label": {
+      "en": "Ethiopia",
+      "fr": "Éthiopie"
+     },
+     "ll": [
+      38.7,
+      11.6
+     ],
+     "kind": "written",
+     "offroute": true,
+     "head": {
+      "en": "A hundred and fifty churches",
+      "fr": "Cent cinquante églises"
+     },
+     "text": {
+      "en": "In the 1520s a Portuguese chaplain in Ethiopia, Francisco Alvares, was told by a travelling companion that Nubia still had 150 churches, all old, with crucifixes and images painted on the walls, and that its people were 'neither Christians, Moors nor Jews' but wished to become Christians. It is a second-hand report.",
+      "fr": "Dans les années 1520, un chapelain portugais en Éthiopie, Francisco Alvares, apprit d’un compagnon de voyage que la Nubie comptait encore 150 églises, toutes anciennes, avec des crucifix et des images peintes sur les murs, et que ses habitants n’étaient « ni chrétiens, ni maures, ni juifs », mais désiraient devenir chrétiens. C’est un témoignage de seconde main."
+     },
+     "src": {
+      "en": "F. Alvares, reported by L. Kropáček, ch. 16, p. 408",
+      "fr": "F. Alvares, cité par L. Kropáček, chap. 16, p. 408"
+     }
+    }
+   ]
+  },
+  {
+   "id": "madagascar",
+   "zoom": 0.65,
+   "title": {
+    "en": "Madagascar: the last arrivals from Asia",
+    "fr": "Madagascar : les dernières arrivées d’Asie"
+   },
+   "dates": {
+    "en": "12th–15th centuries",
+    "fr": "XIIe-XVe siècles"
+   },
+   "intro": {
+    "en": "By the end of the twelfth century the main peoples of Madagascar were in place, yet newcomers kept arriving from Asia, Arabia and Africa. The island's first settlement belongs to the previous volume of the history. Much of this story rests on oral tradition, collected in the nineteenth century, and on what language and customs reveal; archaeology here was, the book says, only beginning.",
+    "fr": "À la fin du XIIe siècle, les principaux peuples de Madagascar étaient en place, mais des nouveaux venus continuaient d’arriver d’Asie, d’Arabie et d’Afrique. Le premier peuplement de l’île relève du volume précédent de l’histoire. Une grande part de ce récit repose sur la tradition orale, recueillie au XIXe siècle, et sur ce que révèlent la langue et les coutumes ; l’archéologie, dit le livre, ne faisait ici que commencer."
+   },
+   "route": {
+    "en": "The book does not say which way the newcomers sailed; the line only joins the places it names.",
+    "fr": "Le livre ne dit pas par quelle route naviguèrent les nouveaux venus ; le trait ne fait que joindre les lieux qu’il nomme."
+   },
+   "stops": [
+    {
+     "id": "antongil",
+     "place": {
+      "en": "Bay of Antongil",
+      "fr": "Baie d’Antongil"
+     },
+     "label": {
+      "en": "Antongil",
+      "fr": "Antongil"
+     },
+     "ll": [
+      49.8,
+      -15.5
+     ],
+     "kind": "tradition",
+     "head": {
+      "en": "Landfall",
+      "fr": "L’arrivée"
+     },
+     "text": {
+      "en": "Merina tradition says their ancestor Andriantomaza led the expedition that landed at the Bay of Antongil, on the north-east coast. From there the newcomers slowly won the central highlands.",
+      "fr": "La tradition merina dit que leur ancêtre Andriantomaza conduisit l’expédition qui débarqua dans la baie d’Antongil, sur la côte nord-est. De là, les nouveaux venus conquirent peu à peu les hautes terres centrales."
+     },
+     "src": {
+      "en": "Merina tradition, reported by F. Esoavelomandroso, ch. 24, p. 601",
+      "fr": "Tradition merina, rapportée par F. Esoavelomandroso, chap. 24, p. 601"
+     }
+    },
+    {
+     "id": "route",
+     "place": {
+      "en": "Bay of Antongil",
+      "fr": "Baie d’Antongil"
+     },
+     "ll": [
+      49.8,
+      -15.5
+     ],
+     "kind": "debated",
+     "head": {
+      "en": "Which way did they come?",
+      "fr": "Par où vinrent-ils ?"
+     },
+     "text": {
+      "en": "Whether they sailed directly from South-East Asia, or in stages by way of the African continent and the Comoro Islands, the book leaves open. They seem to have come ashore at Antongil. The last immigrants from Asia arrived between the thirteenth and fifteenth centuries.",
+      "fr": "Vinrent-ils directement d’Asie du Sud-Est, ou par étapes en passant par le continent africain et les Comores ? Le livre laisse la question ouverte. Ils semblent avoir débarqué à Antongil. Les derniers immigrants venus d’Asie arrivèrent entre le XIIIe et le XVe siècle."
+     },
+     "src": {
+      "en": "F. Esoavelomandroso, ch. 24, p. 601",
+      "fr": "F. Esoavelomandroso, chap. 24, p. 601"
+     }
+    },
+    {
+     "id": "highlands",
+     "place": {
+      "en": "The central highlands",
+      "fr": "Les hautes terres"
+     },
+     "label": {
+      "en": "Highlands",
+      "fr": "Hautes terres"
+     },
+     "ll": [
+      47.52,
+      -18.91
+     ],
+     "kind": "tradition",
+     "head": {
+      "en": "Up to the highlands",
+      "fr": "Vers les hautes terres"
+     },
+     "text": {
+      "en": "Merina and Betsileo traditions, collected in the nineteenth century, tell of wars the newcomers' kings fought to push the 'Vazimba' inland. The book's author thinks 'vazimba' means 'ancestors', a vague name for the earlier inhabitants of the highlands, not a separate people. In tradition the Vazimba are still prayed to as masters of the land.",
+      "fr": "Les traditions merina et betsileo, recueillies au XIXe siècle, racontent les guerres que menèrent les rois des nouveaux venus pour repousser les « Vazimba » vers l’intérieur. L’auteur du chapitre pense que « vazimba » signifie « ancêtres », un nom vague pour les premiers habitants des hautes terres, non un peuple distinct. Dans la tradition, on prie encore les Vazimba comme maîtres de la terre."
+     },
+     "src": {
+      "en": "Merina tradition, reported by F. Esoavelomandroso, ch. 24, pp. 597, 599, 612",
+      "fr": "Tradition merina, rapportée par F. Esoavelomandroso, chap. 24, p. 597, 599, 612"
+     }
+    },
+    {
+     "id": "rice",
+     "place": {
+      "en": "The central highlands",
+      "fr": "Les hautes terres"
+     },
+     "ll": [
+      47.52,
+      -18.91
+     ],
+     "kind": "archaeology",
+     "head": {
+      "en": "Rice, cattle and canoes",
+      "fr": "Riz, bétail et pirogues"
+     },
+     "text": {
+      "en": "Archaeologists' fieldwork shows that farming existed before this period. After the twelfth century rice, yams and bananas spread across the island; cattle and poultry were of African origin. Rice became the staple food, and the outrigger canoe gave islanders mastery of the sea. According to the scholar Ravoajanahary, paddy-rice growing is an Indonesian technique, while zebu cattle and yams are typically African.",
+      "fr": "Les recherches de terrain des archéologues montrent que l’agriculture existait avant cette période. Après le XIIe siècle, le riz, l’igname et la banane se répandirent dans l’île ; le bétail et la volaille étaient d’origine africaine. Le riz devint l’aliment de base, et la pirogue à balancier donna aux insulaires la maîtrise de la mer. Selon les travaux de C. Ravoajanahary, la riziculture inondée est une technique indonésienne, tandis que le zébu et l’igname sont typiquement africains."
+     },
+     "src": {
+      "en": "F. Esoavelomandroso, ch. 24, p. 609",
+      "fr": "F. Esoavelomandroso, chap. 24, p. 609"
+     }
+    },
+    {
+     "id": "gods",
+     "place": {
+      "en": "The central highlands",
+      "fr": "Les hautes terres"
+     },
+     "ll": [
+      47.52,
+      -18.91
+     ],
+     "kind": "tradition",
+     "head": {
+      "en": "A god from Indonesia, funerals twice over",
+      "fr": "Un dieu venu d’Indonésie, des funérailles en deux temps"
+     },
+     "text": {
+      "en": "In the Malagasy pantheon the first place goes to a creator god of Indonesian origin, Zanahary, powerful but distant. Madagascar holds double funerals, as in Indonesia. The book thinks these elements probably go back to the synthesis of the twelfth to sixteenth centuries.",
+      "fr": "Dans le panthéon malgache, la première place revient à un dieu créateur d’origine indonésienne, Zanahary, puissant mais lointain. Madagascar pratique des doubles funérailles, comme en Indonésie. Le livre pense que ces éléments remontent probablement à la synthèse des XIIe-XVIe siècles."
+     },
+     "src": {
+      "en": "F. Esoavelomandroso, ch. 24, p. 612",
+      "fr": "F. Esoavelomandroso, chap. 24, p. 612"
+     }
+    },
+    {
+     "id": "sorabe",
+     "place": {
+      "en": "The south-east: the Antemoro",
+      "fr": "Le sud-est : les Antemoro"
+     },
+     "label": {
+      "en": "Antemoro",
+      "fr": "Antemoro"
+     },
+     "ll": [
+      47.9,
+      -21.6
+     ],
+     "kind": "tradition",
+     "side": "left",
+     "head": {
+      "en": "Books in Arabic letters",
+      "fr": "Des livres en lettres arabes"
+     },
+     "text": {
+      "en": "In the south-east, the Antemoro keep the sorabe: manuscripts written in Arabic characters but in the Antemoro language, a compilation of the traditions of their scribes, the katibo. They tell of the arrival and settlement of Arabs from Mecca. The book reads such accounts as a way of attaching oneself to the most celebrated sources of Islam.",
+      "fr": "Au sud-est, les Antemoro conservent les sorabe : des manuscrits écrits en caractères arabes mais en langue antemoro, compilation des traditions de leurs scribes, les katibo. Ils racontent l’arrivée et l’installation d’Arabes venus de La Mecque. Le livre voit dans ces récits une manière de se rattacher aux sources les plus illustres de l’islam."
+     },
+     "src": {
+      "en": "F. Esoavelomandroso, ch. 24, pp. 599 and n. 5, 605",
+      "fr": "F. Esoavelomandroso, chap. 24, p. 599 and n. 5, 605"
+     }
+    },
+    {
+     "id": "comoros",
+     "place": {
+      "en": "The Comoro Islands",
+      "fr": "Les Comores"
+     },
+     "label": {
+      "en": "Comoros",
+      "fr": "Comores"
+     },
+     "ll": [
+      43.6,
+      -11.9
+     ],
+     "kind": "written",
+     "head": {
+      "en": "Swahili Muslims settle",
+      "fr": "Des musulmans swahili s’installent"
+     },
+     "text": {
+      "en": "Written documents show Swahili Muslims settling in the Comoro Islands and Madagascar while keeping their links with the Swahili coast. Between 1440 and 1449, in China, Wang Ta Yuan wrote a book that spoke of the Comoros and Madagascar.",
+      "fr": "Des documents écrits montrent des musulmans swahili s’installant aux Comores et à Madagascar tout en gardant leurs liens avec la côte swahili. Entre 1440 et 1449, en Chine, Wang Ta Yuan écrivit un livre qui parlait des Comores et de Madagascar."
+     },
+     "src": {
+      "en": "F. Esoavelomandroso, ch. 24, p. 609; J. Devisse, ch. 26, p. 659",
+      "fr": "F. Esoavelomandroso, chap. 24, p. 609 ; J. Devisse, chap. 26, p. 659"
+     }
+    },
+    {
+     "id": "kilwa",
+     "place": {
+      "en": "Kilwa",
+      "fr": "Kilwa"
+     },
+     "ll": [
+      39.51,
+      -8.96
+     ],
+     "kind": "archaeology",
+     "head": {
+      "en": "Soapstone to Kilwa",
+      "fr": "De la stéatite pour Kilwa"
+     },
+     "text": {
+      "en": "Soapstone vessels from Madagascar have been found at Kilwa. Around 1450 north-west Madagascar was linked to Kilwa by regular traffic, part of a stable system of exchange between the East African coast, Egypt, Arabia and Asia.",
+      "fr": "Des vases en stéatite de Madagascar ont été trouvés à Kilwa. Vers 1450, le nord-ouest de Madagascar était relié à Kilwa par un trafic régulier, dans un système d’échanges stable entre la côte est-africaine, l’Égypte, l’Arabie et l’Asie."
+     },
+     "src": {
+      "en": "V. V. Matveiev, ch. 18, p. 460; J. Devisse, ch. 26, p. 659",
+      "fr": "V. V. Matveiev, chap. 18, p. 460 ; J. Devisse, chap. 26, p. 659"
+     }
+    },
+    {
+     "id": "kingdoms",
+     "place": {
+      "en": "Madagascar",
+      "fr": "Madagascar"
+     },
+     "ll": [
+      46.8,
+      -19.0
+     ],
+     "kind": "debated",
+     "overview": true,
+     "head": {
+      "en": "A Malagasy people",
+      "fr": "Un peuple malgache"
+     },
+     "text": {
+      "en": "As newcomers arrived they joined existing groups or organised themselves on local models. Exactly how African and Asian groups came together, the book says, eludes us. Ravoajanahary argues that the last arrivals of the fourteenth century brought political and ritual models that, from the fifteenth century, favoured the first Malagasy kingdoms.",
+      "fr": "À mesure qu’ils arrivaient, les nouveaux venus rejoignaient des groupes existants ou s’organisaient selon des modèles locaux. Comment exactement groupes africains et asiatiques se sont fondus, dit le livre, nous échappe. Selon C. Ravoajanahary, les derniers arrivants du XIVe siècle apportèrent des modèles politiques et rituels qui, dès le XVe siècle, favorisèrent les premiers royaumes malgaches."
+     },
+     "src": {
+      "en": "F. Esoavelomandroso, ch. 24, p. 609",
+      "fr": "F. Esoavelomandroso, chap. 24, p. 609"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ethiopia",
+   "title": {
+    "en": "Christian Ethiopia: a New Jerusalem and a kingdom on the move",
+    "fr": "L’Éthiopie chrétienne : une Nouvelle Jérusalem et un royaume en mouvement"
+   },
+   "dates": {
+    "en": "c. 1181–1468",
+    "fr": "vers 1181-1468"
+   },
+   "intro": {
+    "en": "The book says little about Lalibela: one sentence and four photographs. It says much more about the Christian kingdom that followed, cut off from the rest of Christendom by Mamluk Egypt, and its efforts to break out. This journey starts with the little and follows the much.",
+    "fr": "Le livre dit peu de chose de Lalibela : une phrase et quatre photographies. Il en dit bien davantage sur le royaume chrétien qui suivit, coupé du reste de la chrétienté par l’Égypte mamelouke, et sur ses efforts pour en sortir. Ce voyage part du peu et suit le beaucoup."
+   },
+   "route": {
+    "en": "Positions in the highlands are approximate. The royal camp moved, so it has no point.",
+    "fr": "Les positions sur les hauts plateaux sont approximatives. Le camp royal se déplaçait : il n’a pas de point."
+   },
+   "stops": [
+    {
+     "id": "lalibela",
+     "place": {
+      "en": "Lalibela",
+      "fr": "Lalibela"
+     },
+     "ll": [
+      39.04,
+      12.03
+     ],
+     "kind": "written",
+     "zoom": 0.5,
+     "head": {
+      "en": "A New Jerusalem",
+      "fr": "Une Nouvelle Jérusalem"
+     },
+     "text": {
+      "en": "King Lalibela (c. 1181–c. 1221), known as the 'Saint Louis of Ethiopia', founded a new capital which he called New Jerusalem. He meant it as a place of pilgrimage for his people, because Ethiopia was cut off from the patriarchate of Alexandria and from the cradle of Christianity.",
+      "fr": "Le roi Lalibela (vers 1181-vers 1221), surnommé le « Saint Louis de l’Éthiopie », fonda une nouvelle capitale qu’il appela Nouvelle Jérusalem. Il la voulait lieu de pèlerinage pour son peuple, car l’Éthiopie était coupée du patriarcat d’Alexandrie et du berceau du christianisme."
+     },
+     "note": {
+      "en": "That is all the book's text says. Its photographs show St George's Church from the air; it does not describe how the churches were made.",
+      "fr": "C’est tout ce que dit le texte du livre. Ses photographies montrent l’église Saint-Georges vue du ciel ; il ne décrit pas comment les églises furent faites."
+     },
+     "src": {
+      "en": "D. T. Niane, ch. 1 (Introduction), p. 2; pl. 17.1–17.4, pp. 442–3",
+      "fr": "D. T. Niane, chap. 1 (introduction), p. 2 ; pl. 17.1-17.4, p. 442-443"
+     }
+    },
+    {
+     "id": "1270",
+     "place": {
+      "en": "Lasta",
+      "fr": "Lasta"
+     },
+     "ll": [
+      39.04,
+      12.03
+     ],
+     "kind": "written",
+     "zoom": 0.5,
+     "head": {
+      "en": "A new dynasty, 1270",
+      "fr": "Une nouvelle dynastie, 1270"
+     },
+     "text": {
+      "en": "Christian Ethiopia had revived under the Zagwe kings in the twelfth century. In 1270 the kingdom passed from the Zagwe to the Solomonid dynasty. The Church was then firmly established only in the old northern provinces, among them Tigrai and Lasta, and in parts of Amhara and Shoa.",
+      "fr": "L’Éthiopie chrétienne s’était ranimée sous les rois zagwe au XIIe siècle. En 1270, le royaume passa des Zagwe à la dynastie salomonide. L’Église n’était alors solidement établie que dans les anciennes provinces du nord, dont le Tigré et le Lasta, et dans une partie de l’Amhara et du Choa."
+     },
+     "src": {
+      "en": "T. Tamrat, ch. 17, pp. 423, 431, 439",
+      "fr": "T. Tamrat, chap. 17, p. 423, 431, 439"
+     }
+    },
+    {
+     "id": "geshen",
+     "place": {
+      "en": "Mount Geshen",
+      "fr": "Mont Geshen"
+     },
+     "label": {
+      "en": "Geshen",
+      "fr": "Geshen"
+     },
+     "ll": [
+      39.4,
+      11.1
+     ],
+     "kind": "written",
+     "zoom": 0.5,
+     "side": "right",
+     "head": {
+      "en": "The mountain of the kings",
+      "fr": "La montagne des rois"
+     },
+     "text": {
+      "en": "To settle the succession, all the male descendants of the founder of the dynasty, except the reigning king and his children, were kept on the heights of Mount Geshen, the 'mountain of the kings', guarded by several hundred warriors. Shut away from politics, many princes became scholars of religion, writers of Ge'ez poetry and composers of sacred music. When a king died with no heir, one of them was chosen.",
+      "fr": "Pour régler la succession, tous les descendants mâles du fondateur de la dynastie, sauf le roi régnant et ses enfants, étaient retenus sur les hauteurs du mont Geshen, la « montagne des rois », gardés par plusieurs centaines de guerriers. Tenus à l’écart de la politique, beaucoup de princes devinrent savants en religion, poètes en guèze et compositeurs de musique sacrée. Quand un roi mourait sans héritier, on choisissait l’un d’eux."
+     },
+     "note": {
+      "en": "Position approximate.",
+      "fr": "Position approximative."
+     },
+     "src": {
+      "en": "T. Tamrat, ch. 17, pp. 433–4",
+      "fr": "T. Tamrat, chap. 17, p. 433-4"
+     }
+    },
+    {
+     "id": "camp",
+     "place": {
+      "en": "The royal camp",
+      "fr": "Le camp royal"
+     },
+     "ll": [
+      39.0,
+      10.0
+     ],
+     "kind": "written",
+     "nomark": true,
+     "zoom": 0.6,
+     "head": {
+      "en": "A capital that moved",
+      "fr": "Une capitale qui se déplaçait"
+     },
+     "text": {
+      "en": "The Solomonid kings ruled their vast lands from mobile camps, and there were no large towns in this period. Wherever it stood, the emperor's court was the centre of the political and economic life of all his subjects, and a melting pot of their cultures and languages.",
+      "fr": "Les rois salomonides gouvernaient leurs vastes territoires depuis des camps mobiles, et il n’y eut pas de grandes villes à cette époque. Où qu’elle se trouvât, la cour de l’empereur était le centre de la vie politique et économique de tous ses sujets, et un creuset de leurs cultures et de leurs langues."
+     },
+     "src": {
+      "en": "T. Tamrat, ch. 17, p. 437",
+      "fr": "T. Tamrat, chap. 17, p. 437"
+     }
+    },
+    {
+     "id": "yishak",
+     "place": {
+      "en": "Alexandria",
+      "fr": "Alexandrie"
+     },
+     "ll": [
+      29.92,
+      31.2
+     ],
+     "kind": "written",
+     "head": {
+      "en": "A secret mission, caught",
+      "fr": "Une mission secrète, interceptée"
+     },
+     "text": {
+      "en": "Emperor Yishak (1413–30) sought an alliance with Christian Europe against Muslim power in the Near East. His secret delegation of 1427–9 was caught at Alexandria on its way home. Its leader, a Persian living in Ethiopia, was publicly hanged in Cairo. Among the goods seized were soldiers' uniforms embroidered with the Cross and the king's name in gold letters.",
+      "fr": "L’empereur Yishak (1413-1430) chercha une alliance avec l’Europe chrétienne contre la puissance musulmane au Proche-Orient. Sa délégation secrète de 1427-1429 fut arrêtée à Alexandrie sur le chemin du retour. Son chef, un Persan établi en Éthiopie, fut pendu publiquement au Caire. Parmi les biens saisis se trouvaient des uniformes de soldats brodés de la Croix et du nom du roi en lettres d’or."
+     },
+     "src": {
+      "en": "Ibn Taghribirdi and al-Makrizi, reported by T. Tamrat, ch. 17, p. 451",
+      "fr": "Ibn Taghribirdi and al-Makrizi, cité par T. Tamrat, chap. 17, p. 451"
+     }
+    },
+    {
+     "id": "envoy",
+     "place": {
+      "en": "Cairo",
+      "fr": "Le Caire"
+     },
+     "ll": [
+      31.24,
+      30.04
+     ],
+     "kind": "written",
+     "head": {
+      "en": "An envoy held for four years",
+      "fr": "Un envoyé retenu quatre ans"
+     },
+     "text": {
+      "en": "When Zera-Yakob (1434–68) learned that a famous Coptic church in Egypt had been demolished, he sent a strong protest to Sultan Jakmak. The sultan replied with a sarcastic letter; Zera-Yakob arrested the Egyptian envoy and held him for four years. In return the sultan had the patriarch of Alexandria beaten.",
+      "fr": "Quand Zera-Yakob (1434-1468) apprit qu’une célèbre église copte d’Égypte avait été démolie, il adressa une vive protestation au sultan Jaqmaq. Le sultan répondit par une lettre sarcastique ; Zera-Yakob fit arrêter l’envoyé égyptien et le retint quatre ans. En représailles, le sultan fit battre le patriarche d’Alexandrie."
+     },
+     "counter": {
+      "label": {
+       "en": "The envoy detained",
+       "fr": "L’envoyé retenu"
+      },
+      "value": {
+       "en": "four years",
+       "fr": "quatre ans"
+      }
+     },
+     "src": {
+      "en": "T. Tamrat, ch. 17, pp. 451–2",
+      "fr": "T. Tamrat, chap. 17, p. 451-2"
+     }
+    },
+    {
+     "id": "rome",
+     "place": {
+      "en": "Towards Rome and Naples, 1450",
+      "fr": "Vers Rome et Naples, 1450"
+     },
+     "label": {
+      "en": "To Europe",
+      "fr": "Vers l’Europe"
+     },
+     "ll": [
+      29.92,
+      31.2
+     ],
+     "kind": "written",
+     "fleet": [
+      [
+       29.92,
+       31.2
+      ],
+      [
+       12.5,
+       41.9
+      ]
+     ],
+     "head": {
+      "en": "A mission reaches Europe",
+      "fr": "Une mission atteint l’Europe"
+     },
+     "text": {
+      "en": "Zera-Yakob sent another mission to Europe in 1450. It was more successful: it visited at least Rome and Naples, and probably came home safely with European artisans and craftsmen.",
+      "fr": "Zera-Yakob envoya une autre mission en Europe en 1450. Elle eut plus de succès : elle visita au moins Rome et Naples, et revint probablement sans encombre avec des artisans européens."
+     },
+     "note": {
+      "en": "The lights leave the map towards Italy, beyond its edge.",
+      "fr": "Les lumières quittent la carte vers l’Italie, au-delà de son bord."
+     },
+     "src": {
+      "en": "T. Tamrat, ch. 17, p. 452",
+      "fr": "T. Tamrat, chap. 17, p. 452"
+     }
+    },
+    {
+     "id": "isolation",
+     "place": {
+      "en": "The Horn and Egypt",
+      "fr": "La Corne et l’Égypte"
+     },
+     "ll": [
+      36.0,
+      20.0
+     ],
+     "kind": "debated",
+     "overview": true,
+     "head": {
+      "en": "A losing battle?",
+      "fr": "Un combat perdu d’avance ?"
+     },
+     "text": {
+      "en": "In the end, the chapter's author judges, the Ethiopians were fighting a losing battle: Mamluk Egypt controlled the routes to the Mediterranean and could put pressure on the patriarchate of Alexandria, on which the Ethiopian Church depended. It is his reading of the evidence.",
+      "fr": "En définitive, juge l’auteur du chapitre, les Éthiopiens menaient un combat perdu d’avance : l’Égypte mamelouke contrôlait les routes vers la Méditerranée et pouvait faire pression sur le patriarcat d’Alexandrie, dont dépendait l’Église éthiopienne. C’est sa lecture des faits."
+     },
+     "src": {
+      "en": "T. Tamrat, ch. 17, p. 452",
+      "fr": "T. Tamrat, chap. 17, p. 452"
+     }
+    }
+   ]
+  }
+ ]
+}

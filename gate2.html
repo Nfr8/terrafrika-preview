@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/brand/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<title>Gallery IV · Africa, 1100–1600 — Terrafrika</title>
+<style>
+@font-face{font-family:'Playfair Display';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/playfair-display-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/playfair-display-latin-400-italic.woff2) format('woff2')}
+:root{--easeO:cubic-bezier(.16,1,.3,1);--serif:'Playfair Display',Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;--ink:#1d1b18;--ink2:#5d574e;--paper:rgba(251,250,247,.94);--gold:#b08d57;--sky:#3f7fc9;
+  --written:#efe4cd;--tradition:#e48a68;--archaeology:#93c47d;--debated:#c9c3b8}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:#efede8;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--sky);outline-offset:3px;border-radius:6px}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
+.card{position:fixed;background:var(--paper);border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.14);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#intro{left:50%;bottom:clamp(18px,6vh,64px);transform:translateX(-50%);width:min(560px,92vw);padding:26px 28px 24px;transition:opacity .6s,transform .6s}
+body.on #intro{opacity:0;pointer-events:none;transform:translate(-50%,16px)}
+.kick{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--ink2)}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(26px,3.2vw,38px);line-height:1.1;margin:.25em 0 .1em}
+#jd{font-family:var(--serif);font-style:italic;color:var(--ink2);font-size:17px}
+#ji{margin-top:12px;font-size:15px;line-height:1.55}
+#jr{margin-top:8px;font-size:13px;line-height:1.5;color:var(--ink2)}
+#begin{margin-top:18px;padding:13px 22px;border-radius:999px;background:var(--ink);color:#fff;font-size:15px;letter-spacing:.04em}
+#rm{margin-top:10px;font-size:12px;color:var(--ink2)}
+#list{list-style:none;padding:0 4px 0 0;margin:16px 0 0;display:grid;gap:8px;max-height:min(46vh,430px);overflow-y:auto;overscroll-behavior:contain}
+#list button{width:100%;display:grid;grid-template-columns:1fr auto;gap:2px 12px;text-align:left;padding:12px 16px;border-radius:12px;border:1px solid rgba(0,0,0,.14);background:rgba(255,255,255,.6)}
+#list button:hover{border-color:var(--ink)}
+#list .t{font-family:var(--serif);font-size:19px;line-height:1.2}#list .d{grid-row:2;font-size:12.5px;color:var(--ink2)}#list .g{grid-row:1/3;grid-column:2;align-self:center;font-size:13.5px}
+#jn{font-size:11.5px;color:var(--ink2);margin-bottom:4px}
+#bi{font-size:13px;line-height:1.5;color:var(--ink2);margin:2px 0 10px;padding-bottom:10px;border-bottom:1px solid rgba(0,0,0,.1)}#bi:empty{display:none}
+#bnote{margin-top:8px;font-size:12px;line-height:1.45;color:var(--champagne-text);font-style:italic}#bnote:empty{display:none}
+#bc{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:10px;padding:8px 12px;border-radius:10px;background:rgba(217,195,142,.24)}#bc:empty{display:none}#bc span{font-size:12px;color:var(--ink2)}#bc b{font-family:var(--serif);font-weight:400;font-size:22px;color:var(--champagne-text)}
+.lk{margin-top:10px;font-size:12.5px;color:var(--ink2);text-decoration:underline;text-underline-offset:3px}
+#whiteout{position:fixed;inset:0;z-index:30;pointer-events:none;background:#fbfaf7;opacity:0;transition:opacity .7s ease}#whiteout.on{opacity:1}#whiteout.quick{transition:opacity .22s ease}
+@media (prefers-reduced-motion:reduce){#whiteout{transition:none}}
+
+#beat{left:clamp(12px,2.4vw,32px);bottom:clamp(12px,3vh,32px);width:min(430px,calc(100vw - 24px));padding:18px 20px 0;max-height:calc(100vh - 96px);max-height:calc(100dvh - 96px);overflow-y:auto;overscroll-behavior:contain;opacity:0;transform:translateY(12px);transition:opacity .5s,transform .5s;pointer-events:none}
+body.on #beat{opacity:1;transform:none;pointer-events:auto}
+#bp{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink2)}
+#bh{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.15;margin:.2em 0 .35em}
+#bt{font-size:15px;line-height:1.55}
+.kind{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:4px 11px 4px 8px;border-radius:999px;background:#2a2621;color:#f6efe2;font-size:12.5px;letter-spacing:.03em}
+#bs{margin-top:8px;font-size:12px;color:var(--ink2);line-height:1.45}
+.row{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap;position:sticky;bottom:0;padding:8px 0 4px;background:linear-gradient(rgba(251,250,247,0),var(--paper) 30%)}
+#toList{margin:2px 0 12px}
+.row button{padding:8px 14px;border-radius:999px;border:1px solid rgba(0,0,0,.16);font-size:13.5px}#play{padding-left:10px;padding-right:10px}   /* a longer word, the same width as before */
+.row button:disabled{opacity:.35;cursor:default}
+#next{background:var(--ink);color:#fff;border-color:var(--ink)}
+#bn{margin-left:auto;font-size:12px;color:var(--ink2)}
+#lensBox{right:clamp(12px,2.4vw,32px);top:clamp(12px,2.4vh,28px);width:min(330px,calc(100vw - 24px));padding:12px 14px;opacity:0;transition:opacity .5s;pointer-events:none}
+body.on #lensBox{opacity:1;pointer-events:auto}
+#lensT{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink2)}
+#lens{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#lens button{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;border:1px solid rgba(0,0,0,.14);font-size:12.5px}
+#lens button[aria-pressed=true]{background:#2a2621;color:#f6efe2;border-color:#2a2621}
+#lens button[aria-disabled=true]{opacity:.45}
+#lens i{font-style:normal;opacity:.6}
+#lensSum{margin-top:8px;font-size:12px;line-height:1.45;color:var(--ink2)}
+.mk{display:inline-block;width:13px;height:13px;flex:none;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}   /* F-032 phase 4: the brand's shapes, one ink */
+.mk.written{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cpath d='M8 19h44v7H8zM8 35h32v7H8z'/%3E%3C/svg%3E")}
+.mk.tradition{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Ccircle cx='30' cy='30' r='17' fill='none' stroke='%23000' stroke-width='6'/%3E%3C/svg%3E")}
+.mk.archaeology{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cpath d='M15 48V30a15 15 0 0 1 30 0v18' fill='none' stroke='%23000' stroke-width='6'/%3E%3Cpath d='M5 47h50v6H5z'/%3E%3C/svg%3E")}
+.mk.debated{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Ccircle cx='30' cy='30' r='17' fill='none' stroke='%23000' stroke-width='6'/%3E%3Cpath d='M30 13a17 17 0 0 1 0 34z'/%3E%3C/svg%3E")}
+#top{position:fixed;left:clamp(12px,2.4vw,32px);top:clamp(12px,2.4vh,28px);display:flex;gap:8px;align-items:center}
+#top a,#top button{padding:7px 12px;border-radius:999px;background:var(--paper);font-size:12.5px;color:var(--ink);text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.1)}
+#credit{position:fixed;right:12px;bottom:8px;max-width:min(520px,60vw);text-align:right;font-size:10.5px;line-height:1.35;color:#3b352d;background:rgba(251,250,247,.86);padding:4px 9px;border-radius:8px}
+@media (max-width:640px){#beat{left:8px;bottom:8px;width:calc(100vw - 16px);padding:13px 15px 0;max-height:calc(100vh - 170px);max-height:calc(100dvh - 170px)}#bh{font-size:19px}#bt{font-size:13.5px;line-height:1.5}#bs{font-size:11px}.row{margin-top:9px}.row button{padding:7px 12px;font-size:13px}
+#lensBox{left:8px;right:8px;top:50px;width:auto;padding:8px 10px}#lensT{display:none}#lens{margin-top:0;gap:5px}#lens button{padding:4px 8px;font-size:11.5px}#lensSum{margin-top:5px;font-size:11px}#credit{display:none}}
+
+/* translucent cards: the map stays visible behind them */
+.card{background:rgba(251,250,247,.84);backdrop-filter:blur(10px) saturate(1.1);-webkit-backdrop-filter:blur(10px) saturate(1.1)}
+#beat .head{display:flex;gap:12px;align-items:flex-start}
+.thumb{flex:none;width:76px;height:76px;border-radius:10px;overflow:hidden;background:#ddd;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.kindrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.kindrow .kind{margin-top:10px}
+.more{margin-top:10px;font-size:13px;color:var(--ink);text-decoration:underline;text-underline-offset:3px;display:none}
+#vnote{font-size:11.5px;color:var(--champagne-text);margin:-2px 0 6px}#vnote:empty{display:none}#vroom{margin-top:10px;font-size:12px;color:var(--ink2)}#vroom:empty{display:none}
+#voiceBtn[aria-pressed=true]{background:var(--champagne-text);color:#fff;border-color:var(--champagne-text)}
+#bshown{margin-top:8px;font-size:12px;line-height:1.45;color:var(--ink2)}#bshown:empty{display:none}
+#lightbox{position:fixed;inset:0;z-index:40;background:rgba(14,12,10,.88);display:flex;align-items:center;justify-content:center;padding:18px}
+#lightbox[hidden]{display:none}
+#lightbox figure{max-width:min(1100px,96vw);max-height:92vh;display:flex;flex-direction:column;gap:10px;align-items:center}
+#lightbox img{max-width:100%;max-height:76vh;object-fit:contain;border-radius:6px}
+#lightbox figcaption{color:#efe8db;font-size:13px;line-height:1.5;max-width:70ch;text-align:center}#lightbox figcaption a{color:#f6d48f}#bshown a{color:inherit}
+#lbClose{position:absolute;top:12px;right:14px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:22px}
+@media (max-width:640px){
+ .card{background:rgba(251,250,247,.76)}
+ #beat{max-height:calc(58vh);max-height:calc(58dvh)}
+ #beat .more{display:inline-block}
+ #beat.collapsed #bodyx,#beat.collapsed #jn{display:none}
+ #beat.collapsed{padding-top:11px}
+ .thumb{width:58px;height:58px}
+ #bh{font-size:18px}
+ #lens{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}#lens::-webkit-scrollbar{display:none}
+ #lens button{flex:none}
+ #lensSum{display:none}body.lensOn #lensSum{display:block}
+ #lensBox{padding:6px 8px}
+}
+</style>
+<link rel="stylesheet" href="css/atlas.css">
+<style>
+/* the walls: title, map, numbered plates and written portraits around the room (gate.js), read in the wall card */
+#walls{margin-top:16px;padding-top:14px;border-top:1px solid rgba(0,0,0,.12)}
+#wT{font-family:var(--serif);font-weight:400;font-size:20px;line-height:1.2}
+#wI{margin-top:4px;font-size:13px;line-height:1.5;color:var(--ink2)}
+.wb{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.wb button{padding:9px 16px;border-radius:999px;border:1px solid rgba(0,0,0,.18);font-size:13.5px;background:rgba(255,255,255,.6)}
+.wb button:first-child{background:var(--ink);color:#fff;border-color:var(--ink)}
+body.walls #credit{display:none}
+body.walls #intro{opacity:0;pointer-events:none;transform:translate(-50%,16px)}
+#wall{right:clamp(12px,2.4vw,32px);bottom:clamp(12px,3vh,32px);width:min(440px,calc(100vw - 24px));padding:18px 20px 0;max-height:calc(100vh - 96px);max-height:calc(100dvh - 96px);overflow-y:auto;overscroll-behavior:contain;opacity:0;transform:translateY(12px);transition:opacity .5s,transform .5s;pointer-events:none}
+body.walls #wall{opacity:1;transform:none;pointer-events:auto}
+#wk{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink2)}
+#wh{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.15;margin:.2em 0 .2em}
+#wsub{font-family:var(--serif);font-style:italic;color:var(--ink2);font-size:15px;line-height:1.4}
+#wbody{font-size:14.5px;line-height:1.55}#wbody p{margin-top:8px}
+#wbody .sec{margin-top:10px}#wbody .sec h4{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);font-weight:600}
+#wbody .sec.beyond{background:rgba(213,200,179,.25);border-left:3px solid #d5c8b3;padding:8px 12px;border-radius:0 8px 8px 0}
+#wbody dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin-top:12px;font-size:12px;color:var(--ink2)}#wbody dt{font-weight:600}
+#wbody .note{font-size:12px;color:var(--ink2)}
+#wbody .places{display:grid;gap:4px;margin-top:8px}#wbody .places button{text-align:left;font-size:13px;padding:5px 0;border-bottom:1px solid rgba(0,0,0,.08)}#wbody .places b{color:var(--champagne-text);margin-right:6px}#wbody .places span{color:var(--ink2);font-size:12px}
+#wbody .cta{margin-top:12px;padding:9px 16px;border-radius:999px;background:var(--ink);color:#fff;font-size:13.5px}
+#wall .row button#wnext{background:var(--ink);color:#fff;border-color:var(--ink)}
+#wn{margin-left:auto;font-size:12px;color:var(--ink2)}
+.wfig{margin:10px 0 4px}.wfig img{width:100%;max-height:34vh;object-fit:contain;border-radius:8px;background:rgba(0,0,0,.05)}.wfig .wsheet{display:block;margin:0 auto;border-radius:8px;background-repeat:no-repeat;background-color:rgba(0,0,0,.05)}.wfig figcaption{font-size:11.5px;color:var(--ink2);margin-top:4px;line-height:1.4}
+@media (max-width:640px){#intro{padding:18px 18px 16px;bottom:10px}#list{max-height:30vh;max-height:30dvh}#walls{margin-top:10px;padding-top:10px}#wT{font-size:18px}#wI{font-size:12.5px}
+#wall{left:8px;right:8px;bottom:8px;width:auto;padding:13px 15px 0;max-height:48vh;max-height:48dvh}#wh{font-size:19px}#wbody{font-size:13.5px}}
+</style>
+<style>
+/* ---- 28 Nov: lighter interface. Translucent glass cards, small quiet buttons, a dock and a walking pad in the room,
+   a welcome card, a way back to the room from anywhere, and type that scales with the screen ---- */
+.card{background:rgba(251,250,247,.6);backdrop-filter:blur(18px) saturate(1.15);-webkit-backdrop-filter:blur(18px) saturate(1.15);box-shadow:0 8px 30px rgba(0,0,0,.12);border:1px solid rgba(255,255,255,.45)}
+#top{left:clamp(10px,2.4vw,32px);right:clamp(10px,2.4vw,32px);top:max(10px,env(safe-area-inset-top));z-index:12}
+#top .sp{flex:1}
+#top a,#top button{padding:6px 11px;font-size:12px;letter-spacing:.02em;background:rgba(251,250,247,.6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 2px 10px rgba(0,0,0,.08);border:1px solid rgba(255,255,255,.5)}
+#helpBtn{width:30px;padding:6px 0!important;text-align:center}
+#homeBtn{background:rgba(29,27,24,.78)!important;color:#fff!important;border-color:transparent!important}
+.x{position:absolute;top:10px;right:10px;width:28px;height:28px;border-radius:50%;font-size:17px;line-height:1;color:var(--ink2);background:rgba(255,255,255,.5)}
+[hidden]{display:none!important}
+#intro{display:block;bottom:max(66px,calc(env(safe-area-inset-bottom) + 62px));max-height:calc(100vh - 66px - 64px);max-height:calc(100dvh - 66px - 64px);overflow-y:auto;overscroll-behavior:contain}
+#list{max-height:none}
+body.sheetOff #intro{opacity:0;pointer-events:none;transform:translate(-50%,16px)}
+/* closed means not painted at all: the sheet starts closed in the markup, so it can never fade out over the hand-over picture */
+body.sheetOff #intro{visibility:hidden;transition:opacity .6s,transform .6s,visibility 0s linear .6s}
+h1{font-size:clamp(21px,2.6vw,34px)}
+#ji{font-size:clamp(13px,1.2vw,15px)}
+#list .t{font-size:clamp(15px,1.4vw,18px)}
+#list button{padding:9px 13px;background:rgba(255,255,255,.42);border-color:rgba(0,0,0,.1)}
+#bh{font-size:clamp(17px,1.9vw,23px)}
+#wh{font-size:clamp(17px,1.9vw,23px)}
+.row{background:linear-gradient(rgba(251,250,247,0),rgba(249,248,245,.94) 32%)}   /* the text scrolls under the buttons without showing through them */
+#wall .row #wback{flex-basis:100%;text-align:left;margin:0;padding:2px 0 6px}
+.row button,.wb button{padding:5px 11px;font-size:12.5px;border:1px solid rgba(0,0,0,.12);background:rgba(255,255,255,.45);min-height:30px}
+#next,#wall .row button#wnext{background:rgba(29,27,24,.82);color:#fff;border-color:transparent}
+.more{display:inline-block;margin:0;text-decoration:none;padding:5px 11px;border-radius:999px;border:1px solid rgba(0,0,0,.12);background:rgba(255,255,255,.45);font-size:12.5px}
+.lk{font-size:12px}
+#lensT{font:inherit;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2);padding:0;cursor:default}
+#lens button{padding:4px 9px;font-size:12px;background:rgba(255,255,255,.4)}
+#dock{position:fixed;z-index:6;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:6px;padding:5px;border-radius:999px;background:rgba(251,250,247,.55);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 6px 24px rgba(0,0,0,.12);border:1px solid rgba(255,255,255,.5);transition:opacity .4s}
+#dock button{padding:7px 13px;border-radius:999px;font-size:12.5px;white-space:nowrap}
+#dock button[aria-pressed=true]{background:rgba(29,27,24,.82);color:#fff}
+body.on #dock,body.walls #dock,body.welcome #dock{opacity:0;pointer-events:none}
+#pad{position:fixed;z-index:6;left:max(16px,env(safe-area-inset-left));bottom:max(70px,calc(env(safe-area-inset-bottom) + 64px));width:92px;height:92px;border-radius:50%;background:rgba(251,250,247,.28);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.55);box-shadow:0 4px 18px rgba(0,0,0,.1);touch-action:none;transition:opacity .4s}
+#pad i{position:absolute;left:50%;top:50%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:rgba(255,255,255,.8);box-shadow:0 2px 8px rgba(0,0,0,.2)}
+#pad::before{content:'';position:absolute;inset:10px;border-radius:50%;border:1px dashed rgba(29,27,24,.18)}
+body.on #pad,body.walls #pad,body:not(.sheetOff) #pad,body.welcome #pad,body.arriving #pad,body.arriving #dock{opacity:0;pointer-events:none}
+#cap{position:fixed;z-index:7;left:50%;bottom:16vh;transform:translateX(-50%);text-align:center;padding:10px 18px;border-radius:14px;background:rgba(251,250,247,.6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;transition:opacity .6s;pointer-events:none}
+#cap.on{opacity:1}#cap .nm{font-family:var(--serif);font-size:clamp(17px,2vw,22px)}#cap .rl{font-size:12px;color:var(--ink2);margin-top:2px}
+#pod{left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 90px);overflow-y:auto;padding:22px 24px 18px;z-index:12;background:rgba(251,250,247,.86)}
+#pod h2{font-family:var(--serif);font-weight:400;font-size:clamp(22px,2.8vw,32px);line-height:1.1;margin:.25em 0 .3em;padding-right:34px}#pod audio{width:100%;margin:10px 0 4px}#pod .note{font-size:12px;color:var(--ink2);margin:4px 0 10px}#pod h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);margin:12px 0 6px}
+#pod .chap{list-style:none;padding:0;margin:0;display:grid;gap:2px}#pod .chap button{display:flex;gap:10px;width:100%;text-align:left;padding:6px 8px;border-radius:8px;font-size:13.5px}#pod .chap button span{color:var(--ink2);font-variant-numeric:tabular-nums;min-width:38px}
+#pod .chap button[aria-current=true]{background:rgba(29,27,24,.08)}#pod details{margin-top:12px;font-size:13.5px;line-height:1.55}#pod details p{margin:6px 0}#pod summary{cursor:pointer;font-size:13px}
+#pod .x{position:absolute;right:10px;top:10px;width:32px;height:32px;border-radius:50%;font-size:18px;line-height:1}
+body.welcome #intro{opacity:0;pointer-events:none}
+@media (max-width:640px),(max-height:520px){
+ .card{background:rgba(251,250,247,.55)}
+ #credit{display:none}
+ #intro{left:8px;right:8px;width:auto;transform:none;bottom:max(64px,calc(env(safe-area-inset-bottom) + 60px));max-height:calc(100dvh - 140px);overflow-y:auto;padding:16px 16px 14px}
+ body.sheetOff #intro{transform:translateY(16px)}
+ #list{max-height:none}
+ #beat{left:8px;right:8px;width:auto;bottom:max(8px,env(safe-area-inset-bottom));padding:10px 12px 0;max-height:62dvh}
+ #beat.collapsed{padding-top:9px}
+ #beat.collapsed #bodyx,#beat.collapsed #jn{display:none}
+ #beat.collapsed .head .thumb{display:none}
+ #beat.collapsed .kindrow,#beat.collapsed #vnote:empty,#beat.collapsed #toList{display:none}
+ #beat.collapsed #bh{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:.1em 0 0}
+ #beat.collapsed .head > div{min-width:0}
+ #bp{font-size:10px;letter-spacing:.18em}
+ .row{gap:5px;margin-top:6px;padding:6px 0 6px}
+ .row button{padding:4px 10px;font-size:12px;min-height:30px}
+ #bn{font-size:11px}
+ #wall{left:8px;right:8px;width:auto;bottom:max(8px,env(safe-area-inset-bottom));padding:10px 12px 0;max-height:62dvh}
+ #wall.collapsed #wx{display:none}
+ #wall.collapsed #wh{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #wk{font-size:10px}
+ #lensBox{left:auto;right:8px;top:max(48px,calc(env(safe-area-inset-top) + 44px));width:auto;max-width:calc(100vw - 16px);padding:5px 8px}
+ #lensT{display:block;cursor:pointer;font-size:10px;padding:3px 4px;color:var(--ink)}
+ .row{background:none}
+ #beat:not(.collapsed) .row,#wall:not(.collapsed) .row{background:linear-gradient(rgba(246,244,240,0),rgba(246,244,240,.9) 45%)}
+ #wall.collapsed #wback{display:none}
+ #lensT::after{content:' ▾'}
+ #lensBox:not(.open) #lens,#lensBox:not(.open) #lensSum{display:none}
+ #lensBox.open #lensT::after{content:' ▴'}
+ #lensBox.open #lens{margin-top:5px}
+ #dock button{padding:6px 11px;font-size:12px}
+ 
+}
+@media (max-height:520px){#pad{bottom:12px;width:78px;height:78px}#pad i{width:32px;height:32px;margin:-16px 0 0 -16px}#beat,#wall{max-height:78dvh;width:min(420px,60vw)}#beat{left:8px;right:auto}#wall{left:auto}#intro{max-height:calc(100dvh - 116px);bottom:58px;left:auto;width:min(420px,60vw)}#dock{bottom:8px}}
+@media (prefers-reduced-motion:reduce){#pad,#dock,#cap{transition:none}}
+</style>
+<style>
+/* ---- 27 Nov evening: the rail (plan of the museum + every stop on one track), a journeys strip, return buttons,
+   and cards that let the room show through ---- */
+.card{background:rgba(251,250,247,.42);backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);border:1px solid rgba(255,255,255,.55);box-shadow:0 8px 28px rgba(0,0,0,.1)}
+#list button{background:rgba(255,255,255,.28)}
+.atlas{background:rgba(244,239,229,.78)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.at-card{background:rgba(251,250,247,.62)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+body.booting #intro,body.booting #dock,body.booting #pad,body.booting #rail,body.booting #lensBox,body.booting #beat,body.booting #wall,body.booting #jstrip,body.booting #credit{visibility:hidden}
+body.arriving #intro,body.arriving #rail,body.arriving #lensBox,body.arriving #beat,body.arriving #wall{opacity:0;pointer-events:none}
+#rail{position:fixed;z-index:6;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(760px,calc(100vw - 20px));display:flex;align-items:center;gap:8px;padding:5px;border-radius:999px;background:rgba(251,250,247,.45);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.55);box-shadow:0 6px 22px rgba(0,0,0,.1);transition:opacity .4s}
+#rail .rx{display:flex;align-items:center;gap:7px;flex:none;padding:4px 12px 4px 8px;border-radius:999px;min-height:38px}
+#rail .rx .chev{font-size:20px;line-height:1;color:var(--ink2)}
+#rail .rx small{display:block;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}#rail .rx b{font:400 14px var(--serif);white-space:nowrap}
+#rail .rx:hover{background:rgba(176,141,87,.14)}
+#rail .rplan{flex:none;width:84px;height:38px;border-radius:12px;background:rgba(255,255,255,.45);display:grid;place-items:center}#rail .rplan svg{width:80px;height:36px}
+#rTrack{position:relative;flex:1;min-width:90px;height:38px;cursor:pointer;touch-action:none;outline:none}
+#rTrack .line{position:absolute;left:10px;right:10px;top:50%;height:2px;margin-top:-1px;border-radius:2px;background:rgba(43,34,25,.18)}
+#rTrack .ticks{position:absolute;left:10px;right:10px;top:0;bottom:0}
+#rTrack .ticks i{position:absolute;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#b9ab95;transition:transform .3s,background .3s}
+#rTrack .ticks i.k-title,#rTrack .ticks i.k-map{width:9px;height:9px;margin:-4.5px 0 0 -4.5px;background:var(--champagne-text)}
+#rTrack .ticks i.k-portrait{border-radius:2px;transform:rotate(45deg);background:#a4937b}
+#rTrack .ticks i.k-written{background:#d9ccb2;box-shadow:0 0 0 1px rgba(0,0,0,.3)}#rTrack .ticks i.k-tradition{background:var(--tradition);border-radius:1px;transform:rotate(45deg)}#rTrack .ticks i.k-archaeology{background:var(--archaeology)}#rTrack .ticks i.k-debated{background:transparent;box-shadow:0 0 0 1.5px #9d968a}
+#rTrack .ticks i.on{background:var(--ink);transform:scale(1.5)}
+#rTrack .puck{position:absolute;top:50%;left:10px;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(40,30,15,.25),inset 0 0 0 4.5px var(--ink);transition:left .15s linear}
+#rTrack .tip{position:absolute;bottom:27px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:4px 9px;border-radius:999px;background:rgba(29,27,24,.86);color:#fff;font-size:11.5px;opacity:0;transition:opacity .3s;pointer-events:none;max-width:70vw;overflow:hidden;text-overflow:ellipsis}
+#rTrack:hover .tip,#rTrack:focus-visible .tip,#rail.pulse .tip{opacity:1}
+#rTrack:focus-visible{box-shadow:0 0 0 2px var(--gold);border-radius:12px}
+#dock{bottom:max(62px,calc(env(safe-area-inset-bottom) + 58px))}
+#pad{bottom:max(118px,calc(env(safe-area-inset-bottom) + 112px))}
+#intro{bottom:max(112px,calc(env(safe-area-inset-bottom) + 108px));max-height:calc(100dvh - 112px - 60px)}
+#beat,#wall{bottom:max(60px,calc(env(safe-area-inset-bottom) + 56px));max-height:calc(100dvh - 60px - 120px)}
+#lensBox{z-index:7}
+#toList,#wback{display:none!important}
+.ret{margin-left:4px;padding:5px 11px;border-radius:999px;font-size:12.5px;border:1px solid rgba(0,0,0,.14);background:rgba(255,255,255,.5)}
+.more.ic{min-width:30px}
+#wvnote{font-size:11.5px;color:var(--champagne-text);margin:-2px 0 6px}#wvnote:empty{display:none}
+#wvoice[aria-pressed=true]{background:var(--champagne-text);color:#fff;border-color:var(--champagne-text)}
+.strip{position:fixed;z-index:8;left:50%;transform:translateX(-50%);width:min(760px,calc(100vw - 16px));bottom:max(116px,calc(env(safe-area-inset-bottom) + 112px));display:flex;align-items:center;gap:4px;padding:6px;border-radius:18px;background:rgba(251,250,247,.45);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border:1px solid rgba(255,255,255,.55);box-shadow:0 8px 26px rgba(0,0,0,.12)}
+.strip .sc{flex:1;display:flex;gap:7px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain;padding:2px}
+.strip .sc::-webkit-scrollbar{display:none}
+.strip .sc button{flex:none;scroll-snap-align:start;width:clamp(150px,40vw,190px);text-align:left;padding:8px 11px;border-radius:12px;background:rgba(255,255,255,.4);border:1px solid rgba(0,0,0,.08)}
+.strip .sc button[aria-current=true]{background:rgba(29,27,24,.84);color:#fff}
+.strip .sc .t{display:block;font:400 14.5px/1.2 var(--serif)}.strip .sc .d{display:block;font-size:11px;opacity:.7;margin-top:3px}
+.strip .sx{flex:none;width:28px;height:28px;border-radius:50%;font-size:17px;background:rgba(255,255,255,.5)}
+body.on .strip{bottom:auto;top:max(150px,calc(env(safe-area-inset-top) + 144px))}
+#credit{bottom:62px}
+@media (max-width:640px),(max-height:520px){
+ .card{background:rgba(251,250,247,.4)}
+ #rail .rx .xl{display:none}#rail .rx{padding:4px 10px}
+ #rail .rplan{width:66px}#rail .rplan svg{width:62px}
+ #beat,#wall{bottom:max(64px,calc(env(safe-area-inset-bottom) + 60px))}
+ .card{background:rgba(251,250,247,.52)}
+ #wall:not(.collapsed){max-height:38dvh}
+ #beat:not(.collapsed){max-height:50dvh}
+ #bn,#wn{font-size:10.5px}
+ #dock{left:auto;right:10px;transform:none}
+ .strip .sx{display:none}
+ body.on .strip{top:max(88px,calc(env(safe-area-inset-top) + 82px))}
+}
+@media (max-height:520px){#pad{bottom:62px}#beat,#wall,#intro{max-height:calc(100dvh - 120px)}}
+/* ---- 29 Nov (F-020): the cards stay glass, but pale enough to be read over the sea or a dark wall. At .42 the
+   reconstruction note, the credit of a picture and the source of a stop fell to 1.5 : 1 over the sea. At .78, with a
+   darker second ink inside a card, they keep 4.5 : 1 whatever lies behind. Placed last so that it also holds on phones. ---- */
+.card{background:rgba(251,250,247,.78);--ink2:#49433b}
+.card #bnote,.card #vnote,.card #wvnote{color:#57400f}
+/* ---- 29 Nov (F-019, F-027): under a finger the controls are 44 px; the kind of evidence stays on the one-line card ---- */
+@media (pointer:coarse){
+ #beat .row button,#wall .row button{min-height:44px;min-width:44px}
+ #dock button,#top a,#top button{min-height:44px;display:inline-flex;align-items:center}
+ #lensT{min-height:36px;display:flex;align-items:center}
+}
+#beat.collapsed .kindrow{display:flex}
+#beat.collapsed .kindrow .kind{margin-top:5px;padding:2px 9px 2px 6px;font-size:11px}
+/* ---- 29 Nov (F-022): during the walk out the visitor can go back or skip to the arrival, as on the main page ---- */
+.walkbar{position:fixed;left:50%;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 70px);transform:translateX(-50%);z-index:13;display:flex;gap:10px;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+.walkbar.on{opacity:1;visibility:visible}
+.walkbar button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(29,27,24,.14);background:rgba(255,255,255,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--ink);font:500 14px var(--sans);cursor:pointer;white-space:nowrap;box-shadow:0 6px 24px rgba(0,0,0,.08)}
+.walkbar button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+/* ---- 29 Nov (F-025): one header for both pages. Gallery IV's top bar takes the measures of Gallery III's (index.html, .top, .brand, .pill):
+   the brand, the way back and the language switch stand at the same places and look the same, so nothing jumps when the page changes.
+   What belongs to this gallery only (the room button, "?") keeps its place between them. ---- */
+#top{left:0;right:0;top:0;gap:14px;padding:clamp(14px,2.4vh,26px) clamp(18px,3vw,40px);padding-top:max(clamp(14px,2.4vh,26px),env(safe-area-inset-top));pointer-events:none;color:var(--ink)}
+#top>*{pointer-events:auto}
+#top .brand{display:flex;align-items:center;white-space:nowrap}
+#top .brand .logo{display:block;height:26px;width:calc(26px * 6.476);background:currentColor;-webkit-mask:url(assets/brand/lockup-mask-small.svg) left center/contain no-repeat;mask:url(assets/brand/lockup-mask-small.svg) left center/contain no-repeat}   /* D-038 lockup, as in index.html */
+#top .brand small{font-family:var(--sans);font-size:11px;letter-spacing:.3em;text-transform:uppercase;opacity:.85}
+#top a,#top>button{padding:11px 16px;font-size:12px;line-height:15px;letter-spacing:.04em;border:0;border-radius:999px;background:rgba(255,255,255,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 2px 14px rgba(0,0,0,.06);white-space:nowrap}
+#top #helpBtn{width:37px;padding:11px 0!important}
+#top .langs{display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(255,255,255,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 2px 14px rgba(0,0,0,.06)}
+#top .langs button{padding:7px 12px;border:0;border-radius:999px;background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;font-size:12px;letter-spacing:.08em;min-height:32px;color:var(--ink)}
+#top .langs button[aria-pressed=true]{background:var(--ink);color:#fff}
+#top a:focus-visible,#top button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (pointer:coarse){#top .langs button{min-height:40px}#top a,#top>button{min-height:48px}}
+@media (max-width:720px){#top{gap:8px;padding:12px;padding-top:max(12px,env(safe-area-inset-top))}#top .brand .logo{height:21px;width:calc(21px * 6.476)}#top .brand small{display:none}#top .langs button{min-height:40px}#top a,#top>button{min-height:48px;display:inline-flex;align-items:center}#top #helpBtn{width:48px;justify-content:center}}
+@media (max-width:520px){#top{gap:6px}#top .langs button[aria-pressed=true]{display:none}#top a,#top>button{padding:11px 13px;letter-spacing:.03em}}
+@media (max-width:460px){#top .brand{display:none}}   /* as inside Gallery III on a phone: the controls need the whole bar */
+@media (max-width:380px){#top{gap:4px;padding:12px 8px}#top a,#top>button{padding:11px 11px}}
+/* Council (Codex) on #70: with the room button showing (on a journey, at the walls) the bar was full at some widths: 23 px to spare at
+   461 px, 14 px at 521 px, none from 721 to about 790 px, 3 px at 320 px. The brand gives way first, then the smallest phones wrap. */
+@media (max-width:899px){body.on #top .brand small,body.walls #top .brand small{display:none}}
+@media (max-width:620px){body.on #top .brand,body.walls #top .brand{display:none}}
+@media (max-width:360px){#top{flex-wrap:wrap;row-gap:6px}#top a,#top>button{padding:11px 9px;letter-spacing:0}}
+/* the evidence lens sat at the header's own height, under "?" and the language switch: it now starts just below the header */
+#lensBox{top:calc(max(clamp(14px,2.4vh,26px),env(safe-area-inset-top)) + 48px)}
+@media (max-width:720px){#lensBox{top:calc(max(12px,env(safe-area-inset-top)) + 54px)}}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
+<link rel="stylesheet" href="css/brand.css?v=202612010040">
+<style>/* public preview: only Gallery IV is published, so the way back to Gallery III is hidden */#back1,#rPrev{display:none!important}</style>
+</head>
+<body class="booting sheetOff g4">
+<div id="whiteout" class="on"></div>
+<script>/* the view the visitor left on the other page, shown until this page's first frame (see handoff() in the scripts) */
+(function(){ try { var h = JSON.parse(sessionStorage.getItem('tf-handoff') || 'null'); sessionStorage.removeItem('tf-handoff');
+  if (h && Date.now() - h.t < 30000 && /#from-gate-[12]/.test(location.hash)){ var w = document.getElementById('whiteout'); w.style.background = '#fbfaf7 url(' + h.img + ') center/cover no-repeat'; w.classList.add('on'); } } catch (e) {} })();</script>
+<canvas id="gl" aria-label="Gallery IV floor map: a journey drawn across Africa, stop by stop"></canvas>
+<header id="top"><a class="brand" id="brandHome" href="index.html" aria-label="Terrafrika — back to the garden"><span class="logo"></span></a><a id="back1" href="index.html#from-gate-2" aria-label="Back to Gallery III">Gallery III</a><button id="homeBtn" hidden></button><span class="sp"></span><button id="helpBtn" aria-label="?">?</button><div class="langs" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="fr" aria-pressed="false">FR</button></div></header>
+<div id="cap" aria-live="polite"><div class="nm"></div><div class="rl"></div></div>
+<section id="pod" class="card" role="dialog" aria-modal="true" aria-labelledby="podT" hidden>
+  <button id="podX" class="x"></button><div class="kick" id="podK"></div><h2 id="podT"></h2><p id="podS"></p>
+  <audio id="podA" controls preload="none"></audio><p class="note" id="podN"></p>
+  <h4 id="podCh"></h4><ol class="chap" id="podL"></ol>
+  <details id="podTr"><summary></summary><div></div></details>
+</section>
+<div id="dock"><button id="dockJ"></button><button id="dockW"></button><button id="dockA"></button><button id="dockP" hidden></button></div>
+<div id="jstrip" class="strip" hidden><button class="sx" data-d="-1" aria-label="‹">‹</button><div class="sc" role="list"></div><button class="sx" data-d="1" aria-label="›">›</button></div>
+<nav id="rail" aria-label="Gallery IV">
+  <button id="rPrev" class="rx"><span class="chev" aria-hidden="true">‹</span><span class="xl"><small></small><b></b></span></button>
+  <button id="rPlan" class="rplan"><svg viewBox="34 -20 92 40" aria-hidden="true"></svg></button>
+  <div id="rTrack" role="slider" tabindex="0" aria-valuemin="1"><div class="line"></div><div class="ticks"></div><div class="puck"><span class="tip"></span></div></div>
+</nav>
+<div id="pad" aria-hidden="true"><i></i></div>
+<section id="intro" class="card" aria-labelledby="jt"><button id="introX" class="x"></button>
+  <div class="kick" id="kick"></div>
+  <h1 id="jt"></h1>
+  <p id="ji"></p>
+  <ul id="list"></ul>
+  <p id="vroom"></p>
+  <div id="walls"><h2 id="wT"></h2><p id="wI"></p><div class="wb"><button id="wallGo"></button><button id="atlasGo"></button></div></div>
+  <p id="rm"></p>
+</section>
+<section id="lensBox" class="card" aria-labelledby="lensT"><button id="lensT" aria-expanded="false"></button><div id="lens" role="group"></div><p id="lensSum" aria-live="polite"></p></section>
+<section id="beat" class="card" aria-live="polite">
+  <div id="jn"></div>
+  <div class="head"><button id="bthumb" class="thumb" hidden></button><div><div id="bp"></div><h2 id="bh"></h2></div></div>
+  <button id="bfig" hidden></button><div class="kindrow"><div id="bk" class="kind"></div></div><div id="bodyx"><p id="bshown"></p><p id="bi"></p><p id="bt"></p><p id="bnote"></p><div id="bc"></div><p id="bs"></p></div>
+  <div class="row"><button id="prev"></button><button id="next"></button><button id="play" aria-pressed="false"></button><button id="voiceBtn" aria-pressed="false" hidden></button><button id="more" class="more" aria-expanded="true" aria-controls="bodyx"></button><button id="jpick" class="more ic" aria-expanded="false" aria-controls="jstrip"></button><span id="bn"></span><button id="jback" class="ret"></button></div>
+  <p id="vnote" aria-live="polite"></p>
+  <button id="toList" class="lk"></button>
+</section>
+<section id="wall" class="card" aria-live="polite" aria-labelledby="wh">
+  <div id="wk"></div><h2 id="wh"></h2><div id="wx"><div id="wsub"></div>
+  <div id="wbody"></div></div>
+  <div class="row"><button id="wprev"></button><button id="wnext"></button><button id="wvoice" class="more" aria-pressed="false"></button><button id="wmore" class="more" aria-expanded="true" aria-controls="wx"></button><span id="wn"></span><button id="wret" class="ret"></button><button id="wback" class="lk"></button></div>
+  <p id="wvnote" aria-live="polite"></p>
+</section>
+<div class="atlas" id="atlas" role="dialog" aria-modal="true" aria-labelledby="atT" hidden></div>
+<div id="credit"></div>
+<div class="walkbar" id="walkbar"><button id="wkBack"></button><button id="wkSkip"></button></div>
+<div id="lightbox" role="dialog" aria-modal="true" hidden><figure><img alt=""><figcaption></figcaption></figure><button id="lbClose" aria-label="Close"></button></div>
+
+<script type="module" src="js/gate2.js?v=202612010040"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+ "en": {
+  "timbuktu--intro": 22.79,
+  "timbuktu--camp": 21.25,
+  "timbuktu--mosque": 16.01,
+  "timbuktu--sack": 29.06,
+  "timbuktu--three": 24.62,
+  "timbuktu--schools": 28.02,
+  "timbuktu--subjects": 37.82,
+  "timbuktu--size": 27.16,
+  "timbuktu--limits": 27.89
+ },
+ "fr": {
+  "timbuktu--intro": 22.05,
+  "timbuktu--camp": 21.25,
+  "timbuktu--mosque": 16.86,
+  "timbuktu--sack": 25.01,
+  "timbuktu--three": 22.96,
+  "timbuktu--schools": 25.99,
+  "timbuktu--subjects": 28.04,
+  "timbuktu--size": 25.07,
+  "timbuktu--limits": 25.26
+ }
+}

@@ -1,0 +1,437 @@
+{
+ "note": "Numbered wall of twenty of the volume's plates and figures, from UNESCO General History of Africa IV (full edition, ed. D. T. Niane, 1984). 'fig' gives the book's own label: 'plate' for its photographs, 'fig.' for its maps and drawings. Captions, credits and plate numbers were read from the book's OCR text and must be checked against the printed pages. The walk opens with two maps, showing how the Mediterranean pictured Africa, then goes round the continent anticlockwise: the Maghrib, the Sahel from west to east, the Atlantic coast and forest, central and southern Africa, Madagascar, the east coast, Ethiopia, Nubia, and Cairo, where many of the routes met. Images are not reproduced: most belong to the museums, photographers and publishers named in the credits, not to UNESCO. A frame shows its image only once a rights-cleared file is placed at plates/<n>.jpg. Notes rest on the book; anything from other sources is in 'beyond', labelled 'Beyond the book'. Coordinates are ours, not the book's.",
+ "plates": [
+  {
+   "n": 1,
+   "fig": "plate 1.1",
+   "ch": 1,
+   "title": "Al-Idrisi's world",
+   "caption": "Al-Idrisi's map of the world (12th century), built on Ptolemy's model. It takes in Egypt, Arabia and Iran; the east coast of Africa is at bottom right",
+   "credit": "Royal Library (reference no. BN/GE AA 2004)",
+   "ll": [
+    13.36,
+    38.12
+   ],
+   "place": "Palermo (court of Roger II of Sicily)",
+   "note": "Al-Idrisi wrote his Geography in 1154 at the court of the Christian king Roger II of Sicily, gathering all that was then known of the countries of the world. The book says that through his work Italy discovered Africa, and its merchants began to take an interest in this land of riches. Two centuries later, Ibn Khaldun still admitted that for whole regions his sources were Ptolemy and al-Idrisi.",
+   "beyond": "Al-Idrisi's own maps survive only in later manuscript copies, and the book does not say which copy this is or when it was made. (Source: J. B. Harley and D. Woodward, eds, The History of Cartography, vol. 2.1, 1992.)",
+   "fr": {
+    "title": "Le monde d’al-Idrisi",
+    "place": "Palerme (cour de Roger II de Sicile)",
+    "fig": "planche 1.1",
+    "caption": "La carte du monde d’al-Idrisi (XIIe siècle), construite sur le modèle de Ptolémée. Elle comprend l’Égypte, l’Arabie et l’Iran ; la côte orientale de l’Afrique est en bas à droite",
+    "note": "Al-Idrisi écrivit sa Géographie en 1154 à la cour du roi chrétien Roger II de Sicile, en rassemblant tout ce que l’on savait alors des pays du monde. Le livre dit que, par son œuvre, l’Italie découvrit l’Afrique et que ses marchands commencèrent à s’intéresser à cette terre de richesses. Deux siècles plus tard, Ibn Khaldun reconnaissait encore que, pour des régions entières, ses sources étaient Ptolémée et al-Idrisi.",
+    "beyond": "Les cartes d’al-Idrisi ne nous sont parvenues que dans des copies manuscrites plus tardives, et le livre ne dit pas de quelle copie il s’agit ni quand elle fut faite. (Source : J. B. Harley et D. Woodward, dir., The History of Cartography, vol. 2.1, 1992.)"
+   }
+  },
+  {
+   "n": 2,
+   "fig": "plate 12.1",
+   "ch": 12,
+   "title": "A sea chart of 1413",
+   "caption": "Portolan chart of Mecia de Viladestes, 1413: a coloured map drawn by hand on parchment",
+   "credit": "Bibliothèque Nationale, Paris",
+   "ll": [
+    2.65,
+    39.57
+   ],
+   "place": "Majorca",
+   "note": "The book explains that the Majorcans, who inherited Arab science through Jewish emigrants from Spain, made the most famous of the first great sea charts. In 1339 Angelino Dulcert's map showed Christians a 'Rex Melli', a king of Mali rich in gold, and by 1375 mapmakers pictured Mansa Musa holding a gold nugget. Europe took little interest in Africa as such: its traders read these maps for a way behind what the book calls the 'Muslim curtain' to the gold of the south.",
+   "beyond": "Mecia de Viladestes is generally identified as a Majorcan cartographer, so the chart is placed at Majorca; the book's caption gives only his name and the date. (Source: The History of Cartography, vol. 1, 1987, chapter on portolan charts.)",
+   "fr": {
+    "title": "Une carte marine de 1413",
+    "place": "Majorque",
+    "fig": "planche 12.1",
+    "caption": "Carte portulan de Mecia de Viladestes, 1413 : une carte en couleurs dessinée à la main sur parchemin",
+    "note": "Le livre explique que les Majorquins, héritiers de la science arabe par des émigrés juifs d’Espagne, firent les plus célèbres des premières grandes cartes marines. En 1339, la carte d’Angelino Dulcert montrait aux chrétiens un « Rex Melli », un roi du Mali riche en or, et en 1375 les cartographes représentaient Mansa Musa tenant une pépite d’or. L’Europe s’intéressait peu à l’Afrique pour elle-même : ses marchands lisaient ces cartes pour trouver un chemin derrière ce que le livre appelle le « rideau musulman », jusqu’à l’or du Sud.",
+    "beyond": "Mecia de Viladestes est généralement identifié comme un cartographe majorquin ; la carte est donc placée à Majorque. La légende du livre ne donne que son nom et la date. (Source : The History of Cartography, vol. 1, 1987, chapitre sur les portulans.)"
+   }
+  },
+  {
+   "n": 3,
+   "fig": "plate 2.1",
+   "ch": 2,
+   "title": "Tinmallal, first mosque of the Almohads",
+   "caption": "The kibla, or eastern wall, of the mosque at Tinmallal (Morocco). The first great oratory of the Almohad community, it shows the plainness in building and decoration that the Almohads wanted to impose",
+   "credit": "J. L. Arbey",
+   "ll": [
+    -8.23,
+    30.98
+   ],
+   "place": "Tinmallal",
+   "note": "Ibn Tumart, the preacher who founded the Almohad movement, withdrew to Tinmallal in the Atlas mountains in 1123, and was buried there after his death in 1130. His successor 'Abd al-Mu'min turned the movement into an empire that united the Maghrib, and the book credits him with building, or enlarging, this mosque. When the Marinids took Marrakesh in 1269, the last Almohads held out at Tinmallal until 1275: a return, the book says, to the starting point.",
+   "fr": {
+    "title": "Tinmallal, première mosquée des Almohades",
+    "place": "Tinmallal",
+    "fig": "planche 2.1",
+    "caption": "La qibla, ou mur oriental, de la mosquée de Tinmallal (Maroc). Premier grand oratoire de la communauté almohade, elle montre la sobriété de construction et de décor que les Almohades voulaient imposer",
+    "note": "Ibn Tumart, le prédicateur qui fonda le mouvement almohade, se retira à Tinmallal, dans l’Atlas, en 1123, et y fut enterré après sa mort en 1130. Son successeur ’Abd al-Mu’min fit du mouvement un empire qui unifia le Maghreb, et le livre lui attribue la construction, ou l’agrandissement, de cette mosquée. Quand les Mérinides prirent Marrakech en 1269, les derniers Almohades tinrent à Tinmallal jusqu’en 1275 : un retour, dit le livre, au point de départ."
+   }
+  },
+  {
+   "n": 4,
+   "fig": "plate 4.1",
+   "ch": 4,
+   "title": "The Bou Inania madrasa, Fez",
+   "caption": "The Bou Inania madrasa at Fez: detail of a courtyard window (14th century)",
+   "credit": "Unesco, Dominique Roger",
+   "ll": [
+    -4.98,
+    34.06
+   ],
+   "place": "Fez",
+   "note": "After the Almohad empire broke up, the Marinids took Fez in 1248 and made it their capital, and the city was at its height in the mid-fourteenth century. They built madrasas, colleges with a courtyard, a fountain and rooms for students, where officials were trained in Maliki law. The book calls the one founded by Sultan Abu 'Inan (1349–58) the most monumental of them all. The young Ibn Khaldun finished his education at Fez in Abu 'Inan's service.",
+   "fr": {
+    "title": "La médersa Bou Inania, Fès",
+    "place": "Fès",
+    "fig": "planche 4.1",
+    "caption": "La médersa Bou Inania à Fès : détail d’une fenêtre de la cour (XIVe siècle)",
+    "note": "Après l’éclatement de l’empire almohade, les Mérinides prirent Fès en 1248 et en firent leur capitale ; la ville atteignit son apogée au milieu du XIVe siècle. Ils bâtirent des médersas, collèges avec une cour, une fontaine et des chambres d’étudiants, où l’on formait les fonctionnaires au droit malikite. Le livre tient celle que fonda le sultan Abu ’Inan (1349–1358) pour la plus monumentale de toutes. Le jeune Ibn Khaldun acheva sa formation à Fès, au service d’Abu ’Inan."
+   }
+  },
+  {
+   "n": 5,
+   "fig": "plate 6.7",
+   "ch": 6,
+   "title": "Niani, capital of Mali",
+   "caption": "Niani, station 1: general view of the foundations of huts in the inhabited area (level II)",
+   "credit": "W. Filipowiak, Études archéologiques sur la capitale médiévale du Mali, National Museum, Stettin, 1979",
+   "ll": [
+    -8.39,
+    11.39
+   ],
+   "place": "Niani",
+   "note": "Tradition, which the book follows, says that after his victory Sundiata made Niani, on the Sankarani river at the edge of the forest, the capital of Mali; the book places the capital of the mansas there following Delafosse's reading of al-'Umari and Ibn Battuta. The Arab writer al-'Umari said its houses were built of clay laid in layers, with ceilings of beams and reeds. A Guinean-Polish team digging since 1968 has found the Arab quarter, the royal residence, and the foundations of stone houses and of a mosque. The ruins stretch about 25 kilometres, with hamlets for smiths, fishermen and other trades around the royal town.",
+   "fr": {
+    "title": "Niani, capitale du Mali",
+    "place": "Niani",
+    "fig": "planche 6.7",
+    "caption": "Niani, station 1 : vue générale des fondations de cases dans la zone d’habitation (niveau II)",
+    "note": "La tradition, que suit le livre, dit qu’après sa victoire Sundiata fit de Niani, sur le Sankarani, à la lisière de la forêt, la capitale du Mali ; le livre y place la capitale des mansa en suivant la lecture qu’a faite Delafosse d’al-’Umari et d’Ibn Battuta. L’auteur arabe al-’Umari disait que ses maisons étaient bâties d’argile posée par couches, avec des plafonds de poutres et de roseaux. Une équipe guinéo-polonaise, qui fouille depuis 1968, y a trouvé le quartier arabe, la résidence royale et les fondations de maisons de pierre et d’une mosquée. Les ruines s’étendent sur environ 25 kilomètres, avec des hameaux de forgerons, de pêcheurs et d’autres métiers autour de la ville royale."
+   }
+  },
+  {
+   "n": 6,
+   "fig": "plate 7.1",
+   "ch": 7,
+   "title": "The Kamablon of Kangaba",
+   "caption": "The Kama-blon of Kangaba, the hut of the seven-yearly ceremonies: general view",
+   "credit": "J. Bazin",
+   "ll": [
+    -8.41,
+    11.94
+   ],
+   "place": "Kangaba",
+   "note": "The village of Keyla, near Kangaba, is home to griots of the Diabate clan, who keep the oral traditions of the Keita royal family. Every seven years they re-roof the Kamablon, a sanctuary hut at Kangaba, and during the ceremony they recite the history of Sundiata and the origin of the Mali empire. Objects said to have belonged to Sundiata are kept there. The Mandingo keep such relics in small 'museums' open only to a few initiates.",
+   "fr": {
+    "title": "Le Kamablon de Kangaba",
+    "place": "Kangaba",
+    "fig": "planche 7.1",
+    "caption": "Le Kama-blon de Kangaba, case des cérémonies septennales : vue générale",
+    "note": "Le village de Keyla, près de Kangaba, abrite des griots du clan Diabaté, qui gardent les traditions orales de la famille royale Keita. Tous les sept ans, ils refont le toit du Kamablon, case-sanctuaire de Kangaba, et pendant la cérémonie ils récitent l’histoire de Sundiata et l’origine de l’empire du Mali. On y conserve des objets qui auraient appartenu à Sundiata. Les Mandingues gardent de telles reliques dans de petits « musées » ouverts seulement à quelques initiés."
+   }
+  },
+  {
+   "n": 7,
+   "fig": "plate 8.2",
+   "ch": 8,
+   "title": "A woman's gravestone at Gao",
+   "caption": "Gao-Sane stela no. 14, of yellow-green shale (0.49 × 0.29 m): the tomb of Hawa (the reading is queried), daughter of Muhammad, who died on the night of Thursday 12 Ramadan 534 AH (1 May 1140)",
+   "credit": "IFAN, from M. M. Viré, 'Stèles funéraires musulmanes soudano-sahariennes', BIFAN 21, série B, no. 3–4, 1959",
+   "ll": [
+    0.03,
+    16.28
+   ],
+   "place": "Gao (Gao-Sane)",
+   "note": "This gravestone, found at Gao-Sane, names a woman who died in 1140. Gao's ruler, the Dia Kossoi, became a Muslim in 1019, but most Songhay long kept their own religion. The names on the Gao-Sane stones differ from those in the Timbuktu chronicles, and the author thinks the stones may have been brought from elsewhere. In the fifteenth and sixteenth centuries Gao's rulers built a centralised empire, unlike the federations of Ghana and Mali.",
+   "fr": {
+    "title": "La tombe d’une femme à Gao",
+    "place": "Gao (Gao-Sane)",
+    "fig": "planche 8.2",
+    "caption": "Stèle n° 14 de Gao-Sane, en schiste jaune-vert (0,49 × 0,29 m) : la tombe de Hawa (lecture incertaine), fille de Muhammad, morte dans la nuit du jeudi 12 ramadan 534 de l’hégire (1er mai 1140)",
+    "note": "Cette stèle, trouvée à Gao-Sane, nomme une femme morte en 1140. Le souverain de Gao, le Dia Kossoi, se fit musulman en 1019, mais la plupart des Songhay gardèrent longtemps leur propre religion. Les noms des stèles de Gao-Sane diffèrent de ceux des chroniques de Tombouctou, et l’auteur pense que les stèles ont pu être apportées d’ailleurs. Aux XVe et XVIe siècles, les souverains de Gao bâtirent un empire centralisé, à la différence des fédérations du Ghana et du Mali."
+   }
+  },
+  {
+   "n": 8,
+   "fig": "fig. 10.3",
+   "ch": 10,
+   "title": "Lake Chad in Ibn Said's map",
+   "caption": "The Lake Chad area (Lake Kuri), after the chapter author's reconstruction of part of the map by Ibn Said (first half of the 13th century)",
+   "credit": "Reconstruction by D. Lange, author of the chapter (no separate credit)",
+   "ll": [
+    14.0,
+    13.3
+   ],
+   "place": "Lake Chad (Kanem)",
+   "note": "This is a modern drawing, not a medieval original: the chapter's author rebuilt part of the thirteenth-century map of the geographer Ibn Said. Ibn Said's news of Kanem dates from the reign of Dunama Dibalami (c. 1210–48), when his informant stayed there. He records that the king sailed a fleet from an arsenal on the lake shore to raid the peoples around it, who kept their independence. Kanem-Bornu's way of governing later became a model for its neighbours, the Hausa among them.",
+   "fr": {
+    "title": "Le lac Tchad sur la carte d’Ibn Said",
+    "place": "Lac Tchad (Kanem)",
+    "fig": "fig. 10.3",
+    "caption": "La région du lac Tchad (lac Kuri), d’après la reconstitution, par l’auteur du chapitre, d’une partie de la carte d’Ibn Said (première moitié du XIIIe siècle)",
+    "note": "C’est un dessin moderne, non un original médiéval : l’auteur du chapitre a reconstitué une partie de la carte du géographe Ibn Said, au XIIIe siècle. Les nouvelles du Kanem que donne Ibn Said datent du règne de Dunama Dibalami (vers 1210–1248), quand son informateur y séjourna. Il rapporte que le roi lançait une flotte, depuis un arsenal sur la rive du lac, pour razzier les peuples des alentours, qui gardaient leur indépendance. La manière de gouverner du Kanem-Bornu devint plus tard un modèle pour ses voisins, les Haoussa entre autres."
+   }
+  },
+  {
+   "n": 9,
+   "fig": "plate 12.6",
+   "ch": 12,
+   "title": "An ivory from the Sierra Leone coast",
+   "caption": "Ivory tusk with hunting scenes",
+   "credit": "Werner Forman Archive; William Fagg, Afro-Portuguese ivories, London, 1970 (the acknowledgements also list O. Dapper, Description of Africa, Amsterdam, 1668, for plates 12.6–12.8)",
+   "ll": [
+    -13.15,
+    8.55
+   ],
+   "place": "Sierra Leone coast (Bulom country)",
+   "note": "The Bulom of the Sierra Leone coast built large boats, fished, carved wood and were skilled carvers of ivory; the book points to this tusk. By the end of the fifteenth century the Portuguese were shipping the region's surplus rice north. Portuguese ships had reached the Gambia in 1446, and the Cape Verde islands, settled in 1462, were soon peopled mostly by slaves bought in Senegambia and upper Guinea. By 1582 the two main islands held 13,700 slaves, and in the later sixteenth century about 3,000 a year were shipped on, many to Spanish America.",
+   "beyond": "Ivories called 'Afro-Portuguese', as in the credit, were carved by African artists in Sierra Leone and in Benin for Portuguese buyers from the late fifteenth century. The book does not date this tusk or say who holds it. (Source: E. Bassani and W. Fagg, Africa and the Renaissance: Art in Ivory, 1988.)",
+   "fr": {
+    "title": "Un ivoire de la côte de Sierra Leone",
+    "place": "Côte de Sierra Leone (pays bulom)",
+    "fig": "planche 12.6",
+    "caption": "Défense d’ivoire ornée de scènes de chasse",
+    "note": "Les Bulom de la côte de Sierra Leone construisaient de grands bateaux, pêchaient, travaillaient le bois et sculptaient l’ivoire avec habileté ; le livre renvoie à cette défense. À la fin du XVe siècle, les Portugais exportaient vers le nord le surplus de riz de la région. Les navires portugais avaient atteint la Gambie en 1446, et les îles du Cap-Vert, colonisées en 1462, furent bientôt peuplées surtout d’esclaves achetés en Sénégambie et en haute Guinée. En 1582, les deux îles principales comptaient 13 700 esclaves, et dans la seconde moitié du XVIe siècle environ 3 000 par an étaient réexpédiés, beaucoup vers l’Amérique espagnole.",
+    "beyond": "Les ivoires dits « afro-portugais », comme dans le crédit, furent sculptés par des artistes africains en Sierra Leone et au Bénin pour des acheteurs portugais à partir de la fin du XVe siècle. Le livre ne date pas cette défense et ne dit pas qui la conserve. (Source : E. Bassani et W. Fagg, Africa and the Renaissance: Art in Ivory, 1988.)"
+   }
+  },
+  {
+   "n": 10,
+   "fig": "plate 14.1",
+   "ch": 14,
+   "title": "A terracotta head from Owo",
+   "caption": "Terracotta head (Owo, Nigeria)",
+   "credit": "Nigeria, its archaeology and early history, London, Thames and Hudson, 1978",
+   "ll": [
+    5.59,
+    7.2
+   ],
+   "place": "Owo",
+   "note": "At Ife, a first phase from about the eleventh century produced very fine terracotta figures, above all human heads. Heads in a related style have been found in several Yoruba towns, most recently at Owo, where many terracottas were excavated in a fifteenth-century context. The chapter's author says the spread may show Ife's influence, or a shared religious practice: Ife was one of several centres that made such works. It is said that Ewuare of Benin later conquered Owo.",
+   "fr": {
+    "title": "Une tête en terre cuite d’Owo",
+    "place": "Owo",
+    "fig": "planche 14.1",
+    "caption": "Tête en terre cuite (Owo, Nigeria)",
+    "note": "À Ife, une première phase, à partir du XIe siècle environ, produisit des figures en terre cuite très fines, surtout des têtes humaines. Des têtes d’un style apparenté ont été trouvées dans plusieurs villes yoruba, et récemment à Owo, où de nombreuses terres cuites ont été fouillées dans un contexte du XVe siècle. L’auteur du chapitre dit que cette diffusion peut montrer l’influence d’Ife, ou une pratique religieuse partagée : Ife était l’un de plusieurs centres qui produisaient de telles œuvres. On dit qu’Ewuare du Bénin conquit plus tard Owo."
+   }
+  },
+  {
+   "n": 11,
+   "fig": "plate 14.2",
+   "ch": 14,
+   "title": "The walls of Benin",
+   "caption": "An excavation into the deepest part of the Benin city walls",
+   "credit": "G. Connah, The Archaeology of Benin, 1975",
+   "ll": [
+    5.63,
+    6.34
+   ],
+   "place": "Benin City",
+   "note": "Benin tradition says that in the fifteenth century Ewuare took the throne by force and rebuilt his capital to a new plan, which he named Edo, with a huge ditch and rampart at its centre. Archaeology has confirmed that the great wall and a major rebuilding of the palace date from the fifteenth century. Ewuare is also remembered for new orders of chiefs, a reorganised palace and wars that turned a small state into a large kingdom. The chapter's author suspects that the violence of his accession hides a conquest of Benin by an outside power.",
+   "fr": {
+    "title": "Les murs de Bénin",
+    "place": "Bénin (ville)",
+    "fig": "planche 14.2",
+    "caption": "Une fouille dans la partie la plus profonde des murs de la ville de Bénin",
+    "note": "La tradition du Bénin dit qu’au XVe siècle Ewuare prit le trône par la force et rebâtit sa capitale selon un plan nouveau, qu’il nomma Edo, avec en son centre un immense fossé et un rempart. L’archéologie a confirmé que le grand mur et une importante reconstruction du palais datent du XVe siècle. On se souvient aussi d’Ewuare pour de nouveaux ordres de chefs, un palais réorganisé et des guerres qui firent d’un petit État un grand royaume. L’auteur du chapitre soupçonne que la violence de son avènement cache une conquête du Bénin par une puissance extérieure."
+   }
+  },
+  {
+   "n": 12,
+   "fig": "plate 14.3",
+   "ch": 14,
+   "title": "A Benin plaque",
+   "caption": "Benin plaque showing the oba's attendants at the ceremonial killing of a cow",
+   "credit": "W. Forman, B. Forman and P. Dark, Benin art, Hamlyn, London, 1960",
+   "ll": [
+    5.63,
+    6.34
+   ],
+   "place": "Benin City",
+   "note": "Archaeology shows that Benin brass objects made before the sixteenth century were hammered, not cast. Lost-wax casting became important only in the sixteenth century, when large amounts of European brass arrived. Tradition says an oba of Benin asked the Oni of Ife for a skilled sculptor, who taught Benin's craftsmen to make bronzes. The volume's introduction notes that many Benin works are now in museums in London, Berlin and Brussels, and condemns the crimes committed to strip Africa of its masterpieces.",
+   "beyond": "Most Benin plaques were taken from the royal palace when British forces captured and burned Benin City in February 1897, and were then sold or given to museums and collectors, mostly in Europe. The book does not say who holds this plaque or how it left Benin; both must be confirmed before it is shown. Plaques of this kind are usually dated to the sixteenth and seventeenth centuries, after Ewuare. (Sources: B. Plankensteiner, ed., Benin: Kings and Rituals, 2007; D. Hicks, The Brutish Museums, 2020.)",
+   "fr": {
+    "title": "Une plaque du Bénin",
+    "place": "Bénin (ville)",
+    "fig": "planche 14.3",
+    "caption": "Plaque du Bénin montrant les serviteurs de l’oba lors de la mise à mort rituelle d’une vache",
+    "note": "L’archéologie montre que les objets en laiton du Bénin antérieurs au XVIe siècle étaient martelés, non coulés. La fonte à la cire perdue ne prit de l’importance qu’au XVIe siècle, avec l’arrivée de grandes quantités de laiton européen. La tradition dit qu’un oba du Bénin demanda à l’Oni d’Ife un sculpteur habile, qui apprit aux artisans du Bénin à faire des bronzes. L’introduction du volume note que beaucoup d’œuvres du Bénin sont aujourd’hui dans des musées de Londres, Berlin et Bruxelles, et condamne les crimes commis pour dépouiller l’Afrique de ses chefs-d’œuvre.",
+    "beyond": "La plupart des plaques du Bénin furent enlevées du palais royal quand les forces britanniques prirent et incendièrent la ville de Bénin en février 1897 ; elles furent ensuite vendues ou données à des musées et à des collectionneurs, surtout en Europe. Le livre ne dit pas qui conserve cette plaque ni comment elle quitta le Bénin : il faut l’établir avant de la montrer. Les plaques de ce type sont d’ordinaire datées des XVIe et XVIIe siècles, après Ewuare. (Sources : B. Plankensteiner, dir., Benin: Kings and Rituals, 2007 ; D. Hicks, The Brutish Museums, 2020.)"
+   }
+  },
+  {
+   "n": 13,
+   "fig": "plate 14.5",
+   "ch": 14,
+   "title": "The roped pot of Igbo-Ukwu",
+   "caption": "Bronze roped pot, with a drawing of how its parts were cast (after T. Shaw, 1970)",
+   "credit": "T. Shaw, Igbo-Ukwu, an account of archaeology in eastern Nigeria, 1970",
+   "ll": [
+    7.02,
+    6.02
+   ],
+   "place": "Igbo-Ukwu",
+   "note": "Igbo-Ukwu, in eastern Nigeria, was found in 1939 and explored by Thurstan Shaw in 1959. Some 800 bronze pieces came to light, quite unlike those of Ife and Benin. Radiocarbon dates put this culture in the ninth century, two centuries or more before Ife and Benin, among Ibo peoples who otherwise lived without a state. The chapter's author doubts it, since one date falls around 1445, and calls Igbo-Ukwu a puzzle still to be solved.",
+   "fr": {
+    "title": "Le vase à cordes d’Igbo-Ukwu",
+    "place": "Igbo-Ukwu",
+    "fig": "planche 14.5",
+    "caption": "Vase en bronze à décor de cordes, avec un dessin montrant comment ses parties furent coulées (d’après T. Shaw, 1970)",
+    "note": "Igbo-Ukwu, dans l’est du Nigeria, fut découvert en 1939 et exploré par Thurstan Shaw en 1959. Quelque 800 pièces de bronze y furent mises au jour, très différentes de celles d’Ife et du Bénin. Les datations au radiocarbone placent cette culture au IXe siècle, deux siècles ou plus avant Ife et le Bénin, chez des peuples ibo qui vivaient par ailleurs sans État. L’auteur du chapitre en doute, car une date tombe vers 1445, et il voit en Igbo-Ukwu une énigme encore à résoudre."
+   }
+  },
+  {
+   "n": 14,
+   "fig": "plate 22.2",
+   "ch": 22,
+   "title": "A Kisalian flagon",
+   "caption": "Flagon in human form (Kisalian era)",
+   "credit": "P. de Maret, Musée Royal de l'Afrique Centrale",
+   "ll": [
+    26.75,
+    -8.95
+   ],
+   "place": "Sanga",
+   "note": "Sanga is the main site showing the early growth of metalworking in this part of central Africa; the book says an exact chronology must wait for current research. Cross-shaped copper ingots, first seen in the copper belt between the ninth and twelfth centuries, served as money in a trade network reaching from these lakes to the middle Zambezi. From the fifteenth century there are traces of marked social differences, a sign that chiefdoms were growing. Tradition places the founding of the Luba kingdom nearby before 1500, a date the book calls only a vague estimate.",
+   "fr": {
+    "title": "Une gourde kisalienne",
+    "place": "Sanga",
+    "fig": "planche 22.2",
+    "caption": "Gourde à forme humaine (époque kisalienne)",
+    "note": "Sanga est le principal site qui montre l’essor ancien de la métallurgie dans cette partie de l’Afrique centrale ; le livre dit qu’une chronologie précise doit attendre les recherches en cours. Des lingots de cuivre en croisette, apparus dans la ceinture du cuivre entre le IXe et le XIIe siècle, servaient de monnaie dans un réseau d’échanges allant de ces lacs au moyen Zambèze. À partir du XVe siècle apparaissent des traces de fortes différences sociales, signe de l’essor des chefferies. La tradition place la fondation du royaume luba, tout proche, avant 1500, date que le livre ne tient que pour une vague estimation."
+   }
+  },
+  {
+   "n": 15,
+   "fig": "plate 21.3",
+   "ch": 21,
+   "title": "The Great Enclosure",
+   "caption": "The wall of the Great Enclosure at Great Zimbabwe",
+   "credit": "P. S. Garlake, Great Zimbabwe, London, Thames and Hudson, 1973",
+   "ll": [
+    30.93,
+    -20.27
+   ],
+   "place": "Great Zimbabwe",
+   "note": "The book says all serious scholars now see Great Zimbabwe as an essentially African achievement, built of local materials. The first buildings in the valley rose in the thirteenth or fourteenth century, and the Great Enclosure was built in stages over the following century. Its outer wall averages 7.3 metres high and 5.5 metres thick at the base, and 52 metres of it carry a chevron pattern. Glass beads and Chinese, Persian and Syrian wares from the fourteenth century show that trade from the coast had reached this far inland.",
+   "fr": {
+    "title": "Le Grand Enclos",
+    "place": "Grand Zimbabwe",
+    "fig": "planche 21.3",
+    "caption": "Le mur du Grand Enclos du Grand Zimbabwe",
+    "note": "Le livre dit que tous les chercheurs sérieux voient aujourd’hui dans le Grand Zimbabwe une œuvre essentiellement africaine, bâtie avec des matériaux locaux. Les premières constructions de la vallée s’élevèrent au XIIIe ou au XIVe siècle, et le Grand Enclos fut bâti par étapes au cours du siècle suivant. Son mur extérieur mesure en moyenne 7,3 mètres de haut et 5,5 mètres d’épaisseur à la base, et 52 mètres de sa longueur portent un décor de chevrons. Des perles de verre et des céramiques chinoises, persanes et syriennes du XIVe siècle montrent que le commerce venu de la côte avait atteint l’intérieur jusqu’ici."
+   }
+  },
+  {
+   "n": 16,
+   "fig": "plate 24.2",
+   "ch": 24,
+   "title": "A coral tomb gate at Boina",
+   "caption": "Antsoheribory, on the Bay of Boina: the dressed-coral entrance of an Antalaotse tomb, whose architecture shows the cultural ties with the east coast of Africa",
+   "credit": "P. Vérin",
+   "ll": [
+    46.2,
+    -15.8
+   ],
+   "place": "Bay of Boina (Antsoheribory)",
+   "note": "The trading posts in the deep bays of north-west Madagascar, Boina among them, belonged to the seafaring Swahili world. Dhows loaded rice and soapstone vessels there, and brought in Indian pearls, cloth and Chinese ceramics. These Muslim settlements formed the Antalaotse, a powerful merchant class organised in city-states modelled on those of the East African coast. They kept up their trade despite European competition from the sixteenth century.",
+   "fr": {
+    "title": "Une porte de tombe en corail à Boina",
+    "place": "Baie de Boina (Antsoheribory)",
+    "fig": "planche 24.2",
+    "caption": "Antsoheribory, dans la baie de Boina : l’entrée en corail taillé d’une tombe antalaotse, dont l’architecture montre les liens culturels avec la côte orientale de l’Afrique",
+    "note": "Les comptoirs des baies profondes du nord-ouest de Madagascar, dont Boina, appartenaient au monde swahili de la mer. Les boutres y chargeaient du riz et des vases en chloritoschiste, et y apportaient des perles de l’Inde, des tissus et des céramiques chinoises. Ces établissements musulmans formaient les Antalaotse, une puissante classe marchande organisée en cités-États sur le modèle de celles de la côte d’Afrique orientale. Ils maintinrent leur commerce malgré la concurrence européenne à partir du XVIe siècle."
+   }
+  },
+  {
+   "n": 17,
+   "fig": "plate 18.3",
+   "ch": 18,
+   "title": "The Great Mosque of Kilwa",
+   "caption": "The two adjoining buildings of the Great Mosque at Kilwa",
+   "credit": "M. and E. Bernheim / Agence Rapho, Afrique, continent méconnu, Sélection du Reader's Digest, Paris, 1979",
+   "ll": [
+    39.51,
+    -8.96
+   ],
+   "place": "Kilwa",
+   "note": "The northern part of the Great Mosque dates from the thirteenth century, when coral blocks were laid in lime mortar. In the fourteenth century Kilwa was the main trading centre of the coast, and domes and vaults appear there, then found nowhere else on it. The mosque was rebuilt in its present form under Sultan Sulayman ibn Muhammad (1412–42). The chapter's author argues that Swahili civilisation grew on an African, Bantu-speaking base, against the old view that Persians and Arabs built it.",
+   "fr": {
+    "title": "La Grande Mosquée de Kilwa",
+    "place": "Kilwa",
+    "fig": "planche 18.3",
+    "caption": "Les deux bâtiments contigus de la Grande Mosquée de Kilwa",
+    "note": "La partie nord de la Grande Mosquée date du XIIIe siècle, quand on posait des blocs de corail au mortier de chaux. Au XIVe siècle, Kilwa était le principal centre commercial de la côte, et des coupoles et des voûtes y apparaissent, qu’on ne trouvait alors nulle part ailleurs sur celle-ci. La mosquée fut reconstruite dans sa forme actuelle sous le sultan Sulayman ibn Muhammad (1412–1442). L’auteur du chapitre soutient que la civilisation swahili s’est développée sur une base africaine, de langue bantu, contre l’ancienne idée qu’elle aurait été bâtie par des Persans et des Arabes."
+   }
+  },
+  {
+   "n": 18,
+   "fig": "plate 17.1",
+   "ch": 17,
+   "title": "St George's, Lalibela",
+   "caption": "Lalibela: St George's Church, a general aerial view of the excavated church",
+   "credit": "G. Gerster / Agence Rapho, Afrique, continent méconnu, Sélection du Reader's Digest, Paris, 1979",
+   "ll": [
+    39.04,
+    12.03
+   ],
+   "place": "Lalibela",
+   "note": "King Lalibela (c. 1181–c. 1221) founded a new capital that he called 'New Jerusalem', a place of pilgrimage for a Christian people cut off from Alexandria and the Holy Land. The volume stresses the African form of Ethiopian Christianity, with its original art and its own style of church. Christian Ethiopia revived under the Zagwe kings in the twelfth century, and passed to the Solomonid dynasty in 1270. The book's text does not describe or date this church.",
+   "beyond": "King Lalibela was of the Zagwe dynasty. St George's (Bete Giyorgis) is one of the churches at Lalibela carved down into the living rock; tradition attributes them to him, and the town, once called Roha, now bears his name. They are still a place of worship and pilgrimage, and a UNESCO World Heritage Site since 1978. (Source: UNESCO World Heritage List.)",
+   "fr": {
+    "title": "Saint-Georges, Lalibela",
+    "place": "Lalibela",
+    "fig": "planche 17.1",
+    "caption": "Lalibela : l’église Saint-Georges, vue aérienne générale de l’église excavée",
+    "note": "Le roi Lalibela (vers 1181-vers 1221) fonda une nouvelle capitale qu’il appela « Nouvelle Jérusalem », lieu de pèlerinage pour un peuple chrétien coupé d’Alexandrie et de la Terre sainte. Le volume souligne la forme africaine du christianisme éthiopien, avec son art original et son propre style d’église. L’Éthiopie chrétienne se releva sous les rois Zagwe au XIIe siècle, et passa à la dynastie salomonide en 1270. Le texte du livre ne décrit ni ne date cette église.",
+    "beyond": "Le roi Lalibela appartenait à la dynastie Zagwe. Saint-Georges (Bete Giyorgis) est l’une des églises de Lalibela creusées dans la roche vive ; la tradition les lui attribue, et la ville, autrefois appelée Roha, porte aujourd’hui son nom. Elles sont encore un lieu de culte et de pèlerinage, et inscrites au patrimoine mondial de l’UNESCO depuis 1978. (Source : Liste du patrimoine mondial de l’UNESCO.)"
+   }
+  },
+  {
+   "n": 19,
+   "fig": "plate 16.1",
+   "ch": 16,
+   "title": "Faras behind walls",
+   "caption": "The church and monastery at Faras (Nubia), surrounded by Arab fortifications, seen from the east",
+   "credit": "K. Michałowski, Faras, fouilles polonaises, Warsaw, University of Warsaw, 1962",
+   "ll": [
+    31.62,
+    22.2
+   ],
+   "place": "Faras (Nubia)",
+   "note": "The chapter's author argues that Christian Nubia was not so much conquered as worn away: Egyptian rulers pressed it from the north while Arab nomads moved in and broke up its society. In late Christian times settlements were given defensive walls and watchtowers, and the way they face suggests that the main danger was raiders from the desert. In 1317 the cathedral of Dongola, capital of the kingdom of Mukurra, became a mosque. Yet the faith outlived the kingdom: a bishop was still in office at Kasr Ibrim in 1372.",
+   "beyond": "Faras now lies under Lake Nasser, flooded after the building of the Aswan High Dam. Before the flooding, Polish archaeologists removed the cathedral's wall paintings, now in museums in Warsaw and Khartoum. (Source: National Museum in Warsaw, Faras Gallery.)",
+   "fr": {
+    "title": "Faras derrière ses murs",
+    "place": "Faras (Nubie)",
+    "fig": "planche 16.1",
+    "caption": "L’église et le monastère de Faras (Nubie), entourés de fortifications arabes, vus de l’est",
+    "note": "L’auteur du chapitre soutient que la Nubie chrétienne fut moins conquise qu’usée : les souverains d’Égypte la pressaient au nord tandis que des nomades arabes s’y installaient et en désagrégeaient la société. À la fin de l’époque chrétienne, les établissements reçurent des murs défensifs et des tours de guet, et leur orientation laisse penser que le principal danger venait des pillards du désert. En 1317, la cathédrale de Dongola, capitale du royaume de Mukurra, devint une mosquée. Pourtant la foi survécut au royaume : un évêque était encore en fonction à Kasr Ibrim en 1372.",
+    "beyond": "Faras se trouve aujourd’hui sous le lac Nasser, noyé après la construction du haut barrage d’Assouan. Avant la mise en eau, des archéologues polonais déposèrent les peintures murales de la cathédrale, aujourd’hui dans des musées de Varsovie et de Khartoum. (Source : Musée national de Varsovie, galerie de Faras.)"
+   }
+  },
+  {
+   "n": 20,
+   "fig": "plate 15.3",
+   "ch": 15,
+   "title": "Djawhar al-Lala's mosque, Cairo",
+   "caption": "Cairo: interior of the mosque of Djawhar al-Lala (1430). The caption notes that Djawhar was of Ethiopian origin",
+   "credit": "G. Wiet and L. Hautecoeur, Les Mosquées du Caire, Paris, 1932",
+   "ll": [
+    31.26,
+    30.03
+   ],
+   "place": "Cairo",
+   "note": "In Ayyubid and Mamluk Egypt, Sunni Islam took its final form, and most African Muslims drew their principles from it. From 1262 Cairo was also the seat of an Abbasid caliph, whose presence added to the sultan's glory, above all among African Muslims. Princes from Kanem, Mali and Songhay passed through on pilgrimage: Cairo noticed above all a madrasa founded by a ruler of Kanem and the gold Mansa Musa gave away in 1324. By the mid-fifteenth century, when this mosque was built, African pilgrims were so many that they had their own official leader for the pilgrimage.",
+   "fr": {
+    "title": "La mosquée de Djawhar al-Lala, Le Caire",
+    "place": "Le Caire",
+    "fig": "planche 15.3",
+    "caption": "Le Caire : intérieur de la mosquée de Djawhar al-Lala (1430). La légende précise que Djawhar était d’origine éthiopienne",
+    "note": "Dans l’Égypte ayyubide et mamelouke, l’islam sunnite prit sa forme définitive, et la plupart des musulmans d’Afrique y puisèrent leurs principes. À partir de 1262, Le Caire fut aussi le siège d’un calife abbasside, dont la présence ajoutait à la gloire du sultan, surtout auprès des musulmans d’Afrique. Des princes du Kanem, du Mali et du Songhay y passaient en pèlerinage : Le Caire remarqua surtout une médersa fondée par un souverain du Kanem et l’or que Mansa Musa distribua en 1324. Au milieu du XVe siècle, quand cette mosquée fut bâtie, les pèlerins africains étaient si nombreux qu’ils avaient leur propre chef officiel pour le pèlerinage."
+   }
+  }
+ ]
+}

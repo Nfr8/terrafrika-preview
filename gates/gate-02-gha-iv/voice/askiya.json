@@ -1,0 +1,24 @@
+{
+ "en": {
+  "askiya--intro": 26.19,
+  "askiya--seize": 27.55,
+  "askiya--setout": 24.03,
+  "askiya--cairo": 21.91,
+  "askiya--mecca": 18.5,
+  "askiya--home": 26.74,
+  "askiya--canal": 15.71,
+  "askiya--cost": 23.79,
+  "askiya--portraits": 28.7
+ },
+ "fr": {
+  "askiya--intro": 26.49,
+  "askiya--seize": 25.43,
+  "askiya--setout": 23.81,
+  "askiya--cairo": 21.36,
+  "askiya--mecca": 19.06,
+  "askiya--home": 24.86,
+  "askiya--canal": 16.15,
+  "askiya--cost": 22.17,
+  "askiya--portraits": 26.54
+ }
+}

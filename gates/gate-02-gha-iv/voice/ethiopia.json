@@ -1,0 +1,24 @@
+{
+ "en": {
+  "ethiopia--intro": 26.57,
+  "ethiopia--lalibela": 26.95,
+  "ethiopia--1270": 27.29,
+  "ethiopia--geshen": 29.68,
+  "ethiopia--camp": 21.94,
+  "ethiopia--yishak": 31.39,
+  "ethiopia--envoy": 28.51,
+  "ethiopia--rome": 21.23,
+  "ethiopia--isolation": 22.53
+ },
+ "fr": {
+  "ethiopia--intro": 27.55,
+  "ethiopia--lalibela": 23.98,
+  "ethiopia--1270": 24.88,
+  "ethiopia--geshen": 25.56,
+  "ethiopia--camp": 22.19,
+  "ethiopia--yishak": 28.66,
+  "ethiopia--envoy": 25.97,
+  "ethiopia--rome": 19.76,
+  "ethiopia--isolation": 22.51
+ }
+}

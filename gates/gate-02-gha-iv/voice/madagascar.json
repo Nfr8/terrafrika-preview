@@ -1,0 +1,26 @@
+{
+ "en": {
+  "madagascar--intro": 32.93,
+  "madagascar--antongil": 16.71,
+  "madagascar--route": 21.51,
+  "madagascar--highlands": 25.99,
+  "madagascar--rice": 31.96,
+  "madagascar--gods": 24.84,
+  "madagascar--sorabe": 27.89,
+  "madagascar--comoros": 24.05,
+  "madagascar--kilwa": 22.49,
+  "madagascar--kingdoms": 26.44
+ },
+ "fr": {
+  "madagascar--intro": 30.82,
+  "madagascar--antongil": 16.73,
+  "madagascar--route": 21.19,
+  "madagascar--highlands": 24.18,
+  "madagascar--rice": 28.93,
+  "madagascar--gods": 23.54,
+  "madagascar--sorabe": 24.62,
+  "madagascar--comoros": 22.66,
+  "madagascar--kilwa": 21.17,
+  "madagascar--kingdoms": 25.86
+ }
+}

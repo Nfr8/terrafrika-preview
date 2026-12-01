@@ -1,0 +1,1745 @@
+{
+"note": "Made by tools/join_audio.py: each clip (its own path) → [joined file, start, end] in seconds. Start and end lie in silence.",
+"cues": {
+"gates/gate-02-gha-iv/notes/en/plate-1.mp3": [
+"gates/gate-02-gha-iv/audio/en/notes-plates-1.mp3",
+1.05,
+54.097
+],
+"gates/gate-02-gha-iv/notes/en/plate-2.mp3": [
+"gates/gate-02-gha-iv/audio/en/notes-plates-1.mp3",
+54.697,
+116.251
+],
+"gates/gate-02-gha-iv/notes/en/plate-3.mp3": [
+"gates/gate-02-gha-iv/audio/en/notes-plates-1.mp3",
+116.851,
+172.128
+],
+"gates/gate-02-gha-iv/notes/en/plate-4.mp3": [
+"gates/gate-02-gha-iv/audio/en/notes-plates-1.mp3",
+172.728,
+217.68
+],
+"gates/gate-02-gha-iv/notes/en/plate-5.mp3": [
+"gates/gate-02-gha-iv/audio/en/notes-plates-1.mp3",
+218.28,
+272.896
+],
+"gates/gate-02-gha-iv/notes/en/plate-6.mp3": [
+"gates/gate-02-gha-iv/audio/en/notes-plates-1.mp3",
+273.496,
+312.182
+],
+"gates/gate-02-gha-iv/notes/en/plate-7.mp3": [
+"gates/gate-02-gha-iv/audio/en/notes-plates-2.mp3",
+1.05,
+54.221
+],
+"gates/gate-02-gha-iv/notes/en/plate-8.mp3": [
+"gates/gate-02-gha-iv/audio/en/notes-plates-2.mp3",
+54.821,
+103.528
+],
+"gates/gate-02-gha-iv/notes/en/plate-9.mp3": [
+"gates/gate-02-gha-iv/audio/en/notes-plates-2.mp3",
+104.128,
+170.908
+],
+"gates/gate-02-gha-iv/notes/en/plate-10.mp3": [
+"gates/gate-02-gha-iv/audio/en/notes-plates-2.mp3",
+171.508,
+212.023
+],
+"gates/gate-02-gha-iv/notes/en/plate-11.mp3": [
+"gates/gate-02-gha-iv/audio/en/notes-plates-2.mp3",
+212.623,
+257.276
+],
+"gates/gate-02-gha-iv/notes/en/plate-12.mp3": [
+"gates/gate-02-gha-iv/audio/en/notes-plates-2.mp3",
+257.876,
+329.307
+],
+"gates/gate-02-gha-iv/notes/en/plate-13.mp3": [
+"gates/gate-02-gha-iv/audio/en/notes-plates-3.mp3",
+1.05,
+47.005
+],
+"gates/gate-02-gha-iv/notes/en/plate-14.mp3": [
+"gates/gate-02-gha-iv/audio/en/notes-plates-3.mp3",
+47.605,
+92.109
+],
+"gates/gate-02-gha-iv/notes/en/plate-15.mp3": [
+"gates/gate-02-gha-iv/audio/en/notes-plates-3.mp3",
+92.709,
+137.938
+],
+"gates/gate-02-gha-iv/notes/en/plate-16.mp3": [
+"gates/gate-02-gha-iv/audio/en/notes-plates-3.mp3",
+138.538,
+184.392
+],
+"gates/gate-02-gha-iv/notes/en/plate-17.mp3": [
+"gates/gate-02-gha-iv/audio/en/notes-plates-3.mp3",
+184.992,
+227.491
+],
+"gates/gate-02-gha-iv/notes/en/plate-18.mp3": [
+"gates/gate-02-gha-iv/audio/en/notes-plates-3.mp3",
+228.091,
+300.972
+],
+"gates/gate-02-gha-iv/notes/en/plate-19.mp3": [
+"gates/gate-02-gha-iv/audio/en/notes-plates-4.mp3",
+1.05,
+66.294
+],
+"gates/gate-02-gha-iv/notes/en/plate-20.mp3": [
+"gates/gate-02-gha-iv/audio/en/notes-plates-4.mp3",
+66.894,
+124.262
+],
+"gates/gate-02-gha-iv/notes/en/portrait-amina.mp3": [
+"gates/gate-02-gha-iv/audio/en/notes-portraits-1.mp3",
+1.05,
+118.711
+],
+"gates/gate-02-gha-iv/notes/en/portrait-askiya-muhammad.mp3": [
+"gates/gate-02-gha-iv/audio/en/notes-portraits-1.mp3",
+119.311,
+258.7
+],
+"gates/gate-02-gha-iv/notes/en/portrait-bakwa-turunku.mp3": [
+"gates/gate-02-gha-iv/audio/en/notes-portraits-1.mp3",
+259.3,
+347.229
+],
+"gates/gate-02-gha-iv/notes/en/portrait-dunama.mp3": [
+"gates/gate-02-gha-iv/audio/en/notes-portraits-2.mp3",
+1.05,
+148.433
+],
+"gates/gate-02-gha-iv/notes/en/portrait-ewuare.mp3": [
+"gates/gate-02-gha-iv/audio/en/notes-portraits-2.mp3",
+149.033,
+275.409
+],
+"gates/gate-02-gha-iv/notes/en/portrait-ibn-battuta.mp3": [
+"gates/gate-02-gha-iv/audio/en/notes-portraits-3.mp3",
+1.05,
+121.193
+],
+"gates/gate-02-gha-iv/notes/en/portrait-ibn-khaldun.mp3": [
+"gates/gate-02-gha-iv/audio/en/notes-portraits-3.mp3",
+121.793,
+250.569
+],
+"gates/gate-02-gha-iv/notes/en/portrait-mansa-musa.mp3": [
+"gates/gate-02-gha-iv/audio/en/notes-portraits-4.mp3",
+1.05,
+202.825
+],
+"gates/gate-02-gha-iv/notes/en/portrait-nimi-a-lukeni.mp3": [
+"gates/gate-02-gha-iv/audio/en/notes-portraits-4.mp3",
+203.425,
+340.664
+],
+"gates/gate-02-gha-iv/notes/en/portrait-sundiata.mp3": [
+"gates/gate-02-gha-iv/audio/en/notes-portraits-5.mp3",
+1.05,
+158.14
+],
+"gates/gate-02-gha-iv/notes/en/portrait-zera-yakob.mp3": [
+"gates/gate-02-gha-iv/audio/en/notes-portraits-5.mp3",
+158.74,
+310.107
+],
+"gates/gate-02-gha-iv/notes/fr/plate-1.mp3": [
+"gates/gate-02-gha-iv/audio/fr/notes-plates-1.mp3",
+1.05,
+50.919
+],
+"gates/gate-02-gha-iv/notes/fr/plate-2.mp3": [
+"gates/gate-02-gha-iv/audio/fr/notes-plates-1.mp3",
+51.519,
+109.083
+],
+"gates/gate-02-gha-iv/notes/fr/plate-3.mp3": [
+"gates/gate-02-gha-iv/audio/fr/notes-plates-1.mp3",
+109.683,
+153.916
+],
+"gates/gate-02-gha-iv/notes/fr/plate-4.mp3": [
+"gates/gate-02-gha-iv/audio/fr/notes-plates-1.mp3",
+154.516,
+190.386
+],
+"gates/gate-02-gha-iv/notes/fr/plate-5.mp3": [
+"gates/gate-02-gha-iv/audio/fr/notes-plates-1.mp3",
+190.986,
+241.996
+],
+"gates/gate-02-gha-iv/notes/fr/plate-6.mp3": [
+"gates/gate-02-gha-iv/audio/fr/notes-plates-1.mp3",
+242.596,
+275.501
+],
+"gates/gate-02-gha-iv/notes/fr/plate-7.mp3": [
+"gates/gate-02-gha-iv/audio/fr/notes-plates-1.mp3",
+276.101,
+321.081
+],
+"gates/gate-02-gha-iv/notes/fr/plate-8.mp3": [
+"gates/gate-02-gha-iv/audio/fr/notes-plates-2.mp3",
+1.05,
+52.445
+],
+"gates/gate-02-gha-iv/notes/fr/plate-9.mp3": [
+"gates/gate-02-gha-iv/audio/fr/notes-plates-2.mp3",
+53.045,
+117.158
+],
+"gates/gate-02-gha-iv/notes/fr/plate-10.mp3": [
+"gates/gate-02-gha-iv/audio/fr/notes-plates-2.mp3",
+117.758,
+159.233
+],
+"gates/gate-02-gha-iv/notes/fr/plate-11.mp3": [
+"gates/gate-02-gha-iv/audio/fr/notes-plates-2.mp3",
+159.833,
+202.737
+],
+"gates/gate-02-gha-iv/notes/fr/plate-12.mp3": [
+"gates/gate-02-gha-iv/audio/fr/notes-plates-2.mp3",
+203.337,
+271.141
+],
+"gates/gate-02-gha-iv/notes/fr/plate-13.mp3": [
+"gates/gate-02-gha-iv/audio/fr/notes-plates-2.mp3",
+271.741,
+319.765
+],
+"gates/gate-02-gha-iv/notes/fr/plate-14.mp3": [
+"gates/gate-02-gha-iv/audio/fr/notes-plates-3.mp3",
+1.05,
+44.509
+],
+"gates/gate-02-gha-iv/notes/fr/plate-15.mp3": [
+"gates/gate-02-gha-iv/audio/fr/notes-plates-3.mp3",
+45.109,
+90.957
+],
+"gates/gate-02-gha-iv/notes/fr/plate-16.mp3": [
+"gates/gate-02-gha-iv/audio/fr/notes-plates-3.mp3",
+91.557,
+133.421
+],
+"gates/gate-02-gha-iv/notes/fr/plate-17.mp3": [
+"gates/gate-02-gha-iv/audio/fr/notes-plates-3.mp3",
+134.021,
+179.016
+],
+"gates/gate-02-gha-iv/notes/fr/plate-18.mp3": [
+"gates/gate-02-gha-iv/audio/fr/notes-plates-3.mp3",
+179.616,
+236.823
+],
+"gates/gate-02-gha-iv/notes/fr/plate-19.mp3": [
+"gates/gate-02-gha-iv/audio/fr/notes-plates-3.mp3",
+237.423,
+299.83
+],
+"gates/gate-02-gha-iv/notes/fr/plate-20.mp3": [
+"gates/gate-02-gha-iv/audio/fr/notes-plates-3.mp3",
+300.43,
+356.518
+],
+"gates/gate-02-gha-iv/notes/fr/portrait-amina.mp3": [
+"gates/gate-02-gha-iv/audio/fr/notes-portraits-1.mp3",
+1.05,
+107.98
+],
+"gates/gate-02-gha-iv/notes/fr/portrait-askiya-muhammad.mp3": [
+"gates/gate-02-gha-iv/audio/fr/notes-portraits-1.mp3",
+108.58,
+231.991
+],
+"gates/gate-02-gha-iv/notes/fr/portrait-bakwa-turunku.mp3": [
+"gates/gate-02-gha-iv/audio/fr/notes-portraits-1.mp3",
+232.591,
+315.741
+],
+"gates/gate-02-gha-iv/notes/fr/portrait-dunama.mp3": [
+"gates/gate-02-gha-iv/audio/fr/notes-portraits-2.mp3",
+1.05,
+137.297
+],
+"gates/gate-02-gha-iv/notes/fr/portrait-ewuare.mp3": [
+"gates/gate-02-gha-iv/audio/fr/notes-portraits-2.mp3",
+137.897,
+256.273
+],
+"gates/gate-02-gha-iv/notes/fr/portrait-ibn-battuta.mp3": [
+"gates/gate-02-gha-iv/audio/fr/notes-portraits-3.mp3",
+1.05,
+108.691
+],
+"gates/gate-02-gha-iv/notes/fr/portrait-ibn-khaldun.mp3": [
+"gates/gate-02-gha-iv/audio/fr/notes-portraits-3.mp3",
+109.291,
+225.353
+],
+"gates/gate-02-gha-iv/notes/fr/portrait-mansa-musa.mp3": [
+"gates/gate-02-gha-iv/audio/fr/notes-portraits-4.mp3",
+1.05,
+176.634
+],
+"gates/gate-02-gha-iv/notes/fr/portrait-nimi-a-lukeni.mp3": [
+"gates/gate-02-gha-iv/audio/fr/notes-portraits-4.mp3",
+177.234,
+307.326
+],
+"gates/gate-02-gha-iv/notes/fr/portrait-sundiata.mp3": [
+"gates/gate-02-gha-iv/audio/fr/notes-portraits-5.mp3",
+1.05,
+140.945
+],
+"gates/gate-02-gha-iv/notes/fr/portrait-zera-yakob.mp3": [
+"gates/gate-02-gha-iv/audio/fr/notes-portraits-5.mp3",
+141.545,
+279.478
+],
+"gates/gate-02-gha-iv/voice/en/askiya--intro.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-askiya.mp3",
+1.05,
+27.837
+],
+"gates/gate-02-gha-iv/voice/en/askiya--seize.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-askiya.mp3",
+28.437,
+56.583
+],
+"gates/gate-02-gha-iv/voice/en/askiya--setout.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-askiya.mp3",
+57.183,
+81.81
+],
+"gates/gate-02-gha-iv/voice/en/askiya--cairo.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-askiya.mp3",
+82.41,
+104.925
+],
+"gates/gate-02-gha-iv/voice/en/askiya--mecca.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-askiya.mp3",
+105.525,
+124.626
+],
+"gates/gate-02-gha-iv/voice/en/askiya--home.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-askiya.mp3",
+125.226,
+152.562
+],
+"gates/gate-02-gha-iv/voice/en/askiya--canal.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-askiya.mp3",
+153.162,
+169.469
+],
+"gates/gate-02-gha-iv/voice/en/askiya--cost.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-askiya.mp3",
+170.069,
+194.461
+],
+"gates/gate-02-gha-iv/voice/en/askiya--portraits.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-askiya.mp3",
+195.061,
+224.359
+],
+"gates/gate-02-gha-iv/voice/en/atlantic--intro.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-atlantic.mp3",
+1.05,
+30.951
+],
+"gates/gate-02-gha-iv/voice/en/atlantic--told.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-atlantic.mp3",
+31.551,
+59.314
+],
+"gates/gate-02-gha-iv/voice/en/atlantic--one.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-atlantic.mp3",
+59.914,
+83.517
+],
+"gates/gate-02-gha-iv/voice/en/atlantic--two.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-atlantic.mp3",
+84.117,
+108.743
+],
+"gates/gate-02-gha-iv/voice/en/atlantic--which.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-atlantic.mp3",
+109.343,
+131.005
+],
+"gates/gate-02-gha-iv/voice/en/atlantic--america.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-atlantic.mp3",
+131.605,
+171.564
+],
+"gates/gate-02-gha-iv/voice/en/atlantic--why.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-atlantic.mp3",
+172.164,
+198.391
+],
+"gates/gate-02-gha-iv/voice/en/benin--intro.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-benin.mp3",
+1.05,
+29.245
+],
+"gates/gate-02-gha-iv/voice/en/benin--before.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-benin.mp3",
+29.845,
+52.381
+],
+"gates/gate-02-gha-iv/voice/en/benin--struggle.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-benin.mp3",
+52.981,
+71.869
+],
+"gates/gate-02-gha-iv/voice/en/benin--usurper.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-benin.mp3",
+72.469,
+100.146
+],
+"gates/gate-02-gha-iv/voice/en/benin--edo.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-benin.mp3",
+100.746,
+125.906
+],
+"gates/gate-02-gha-iv/voice/en/benin--dig.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-benin.mp3",
+126.506,
+157.661
+],
+"gates/gate-02-gha-iv/voice/en/benin--palace.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-benin.mp3",
+158.261,
+186.343
+],
+"gates/gate-02-gha-iv/voice/en/benin--rule.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-benin.mp3",
+186.943,
+212.039
+],
+"gates/gate-02-gha-iv/voice/en/benin--wars.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-benin.mp3",
+212.639,
+242.258
+],
+"gates/gate-02-gha-iv/voice/en/benin--itsekiri.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-benin.mp3",
+242.858,
+269.319
+],
+"gates/gate-02-gha-iv/voice/en/china--intro.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-china.mp3",
+1.05,
+31.549
+],
+"gates/gate-02-gha-iv/voice/en/china--sung.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-china.mp3",
+32.149,
+49.927
+],
+"gates/gate-02-gha-iv/voice/en/china--walls.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-china.mp3",
+50.527,
+77.202
+],
+"gates/gate-02-gha-iv/voice/en/china--fleet.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-china.mp3",
+77.802,
+103.666
+],
+"gates/gate-02-gha-iv/voice/en/china--giraffe.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-china.mp3",
+104.266,
+133.757
+],
+"gates/gate-02-gha-iv/voice/en/china--exports.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-china.mp3",
+134.357,
+159.837
+],
+"gates/gate-02-gha-iv/voice/en/china--after.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-china.mp3",
+160.437,
+190.269
+],
+"gates/gate-02-gha-iv/voice/en/china--kanem.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-china.mp3",
+190.869,
+215.09
+],
+"gates/gate-02-gha-iv/voice/en/dongola--intro.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-dongola.mp3",
+1.05,
+30.951
+],
+"gates/gate-02-gha-iv/voice/en/dongola--aydhab.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-dongola.mp3",
+31.551,
+59.122
+],
+"gates/gate-02-gha-iv/voice/en/dongola--oath.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-dongola.mp3",
+59.722,
+92.327
+],
+"gates/gate-02-gha-iv/voice/en/dongola--mosque.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-dongola.mp3",
+92.927,
+126.215
+],
+"gates/gate-02-gha-iv/voice/en/dongola--kanz.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-dongola.mp3",
+126.815,
+145.042
+],
+"gates/gate-02-gha-iv/voice/en/dongola--graffito.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-dongola.mp3",
+145.642,
+168.199
+],
+"gates/gate-02-gha-iv/voice/en/dongola--inside.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-dongola.mp3",
+168.799,
+193.021
+],
+"gates/gate-02-gha-iv/voice/en/dongola--end.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-dongola.mp3",
+193.621,
+217.522
+],
+"gates/gate-02-gha-iv/voice/en/dongola--ibrim.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-dongola.mp3",
+218.122,
+246.354
+],
+"gates/gate-02-gha-iv/voice/en/dongola--alvares.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-dongola.mp3",
+246.954,
+278.663
+],
+"gates/gate-02-gha-iv/voice/en/ethiopia--intro.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-ethiopia.mp3",
+1.05,
+28.221
+],
+"gates/gate-02-gha-iv/voice/en/ethiopia--lalibela.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-ethiopia.mp3",
+28.821,
+56.37
+],
+"gates/gate-02-gha-iv/voice/en/ethiopia--1270.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-ethiopia.mp3",
+56.97,
+84.861
+],
+"gates/gate-02-gha-iv/voice/en/ethiopia--geshen.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-ethiopia.mp3",
+85.461,
+115.741
+],
+"gates/gate-02-gha-iv/voice/en/ethiopia--camp.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-ethiopia.mp3",
+116.341,
+138.877
+],
+"gates/gate-02-gha-iv/voice/en/ethiopia--yishak.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-ethiopia.mp3",
+139.477,
+171.463
+],
+"gates/gate-02-gha-iv/voice/en/ethiopia--envoy.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-ethiopia.mp3",
+172.063,
+201.17
+],
+"gates/gate-02-gha-iv/voice/en/ethiopia--rome.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-ethiopia.mp3",
+201.77,
+223.602
+],
+"gates/gate-02-gha-iv/voice/en/ethiopia--isolation.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-ethiopia.mp3",
+224.202,
+247.335
+],
+"gates/gate-02-gha-iv/voice/en/great-zimbabwe--intro.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-great-zimbabwe.mp3",
+1.05,
+24.146
+],
+"gates/gate-02-gha-iv/voice/en/great-zimbabwe--plateau.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-great-zimbabwe.mp3",
+24.746,
+51.485
+],
+"gates/gate-02-gha-iv/voice/en/great-zimbabwe--acropolis.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-great-zimbabwe.mp3",
+52.085,
+76.242
+],
+"gates/gate-02-gha-iv/voice/en/great-zimbabwe--enclosure.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-great-zimbabwe.mp3",
+76.842,
+109.234
+],
+"gates/gate-02-gha-iv/voice/en/great-zimbabwe--granite.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-great-zimbabwe.mp3",
+109.834,
+133.373
+],
+"gates/gate-02-gha-iv/voice/en/great-zimbabwe--tower.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-great-zimbabwe.mp3",
+133.973,
+157.533
+],
+"gates/gate-02-gha-iv/voice/en/great-zimbabwe--builders.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-great-zimbabwe.mp3",
+158.133,
+190.034
+],
+"gates/gate-02-gha-iv/voice/en/great-zimbabwe--kilwa.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-great-zimbabwe.mp3",
+190.634,
+219.271
+],
+"gates/gate-02-gha-iv/voice/en/great-zimbabwe--looted.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-great-zimbabwe.mp3",
+219.871,
+248.274
+],
+"gates/gate-02-gha-iv/voice/en/great-zimbabwe--abandon.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-great-zimbabwe.mp3",
+248.874,
+276.701
+],
+"gates/gate-02-gha-iv/voice/en/great-zimbabwe--mutapa.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-great-zimbabwe.mp3",
+277.301,
+301.074
+],
+"gates/gate-02-gha-iv/voice/en/great-zimbabwe--150.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-great-zimbabwe.mp3",
+301.674,
+325.49
+],
+"gates/gate-02-gha-iv/voice/en/ibn-battuta-sahara--intro.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-ibn-battuta-sahara.mp3",
+1.05,
+34.919
+],
+"gates/gate-02-gha-iv/voice/en/ibn-battuta-sahara--sijilmasa.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-ibn-battuta-sahara.mp3",
+35.519,
+60.039
+],
+"gates/gate-02-gha-iv/voice/en/ibn-battuta-sahara--teghazza.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-ibn-battuta-sahara.mp3",
+60.639,
+81.597
+],
+"gates/gate-02-gha-iv/voice/en/ibn-battuta-sahara--messenger.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-ibn-battuta-sahara.mp3",
+82.197,
+107.655
+],
+"gates/gate-02-gha-iv/voice/en/ibn-battuta-sahara--monod.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-ibn-battuta-sahara.mp3",
+108.255,
+140.349
+],
+"gates/gate-02-gha-iv/voice/en/ibn-battuta-sahara--walata.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-ibn-battuta-sahara.mp3",
+140.949,
+166.877
+],
+"gates/gate-02-gha-iv/voice/en/ibn-battuta-sahara--malli.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-ibn-battuta-sahara.mp3",
+167.477,
+194.215
+],
+"gates/gate-02-gha-iv/voice/en/ibn-battuta-sahara--audience.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-ibn-battuta-sahara.mp3",
+194.815,
+225.074
+],
+"gates/gate-02-gha-iv/voice/en/ibn-battuta-sahara--gold.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-ibn-battuta-sahara.mp3",
+225.674,
+255.485
+],
+"gates/gate-02-gha-iv/voice/en/ibn-battuta-sahara--takedda.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-ibn-battuta-sahara.mp3",
+256.085,
+283.741
+],
+"gates/gate-02-gha-iv/voice/en/ibn-battuta-sahara--tuat.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-ibn-battuta-sahara.mp3",
+284.341,
+305.234
+],
+"gates/gate-02-gha-iv/voice/en/ibn-battuta-sahara--how-many.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-ibn-battuta-sahara.mp3",
+305.834,
+332.957
+],
+"gates/gate-02-gha-iv/voice/en/kilwa--intro.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-kilwa.mp3",
+1.05,
+29.138
+],
+"gates/gate-02-gha-iv/voice/en/kilwa--redsea.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-kilwa.mp3",
+29.738,
+48.285
+],
+"gates/gate-02-gha-iv/voice/en/kilwa--zeila.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-kilwa.mp3",
+48.885,
+70.226
+],
+"gates/gate-02-gha-iv/voice/en/kilwa--moga-port.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-kilwa.mp3",
+70.826,
+88.071
+],
+"gates/gate-02-gha-iv/voice/en/kilwa--moga-agent.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-kilwa.mp3",
+88.671,
+113.106
+],
+"gates/gate-02-gha-iv/voice/en/kilwa--moga-sultan.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-kilwa.mp3",
+113.706,
+140.167
+],
+"gates/gate-02-gha-iv/voice/en/kilwa--kilwa-town.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-kilwa.mp3",
+140.767,
+162.429
+],
+"gates/gate-02-gha-iv/voice/en/kilwa--kilwa-stone.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-kilwa.mp3",
+163.029,
+195.783
+],
+"gates/gate-02-gha-iv/voice/en/kilwa--kilwa-cloth.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-kilwa.mp3",
+196.383,
+214.738
+],
+"gates/gate-02-gha-iv/voice/en/kilwa--kilwa-trade.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-kilwa.mp3",
+215.338,
+240.263
+],
+"gates/gate-02-gha-iv/voice/en/kilwa--sofala.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-kilwa.mp3",
+240.863,
+262.183
+],
+"gates/gate-02-gha-iv/voice/en/kilwa--link.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-kilwa.mp3",
+262.783,
+288.69
+],
+"gates/gate-02-gha-iv/voice/en/kongo--intro.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-kongo.mp3",
+1.05,
+37.437
+],
+"gates/gate-02-gha-iv/voice/en/kongo--arguin.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-kongo.mp3",
+38.037,
+69.853
+],
+"gates/gate-02-gha-iv/voice/en/kongo--senegambia.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-kongo.mp3",
+70.453,
+94.546
+],
+"gates/gate-02-gha-iv/voice/en/kongo--mouth.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-kongo.mp3",
+95.146,
+123.591
+],
+"gates/gate-02-gha-iv/voice/en/kongo--rapids.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-kongo.mp3",
+124.191,
+143.719
+],
+"gates/gate-02-gha-iv/voice/en/kongo--kingdom.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-kongo.mp3",
+144.319,
+173.362
+],
+"gates/gate-02-gha-iv/voice/en/kongo--money.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-kongo.mp3",
+173.962,
+199.335
+],
+"gates/gate-02-gha-iv/voice/en/kongo--baptism.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-kongo.mp3",
+199.935,
+225.031
+],
+"gates/gate-02-gha-iv/voice/en/kongo--turn.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-kongo.mp3",
+225.631,
+252.903
+],
+"gates/gate-02-gha-iv/voice/en/kongo--howmany.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-kongo.mp3",
+253.503,
+280.263
+],
+"gates/gate-02-gha-iv/voice/en/madagascar--intro.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-madagascar.mp3",
+1.05,
+34.578
+],
+"gates/gate-02-gha-iv/voice/en/madagascar--antongil.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-madagascar.mp3",
+35.178,
+52.487
+],
+"gates/gate-02-gha-iv/voice/en/madagascar--route.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-madagascar.mp3",
+53.087,
+75.197
+],
+"gates/gate-02-gha-iv/voice/en/madagascar--highlands.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-madagascar.mp3",
+75.797,
+102.386
+],
+"gates/gate-02-gha-iv/voice/en/madagascar--rice.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-madagascar.mp3",
+102.986,
+135.549
+],
+"gates/gate-02-gha-iv/voice/en/madagascar--gods.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-madagascar.mp3",
+136.149,
+161.586
+],
+"gates/gate-02-gha-iv/voice/en/madagascar--sorabe.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-madagascar.mp3",
+162.186,
+190.674
+],
+"gates/gate-02-gha-iv/voice/en/madagascar--comoros.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-madagascar.mp3",
+191.274,
+215.922
+],
+"gates/gate-02-gha-iv/voice/en/madagascar--kilwa.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-madagascar.mp3",
+216.522,
+239.613
+],
+"gates/gate-02-gha-iv/voice/en/madagascar--kingdoms.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-madagascar.mp3",
+240.213,
+267.25
+],
+"gates/gate-02-gha-iv/voice/en/mansa-musa--intro.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-mansa-musa.mp3",
+1.05,
+27.517
+],
+"gates/gate-02-gha-iv/voice/en/mansa-musa--niani-out.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-mansa-musa.mp3",
+28.117,
+51.805
+],
+"gates/gate-02-gha-iv/voice/en/mansa-musa--timbuktu-out.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-mansa-musa.mp3",
+52.405,
+69.223
+],
+"gates/gate-02-gha-iv/voice/en/mansa-musa--sahara.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-mansa-musa.mp3",
+69.823,
+89.735
+],
+"gates/gate-02-gha-iv/voice/en/mansa-musa--cairo-gold.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-mansa-musa.mp3",
+90.335,
+107.687
+],
+"gates/gate-02-gha-iv/voice/en/mansa-musa--cairo-told.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-mansa-musa.mp3",
+108.287,
+130.653
+],
+"gates/gate-02-gha-iv/voice/en/mansa-musa--mecca.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-mansa-musa.mp3",
+131.253,
+149.991
+],
+"gates/gate-02-gha-iv/voice/en/mansa-musa--gao.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-mansa-musa.mp3",
+150.591,
+166.429
+],
+"gates/gate-02-gha-iv/voice/en/mansa-musa--timbuktu-back.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-mansa-musa.mp3",
+167.029,
+179.005
+],
+"gates/gate-02-gha-iv/voice/en/mansa-musa--niani-hall.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-mansa-musa.mp3",
+179.605,
+205.085
+],
+"gates/gate-02-gha-iv/voice/en/mansa-musa--atlantic.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-mansa-musa.mp3",
+205.685,
+232.871
+],
+"gates/gate-02-gha-iv/voice/en/mansa-musa--map-1375.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-mansa-musa.mp3",
+233.471,
+257.885
+],
+"gates/gate-02-gha-iv/voice/en/sundiata--intro.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-sundiata.mp3",
+1.05,
+37.543
+],
+"gates/gate-02-gha-iv/voice/en/sundiata--childhood.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-sundiata.mp3",
+38.143,
+63.282
+],
+"gates/gate-02-gha-iv/voice/en/sundiata--koumbi.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-sundiata.mp3",
+63.882,
+76.647
+],
+"gates/gate-02-gha-iv/voice/en/sundiata--mema.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-sundiata.mp3",
+77.247,
+99.122
+],
+"gates/gate-02-gha-iv/voice/en/sundiata--sibi.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-sundiata.mp3",
+99.722,
+123.517
+],
+"gates/gate-02-gha-iv/voice/en/sundiata--secret.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-sundiata.mp3",
+124.117,
+145.885
+],
+"gates/gate-02-gha-iv/voice/en/sundiata--kirina.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-sundiata.mp3",
+146.485,
+172.327
+],
+"gates/gate-02-gha-iv/voice/en/sundiata--kulikoro.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-sundiata.mp3",
+172.927,
+191.858
+],
+"gates/gate-02-gha-iv/voice/en/sundiata--fuga.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-sundiata.mp3",
+192.458,
+229.367
+],
+"gates/gate-02-gha-iv/voice/en/sundiata--cousins.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-sundiata.mp3",
+229.967,
+259.607
+],
+"gates/gate-02-gha-iv/voice/en/sundiata--khaldun.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-sundiata.mp3",
+260.207,
+297.67
+],
+"gates/gate-02-gha-iv/voice/en/sundiata--muslim.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-sundiata.mp3",
+298.27,
+321.787
+],
+"gates/gate-02-gha-iv/voice/en/sundiata--kangaba.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-sundiata.mp3",
+322.387,
+349.361
+],
+"gates/gate-02-gha-iv/voice/en/timbuktu--intro.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-timbuktu.mp3",
+1.05,
+24.445
+],
+"gates/gate-02-gha-iv/voice/en/timbuktu--camp.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-timbuktu.mp3",
+25.045,
+46.898
+],
+"gates/gate-02-gha-iv/voice/en/timbuktu--mosque.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-timbuktu.mp3",
+47.498,
+64.103
+],
+"gates/gate-02-gha-iv/voice/en/timbuktu--sack.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-timbuktu.mp3",
+64.703,
+94.365
+],
+"gates/gate-02-gha-iv/voice/en/timbuktu--three.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-timbuktu.mp3",
+94.965,
+120.189
+],
+"gates/gate-02-gha-iv/voice/en/timbuktu--schools.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-timbuktu.mp3",
+120.789,
+149.405
+],
+"gates/gate-02-gha-iv/voice/en/timbuktu--subjects.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-timbuktu.mp3",
+150.005,
+188.428
+],
+"gates/gate-02-gha-iv/voice/en/timbuktu--size.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-timbuktu.mp3",
+189.028,
+216.791
+],
+"gates/gate-02-gha-iv/voice/en/timbuktu--limits.mp3": [
+"gates/gate-02-gha-iv/audio/en/journey-timbuktu.mp3",
+217.391,
+245.879
+],
+"gates/gate-02-gha-iv/voice/fr/askiya--intro.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-askiya.mp3",
+1.05,
+28.135
+],
+"gates/gate-02-gha-iv/voice/fr/askiya--seize.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-askiya.mp3",
+28.735,
+54.77
+],
+"gates/gate-02-gha-iv/voice/fr/askiya--setout.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-askiya.mp3",
+55.37,
+79.783
+],
+"gates/gate-02-gha-iv/voice/fr/askiya--cairo.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-askiya.mp3",
+80.383,
+102.343
+],
+"gates/gate-02-gha-iv/voice/fr/askiya--mecca.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-askiya.mp3",
+102.943,
+122.599
+],
+"gates/gate-02-gha-iv/voice/fr/askiya--home.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-askiya.mp3",
+123.199,
+148.658
+],
+"gates/gate-02-gha-iv/voice/fr/askiya--canal.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-askiya.mp3",
+149.258,
+166.013
+],
+"gates/gate-02-gha-iv/voice/fr/askiya--cost.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-askiya.mp3",
+166.613,
+189.383
+],
+"gates/gate-02-gha-iv/voice/fr/askiya--portraits.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-askiya.mp3",
+189.983,
+217.127
+],
+"gates/gate-02-gha-iv/voice/fr/atlantic--intro.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-atlantic.mp3",
+1.05,
+30.909
+],
+"gates/gate-02-gha-iv/voice/fr/atlantic--told.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-atlantic.mp3",
+31.509,
+57.501
+],
+"gates/gate-02-gha-iv/voice/fr/atlantic--one.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-atlantic.mp3",
+58.101,
+80.914
+],
+"gates/gate-02-gha-iv/voice/fr/atlantic--two.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-atlantic.mp3",
+81.514,
+102.77
+],
+"gates/gate-02-gha-iv/voice/fr/atlantic--which.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-atlantic.mp3",
+103.37,
+123.581
+],
+"gates/gate-02-gha-iv/voice/fr/atlantic--america.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-atlantic.mp3",
+124.181,
+163.948
+],
+"gates/gate-02-gha-iv/voice/fr/atlantic--why.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-atlantic.mp3",
+164.548,
+189.409
+],
+"gates/gate-02-gha-iv/voice/fr/benin--intro.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-benin.mp3",
+1.05,
+29.309
+],
+"gates/gate-02-gha-iv/voice/fr/benin--before.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-benin.mp3",
+29.909,
+52.103
+],
+"gates/gate-02-gha-iv/voice/fr/benin--struggle.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-benin.mp3",
+52.703,
+72.423
+],
+"gates/gate-02-gha-iv/voice/fr/benin--usurper.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-benin.mp3",
+73.023,
+99.229
+],
+"gates/gate-02-gha-iv/voice/fr/benin--edo.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-benin.mp3",
+99.829,
+124.541
+],
+"gates/gate-02-gha-iv/voice/fr/benin--dig.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-benin.mp3",
+125.141,
+152.562
+],
+"gates/gate-02-gha-iv/voice/fr/benin--palace.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-benin.mp3",
+153.162,
+178.791
+],
+"gates/gate-02-gha-iv/voice/fr/benin--rule.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-benin.mp3",
+179.391,
+202.439
+],
+"gates/gate-02-gha-iv/voice/fr/benin--wars.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-benin.mp3",
+203.039,
+229.65
+],
+"gates/gate-02-gha-iv/voice/fr/benin--itsekiri.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-benin.mp3",
+230.25,
+255.837
+],
+"gates/gate-02-gha-iv/voice/fr/china--intro.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-china.mp3",
+1.05,
+31.613
+],
+"gates/gate-02-gha-iv/voice/fr/china--sung.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-china.mp3",
+32.213,
+50.845
+],
+"gates/gate-02-gha-iv/voice/fr/china--walls.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-china.mp3",
+51.445,
+77.01
+],
+"gates/gate-02-gha-iv/voice/fr/china--fleet.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-china.mp3",
+77.61,
+101.895
+],
+"gates/gate-02-gha-iv/voice/fr/china--giraffe.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-china.mp3",
+102.495,
+128.935
+],
+"gates/gate-02-gha-iv/voice/fr/china--exports.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-china.mp3",
+129.535,
+154.439
+],
+"gates/gate-02-gha-iv/voice/fr/china--after.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-china.mp3",
+155.039,
+182.397
+],
+"gates/gate-02-gha-iv/voice/fr/china--kanem.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-china.mp3",
+182.997,
+206.365
+],
+"gates/gate-02-gha-iv/voice/fr/dongola--intro.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-dongola.mp3",
+1.05,
+30.375
+],
+"gates/gate-02-gha-iv/voice/fr/dongola--aydhab.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-dongola.mp3",
+30.975,
+57.714
+],
+"gates/gate-02-gha-iv/voice/fr/dongola--oath.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-dongola.mp3",
+58.314,
+86.759
+],
+"gates/gate-02-gha-iv/voice/fr/dongola--mosque.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-dongola.mp3",
+87.359,
+114.994
+],
+"gates/gate-02-gha-iv/voice/fr/dongola--kanz.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-dongola.mp3",
+115.594,
+134.567
+],
+"gates/gate-02-gha-iv/voice/fr/dongola--graffito.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-dongola.mp3",
+135.167,
+155.143
+],
+"gates/gate-02-gha-iv/voice/fr/dongola--inside.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-dongola.mp3",
+155.743,
+178.493
+],
+"gates/gate-02-gha-iv/voice/fr/dongola--end.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-dongola.mp3",
+179.093,
+202.354
+],
+"gates/gate-02-gha-iv/voice/fr/dongola--ibrim.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-dongola.mp3",
+202.954,
+229.671
+],
+"gates/gate-02-gha-iv/voice/fr/dongola--alvares.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-dongola.mp3",
+230.271,
+258.461
+],
+"gates/gate-02-gha-iv/voice/fr/ethiopia--intro.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-ethiopia.mp3",
+1.05,
+29.202
+],
+"gates/gate-02-gha-iv/voice/fr/ethiopia--lalibela.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-ethiopia.mp3",
+29.802,
+54.386
+],
+"gates/gate-02-gha-iv/voice/fr/ethiopia--1270.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-ethiopia.mp3",
+54.986,
+80.466
+],
+"gates/gate-02-gha-iv/voice/fr/ethiopia--geshen.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-ethiopia.mp3",
+81.066,
+107.229
+],
+"gates/gate-02-gha-iv/voice/fr/ethiopia--camp.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-ethiopia.mp3",
+107.829,
+130.621
+],
+"gates/gate-02-gha-iv/voice/fr/ethiopia--yishak.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-ethiopia.mp3",
+131.221,
+160.477
+],
+"gates/gate-02-gha-iv/voice/fr/ethiopia--envoy.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-ethiopia.mp3",
+161.077,
+187.645
+],
+"gates/gate-02-gha-iv/voice/fr/ethiopia--rome.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-ethiopia.mp3",
+188.245,
+208.605
+],
+"gates/gate-02-gha-iv/voice/fr/ethiopia--isolation.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-ethiopia.mp3",
+209.205,
+232.317
+],
+"gates/gate-02-gha-iv/voice/fr/great-zimbabwe--intro.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-great-zimbabwe.mp3",
+1.05,
+25.959
+],
+"gates/gate-02-gha-iv/voice/fr/great-zimbabwe--plateau.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-great-zimbabwe.mp3",
+26.559,
+53.426
+],
+"gates/gate-02-gha-iv/voice/fr/great-zimbabwe--acropolis.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-great-zimbabwe.mp3",
+54.026,
+78.205
+],
+"gates/gate-02-gha-iv/voice/fr/great-zimbabwe--enclosure.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-great-zimbabwe.mp3",
+78.805,
+107.037
+],
+"gates/gate-02-gha-iv/voice/fr/great-zimbabwe--granite.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-great-zimbabwe.mp3",
+107.637,
+129.554
+],
+"gates/gate-02-gha-iv/voice/fr/great-zimbabwe--tower.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-great-zimbabwe.mp3",
+130.154,
+152.391
+],
+"gates/gate-02-gha-iv/voice/fr/great-zimbabwe--builders.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-great-zimbabwe.mp3",
+152.991,
+181.287
+],
+"gates/gate-02-gha-iv/voice/fr/great-zimbabwe--kilwa.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-great-zimbabwe.mp3",
+181.887,
+207.559
+],
+"gates/gate-02-gha-iv/voice/fr/great-zimbabwe--looted.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-great-zimbabwe.mp3",
+208.159,
+234.578
+],
+"gates/gate-02-gha-iv/voice/fr/great-zimbabwe--abandon.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-great-zimbabwe.mp3",
+235.178,
+260.637
+],
+"gates/gate-02-gha-iv/voice/fr/great-zimbabwe--mutapa.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-great-zimbabwe.mp3",
+261.237,
+283.623
+],
+"gates/gate-02-gha-iv/voice/fr/great-zimbabwe--150.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-great-zimbabwe.mp3",
+284.223,
+305.885
+],
+"gates/gate-02-gha-iv/voice/fr/ibn-battuta-sahara--intro.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-ibn-battuta-sahara.mp3",
+1.05,
+31.911
+],
+"gates/gate-02-gha-iv/voice/fr/ibn-battuta-sahara--sijilmasa.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-ibn-battuta-sahara.mp3",
+32.511,
+56.903
+],
+"gates/gate-02-gha-iv/voice/fr/ibn-battuta-sahara--teghazza.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-ibn-battuta-sahara.mp3",
+57.503,
+77.309
+],
+"gates/gate-02-gha-iv/voice/fr/ibn-battuta-sahara--messenger.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-ibn-battuta-sahara.mp3",
+77.909,
+103.645
+],
+"gates/gate-02-gha-iv/voice/fr/ibn-battuta-sahara--monod.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-ibn-battuta-sahara.mp3",
+104.245,
+132.541
+],
+"gates/gate-02-gha-iv/voice/fr/ibn-battuta-sahara--walata.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-ibn-battuta-sahara.mp3",
+133.141,
+159.666
+],
+"gates/gate-02-gha-iv/voice/fr/ibn-battuta-sahara--malli.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-ibn-battuta-sahara.mp3",
+160.266,
+185.149
+],
+"gates/gate-02-gha-iv/voice/fr/ibn-battuta-sahara--audience.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-ibn-battuta-sahara.mp3",
+185.749,
+211.57
+],
+"gates/gate-02-gha-iv/voice/fr/ibn-battuta-sahara--gold.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-ibn-battuta-sahara.mp3",
+212.17,
+238.567
+],
+"gates/gate-02-gha-iv/voice/fr/ibn-battuta-sahara--takedda.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-ibn-battuta-sahara.mp3",
+239.167,
+264.327
+],
+"gates/gate-02-gha-iv/voice/fr/ibn-battuta-sahara--tuat.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-ibn-battuta-sahara.mp3",
+264.927,
+285.757
+],
+"gates/gate-02-gha-iv/voice/fr/ibn-battuta-sahara--how-many.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-ibn-battuta-sahara.mp3",
+286.357,
+312.306
+],
+"gates/gate-02-gha-iv/voice/fr/kilwa--intro.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-kilwa.mp3",
+1.05,
+27.687
+],
+"gates/gate-02-gha-iv/voice/fr/kilwa--redsea.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-kilwa.mp3",
+28.287,
+47.815
+],
+"gates/gate-02-gha-iv/voice/fr/kilwa--zeila.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-kilwa.mp3",
+48.415,
+70.589
+],
+"gates/gate-02-gha-iv/voice/fr/kilwa--moga-port.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-kilwa.mp3",
+71.189,
+90.098
+],
+"gates/gate-02-gha-iv/voice/fr/kilwa--moga-agent.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-kilwa.mp3",
+90.698,
+114.386
+],
+"gates/gate-02-gha-iv/voice/fr/kilwa--moga-sultan.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-kilwa.mp3",
+114.986,
+139.079
+],
+"gates/gate-02-gha-iv/voice/fr/kilwa--kilwa-town.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-kilwa.mp3",
+139.679,
+160.402
+],
+"gates/gate-02-gha-iv/voice/fr/kilwa--kilwa-stone.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-kilwa.mp3",
+161.002,
+189.959
+],
+"gates/gate-02-gha-iv/voice/fr/kilwa--kilwa-cloth.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-kilwa.mp3",
+190.559,
+208.509
+],
+"gates/gate-02-gha-iv/voice/fr/kilwa--kilwa-trade.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-kilwa.mp3",
+209.109,
+234.162
+],
+"gates/gate-02-gha-iv/voice/fr/kilwa--sofala.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-kilwa.mp3",
+234.762,
+256.21
+],
+"gates/gate-02-gha-iv/voice/fr/kilwa--link.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-kilwa.mp3",
+256.81,
+280.434
+],
+"gates/gate-02-gha-iv/voice/fr/kongo--intro.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-kongo.mp3",
+1.05,
+36.562
+],
+"gates/gate-02-gha-iv/voice/fr/kongo--arguin.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-kongo.mp3",
+37.162,
+65.714
+],
+"gates/gate-02-gha-iv/voice/fr/kongo--senegambia.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-kongo.mp3",
+66.314,
+89.639
+],
+"gates/gate-02-gha-iv/voice/fr/kongo--mouth.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-kongo.mp3",
+90.239,
+116.487
+],
+"gates/gate-02-gha-iv/voice/fr/kongo--rapids.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-kongo.mp3",
+117.087,
+137.959
+],
+"gates/gate-02-gha-iv/voice/fr/kongo--kingdom.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-kongo.mp3",
+138.559,
+163.911
+],
+"gates/gate-02-gha-iv/voice/fr/kongo--money.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-kongo.mp3",
+164.511,
+189.309
+],
+"gates/gate-02-gha-iv/voice/fr/kongo--baptism.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-kongo.mp3",
+189.909,
+213.533
+],
+"gates/gate-02-gha-iv/voice/fr/kongo--turn.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-kongo.mp3",
+214.133,
+238.738
+],
+"gates/gate-02-gha-iv/voice/fr/kongo--howmany.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-kongo.mp3",
+239.338,
+264.135
+],
+"gates/gate-02-gha-iv/voice/fr/madagascar--intro.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-madagascar.mp3",
+1.05,
+32.466
+],
+"gates/gate-02-gha-iv/voice/fr/madagascar--antongil.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-madagascar.mp3",
+33.066,
+50.397
+],
+"gates/gate-02-gha-iv/voice/fr/madagascar--route.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-madagascar.mp3",
+50.997,
+72.786
+],
+"gates/gate-02-gha-iv/voice/fr/madagascar--highlands.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-madagascar.mp3",
+73.386,
+98.162
+],
+"gates/gate-02-gha-iv/voice/fr/madagascar--rice.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-madagascar.mp3",
+98.762,
+128.295
+],
+"gates/gate-02-gha-iv/voice/fr/madagascar--gods.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-madagascar.mp3",
+128.895,
+153.031
+],
+"gates/gate-02-gha-iv/voice/fr/madagascar--sorabe.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-madagascar.mp3",
+153.631,
+178.855
+],
+"gates/gate-02-gha-iv/voice/fr/madagascar--comoros.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-madagascar.mp3",
+179.455,
+202.717
+],
+"gates/gate-02-gha-iv/voice/fr/madagascar--kilwa.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-madagascar.mp3",
+203.317,
+225.085
+],
+"gates/gate-02-gha-iv/voice/fr/madagascar--kingdoms.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-madagascar.mp3",
+225.685,
+252.146
+],
+"gates/gate-02-gha-iv/voice/fr/mansa-musa--intro.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-mansa-musa.mp3",
+1.05,
+25.17
+],
+"gates/gate-02-gha-iv/voice/fr/mansa-musa--niani-out.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-mansa-musa.mp3",
+25.77,
+48.903
+],
+"gates/gate-02-gha-iv/voice/fr/mansa-musa--timbuktu-out.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-mansa-musa.mp3",
+49.503,
+67.495
+],
+"gates/gate-02-gha-iv/voice/fr/mansa-musa--sahara.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-mansa-musa.mp3",
+68.095,
+87.687
+],
+"gates/gate-02-gha-iv/voice/fr/mansa-musa--cairo-gold.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-mansa-musa.mp3",
+88.287,
+105.319
+],
+"gates/gate-02-gha-iv/voice/fr/mansa-musa--cairo-told.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-mansa-musa.mp3",
+105.919,
+128.562
+],
+"gates/gate-02-gha-iv/voice/fr/mansa-musa--mecca.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-mansa-musa.mp3",
+129.162,
+148.37
+],
+"gates/gate-02-gha-iv/voice/fr/mansa-musa--gao.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-mansa-musa.mp3",
+148.97,
+165.917
+],
+"gates/gate-02-gha-iv/voice/fr/mansa-musa--timbuktu-back.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-mansa-musa.mp3",
+166.517,
+178.813
+],
+"gates/gate-02-gha-iv/voice/fr/mansa-musa--niani-hall.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-mansa-musa.mp3",
+179.413,
+202.695
+],
+"gates/gate-02-gha-iv/voice/fr/mansa-musa--atlantic.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-mansa-musa.mp3",
+203.295,
+228.05
+],
+"gates/gate-02-gha-iv/voice/fr/mansa-musa--map-1375.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-mansa-musa.mp3",
+228.65,
+252.509
+],
+"gates/gate-02-gha-iv/voice/fr/sundiata--intro.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-sundiata.mp3",
+1.05,
+35.346
+],
+"gates/gate-02-gha-iv/voice/fr/sundiata--childhood.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-sundiata.mp3",
+35.946,
+60.658
+],
+"gates/gate-02-gha-iv/voice/fr/sundiata--koumbi.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-sundiata.mp3",
+61.258,
+73.938
+],
+"gates/gate-02-gha-iv/voice/fr/sundiata--mema.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-sundiata.mp3",
+74.538,
+96.754
+],
+"gates/gate-02-gha-iv/voice/fr/sundiata--sibi.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-sundiata.mp3",
+97.354,
+120.722
+],
+"gates/gate-02-gha-iv/voice/fr/sundiata--secret.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-sundiata.mp3",
+121.322,
+142.578
+],
+"gates/gate-02-gha-iv/voice/fr/sundiata--kirina.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-sundiata.mp3",
+143.178,
+167.101
+],
+"gates/gate-02-gha-iv/voice/fr/sundiata--kulikoro.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-sundiata.mp3",
+167.701,
+186.077
+],
+"gates/gate-02-gha-iv/voice/fr/sundiata--fuga.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-sundiata.mp3",
+186.677,
+214.823
+],
+"gates/gate-02-gha-iv/voice/fr/sundiata--cousins.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-sundiata.mp3",
+215.423,
+242.994
+],
+"gates/gate-02-gha-iv/voice/fr/sundiata--khaldun.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-sundiata.mp3",
+243.594,
+273.063
+],
+"gates/gate-02-gha-iv/voice/fr/sundiata--muslim.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-sundiata.mp3",
+273.663,
+298.29
+],
+"gates/gate-02-gha-iv/voice/fr/sundiata--kangaba.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-sundiata.mp3",
+298.89,
+323.303
+],
+"gates/gate-02-gha-iv/voice/fr/timbuktu--intro.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-timbuktu.mp3",
+1.05,
+23.698
+],
+"gates/gate-02-gha-iv/voice/fr/timbuktu--camp.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-timbuktu.mp3",
+24.298,
+46.151
+],
+"gates/gate-02-gha-iv/voice/fr/timbuktu--mosque.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-timbuktu.mp3",
+46.751,
+64.21
+],
+"gates/gate-02-gha-iv/voice/fr/timbuktu--sack.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-timbuktu.mp3",
+64.81,
+90.418
+],
+"gates/gate-02-gha-iv/voice/fr/timbuktu--three.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-timbuktu.mp3",
+91.018,
+114.578
+],
+"gates/gate-02-gha-iv/voice/fr/timbuktu--schools.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-timbuktu.mp3",
+115.178,
+141.767
+],
+"gates/gate-02-gha-iv/voice/fr/timbuktu--subjects.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-timbuktu.mp3",
+142.367,
+171.005
+],
+"gates/gate-02-gha-iv/voice/fr/timbuktu--size.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-timbuktu.mp3",
+171.605,
+197.277
+],
+"gates/gate-02-gha-iv/voice/fr/timbuktu--limits.mp3": [
+"gates/gate-02-gha-iv/audio/fr/journey-timbuktu.mp3",
+197.877,
+223.741
+]
+}
+}

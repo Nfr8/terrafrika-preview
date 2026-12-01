@@ -1,0 +1,343 @@
+{
+ "rules": [
+  "Written portraits only: no face or likeness is generated or presented as a portrait.",
+  "Statements rest on UNESCO General History of Africa vol. IV, Africa from the Twelfth to the Sixteenth Century (full ed., D. T. Niane, 1984), with chapter references. Anything from other sources is labelled 'Beyond the book'.",
+  "What sources record, what tradition remembers, what historians interpret and what remains uncertain are kept apart and labelled.",
+  "No invented speech, thoughts or quotations.",
+  "Uncertain dates, names and identities are stated as uncertain.",
+  "Where the book spells a name differently, its spelling is given.",
+  "Portraits follow the order in which the figures were active. Where the book gives no dates, the place in the order is approximate."
+ ],
+ "portraits": [
+  {
+   "id": "dunama",
+   "name": "Dunama Dibbalemi",
+   "dates": "r. c. 1210–48",
+   "place": "Kanem (around Lake Chad)",
+   "role": "King of Kanem, of the Sefuwa dynasty",
+   "ch": [
+    10,
+    15,
+    16
+   ],
+   "lead": "A king of Kanem whom the book calls a great Muslim reformer.",
+   "recorded": "The book spells his name Dunama Dibalami; outside Kanem he was known as Muhammad b. Djil. The geographer Ibn Said drew on Ibn Fatima, who stayed in Kanem during his reign. Ibn Said reports that the king of Kanem controlled Kawar and the Fezzan to the north and held Takedda to the west. He says the king was known for holy war, kept Muslim jurists around him and forced some peoples, notably Berbers, to accept Islam. He also describes the king sailing with a fleet from an arsenal on Lake Chad to raid the peoples around the lake. The Diwan, the dynasty's chronicle, gives him 41,000 horses. The Diwan and Ibn Furtuwa, a 16th-century imam, accuse him of destroying a sacred object called mune. He died around 1248 and was buried at Zamtam, north-west of Lake Chad.",
+   "tradition": "Ibn Furtuwa saw the destruction of the mune as a sacrilege that brought later troubles, among them a long war against the Tubu. He says that war lasted seven years, seven months and seven days, which reads like a set formula.",
+   "view": "D. Lange, the chapter's author, judges that orthodox Islam made a deep mark on ordinary people in Kanem only from Dunama's reign. He thinks the mune was probably the centre of a royal cult older than Islam. He thinks Dunama probably founded a madrasa in Cairo for the people of Kanem, which another chapter places at Fustat. Al-Makrizi called Dunama the first Muslim king of Kanem; Lange says this is certainly wrong, since all the Sefuwa kings were Muslims. He warns that it would be rash to call 13th-century Kanem a vast, well-organised empire: its expansion went north only.",
+   "uncertain": "His reign dates are approximate. His founding of the madrasa is probable, not certain, and the date given for it in the book does not add up. Another chapter reports A. J. Arkell's idea that Dunama conquered Darfur around 1240 and reached the Nile; the Kanem chapter doubts that Kanem reached Darfur at all.",
+   "mono": "D",
+   "beyond": "",
+   "fr": {
+    "dates": "règne v. 1210–1248",
+    "place": "Kanem (autour du lac Tchad)",
+    "role": "Roi du Kanem, de la dynastie des Sefuwa",
+    "lead": "Un roi du Kanem que le livre appelle un grand réformateur musulman.",
+    "recorded": "Le livre écrit son nom Dunama Dibalami ; hors du Kanem, on le connaissait sous le nom de Muhammad b. Djil. Le géographe Ibn Said s’appuya sur Ibn Fatima, qui séjourna au Kanem sous son règne. Ibn Said rapporte que le roi du Kanem contrôlait le Kawar et le Fezzan au nord et tenait Takedda à l’ouest. Il dit que le roi était connu pour la guerre sainte, gardait autour de lui des juristes musulmans et força certains peuples, notamment des Berbères, à accepter l’islam. Il décrit aussi le roi naviguant avec une flotte, depuis un arsenal sur le lac Tchad, pour razzier les peuples riverains. Le Diwan, chronique de la dynastie, lui attribue 41 000 chevaux. Le Diwan et Ibn Furtuwa, imam du XVIe siècle, l’accusent d’avoir détruit un objet sacré appelé mune. Il mourut vers 1248 et fut enterré à Zamtam, au nord-ouest du lac Tchad.",
+    "tradition": "Ibn Furtuwa vit dans la destruction du mune un sacrilège qui attira des malheurs plus tard, dont une longue guerre contre les Tubu. Il dit que cette guerre dura sept ans, sept mois et sept jours, ce qui ressemble à une formule toute faite.",
+    "view": "D. Lange, l’auteur du chapitre, estime que l’islam orthodoxe ne marqua profondément les gens ordinaires du Kanem qu’à partir du règne de Dunama. Il pense que le mune était probablement le centre d’un culte royal antérieur à l’islam. Il pense que Dunama fonda probablement au Caire une médersa pour les gens du Kanem, qu’un autre chapitre place à Fustat. Al-Makrizi appelait Dunama le premier roi musulman du Kanem ; Lange dit que c’est certainement faux, puisque tous les rois sefuwa étaient musulmans. Il avertit qu’il serait imprudent de voir dans le Kanem du XIIIe siècle un vaste empire bien organisé : son expansion ne se fit que vers le nord.",
+    "uncertain": "Les dates de son règne sont approximatives. Sa fondation de la médersa est probable, non certaine, et la date que le livre lui donne ne concorde pas. Un autre chapitre rapporte l’idée d’A. J. Arkell selon laquelle Dunama aurait conquis le Darfour vers 1240 et atteint le Nil ; le chapitre sur le Kanem doute que le Kanem ait jamais atteint le Darfour."
+   }
+  },
+  {
+   "id": "sundiata",
+   "name": "Sundiata",
+   "dates": "13th century (victory at Kirina, 1235)",
+   "place": "Manding (Mali); capital Niani",
+   "role": "Founder of the Mali empire",
+   "ch": [
+    1,
+    6,
+    7
+   ],
+   "lead": "The founder of the Mali empire, known mostly through the Mande oral epic.",
+   "recorded": "No 13th-century Arab author mentions him, and the battle of Kirina is not in the Arab chronicles. In the 14th century Ibn Khaldun was told that Mari Diata, the most powerful king of Mali, defeated the Soso, took their city and their power, and reigned for twenty years. The book explains 'Mari' as amir and 'Diata' as lion. Ibn Battuta, in Mali in 1353, heard that Mari Diata had been converted to Islam by a man called Mudrik.",
+   "tradition": "The griots tell that he was the son of Nare Fa Maghan and Sogolon Conde, and could not walk for a long time as a child. His half-brother Dankaran Tuman persecuted him, and he went into exile, finally at Mema, whose king gave him responsibilities. Called home, he sealed an alliance with the Mande clans on the plain of Sibi and routed the Soso king Sumaguru at Kirina; the town of Soso was razed. An assembly at Kurukan Fuga proclaimed him mansa and is said to have fixed the rules of royal succession and the roles of the clans. Tradition remembers him as the liberator of the Mande and protector of the oppressed, not as a spreader of Islam. One tradition says he was killed by an arrow by accident during a ceremony.",
+   "view": "D. T. Niane, the chapter's author and the editor of a well-known version of the epic (1960), dates the birth of Mali to the victory of 1235. He grants that much credited to Sundiata belongs to later times, but holds that the outline of Mali's constitution and government was his work. He sees the empire as more a federation than a centralised state. He believes Sundiata drowned in the Sankarani river, where a deep pool is called Sundiata-dun. He argues that without Ibn Battuta and Ibn Khaldun, European historians would have gone on treating Sundiata as a myth.",
+   "uncertain": "His dates are uncertain: one estimate gives 1230–55, but the book also has his son reigning from 1250. Where Kirina was, how large the armies were and how he died are not known. Whether he was a Muslim is unclear: Ibn Battuta says he converted, while tradition is silent.",
+   "mono": "S",
+   "beyond": "",
+   "fr": {
+    "dates": "XIIIe siècle (victoire de Kirina, 1235)",
+    "place": "Manding (Mali) ; capitale Niani",
+    "role": "Fondateur de l’empire du Mali",
+    "lead": "Le fondateur de l’empire du Mali, connu surtout par l’épopée orale mandingue.",
+    "recorded": "Aucun auteur arabe du XIIIe siècle ne le mentionne, et la bataille de Kirina ne figure pas dans les chroniques arabes. Au XIVe siècle, on rapporta à Ibn Khaldun que Mari Diata, le plus puissant roi du Mali, vainquit les Soso, prit leur ville et leur pouvoir, et régna vingt ans. Le livre explique « Mari » par émir et « Diata » par lion. Ibn Battuta, au Mali en 1353, entendit dire que Mari Diata avait été converti à l’islam par un homme nommé Mudrik.",
+    "tradition": "Les griots racontent qu’il était le fils de Nare Fa Maghan et de Sogolon Condé, et qu’enfant il ne put marcher pendant longtemps. Son demi-frère Dankaran Tuman le persécuta, et il partit en exil, finalement à Mema, dont le roi lui confia des responsabilités. Rappelé, il scella une alliance avec les clans mandingues dans la plaine de Sibi et mit en déroute le roi soso Sumaguru à Kirina ; la ville de Soso fut rasée. Une assemblée à Kurukan Fuga le proclama mansa et aurait fixé les règles de la succession royale et les rôles des clans. La tradition se souvient de lui comme du libérateur des Mandingues et du protecteur des opprimés, non comme d’un propagateur de l’islam. Une tradition dit qu’il fut tué par accident d’une flèche pendant une cérémonie.",
+    "view": "D. T. Niane, l’auteur du chapitre et l’éditeur d’une version bien connue de l’épopée (1960), date la naissance du Mali de la victoire de 1235. Il admet qu’une bonne part de ce que l’on attribue à Sundiata relève d’époques plus tardives, mais tient que les grandes lignes de la constitution et du gouvernement du Mali furent son œuvre. Il voit dans l’empire une fédération plutôt qu’un État centralisé. Il croit que Sundiata se noya dans le Sankarani, où une fosse profonde s’appelle Sundiata-dun. Il soutient que sans Ibn Battuta et Ibn Khaldun, les historiens européens auraient continué de traiter Sundiata comme un mythe.",
+    "uncertain": "Ses dates sont incertaines : une estimation donne 1230–1255, mais le livre fait aussi régner son fils à partir de 1250. On ne sait ni où était Kirina, ni la taille des armées, ni comment il mourut. On ne sait pas s’il était musulman : Ibn Battuta dit qu’il se convertit, la tradition se tait."
+   }
+  },
+  {
+   "id": "nimi-a-lukeni",
+   "name": "Nimi a Lukeni",
+   "dates": "13th–14th century? (the kingdom's probable founding)",
+   "place": "Mbanza Kongo, south of the lower Congo (Zaire) river",
+   "role": "Founder of the kingdom of Kongo, in tradition",
+   "ch": [
+    22
+   ],
+   "lead": "The founder of the kingdom of Kongo in its own tradition, which was first written down in 1624.",
+   "recorded": "No source from his own time names him: the first surviving manuscript for the region dates from 1492. Kongo's founding tradition was first written down in 1624. What the book describes of Kongo's institutions comes from Portuguese writers from about 1483 onwards and from later authors, so it shows the kingdom after his time.",
+   "tradition": "Tradition says the Kongo dynasty came from north of the river, near the Loango dynasty. Lukeni Nimi left Bungu in Mayombe, crossed the river and conquered the Ambundu chiefdom of Mbanza Kongo. There he shared power, and in time conquerors and natives mixed, 'nobles with nobles, commoners with commoners'. The high priest at the capital, the kabunga, was said to descend from the lord of the land there before Nimi Lukeni; in later accounts the kabunga had a right of veto over the choice of each new king.",
+   "view": "J. Vansina, the chapter's author, thinks the kingdoms of Kongo, Loango and Tio were probably founded between the 13th and 14th centuries. The first king's name joins a name that links him to his father and one that links him to his mother's father; both are clan names still known, which suggests clans that were most likely matrilineal. Vansina describes Kongo at length because tradition records it best, not because it was the largest or strongest state.",
+   "uncertain": "The book gives no dates for him, only the kingdom's probable founding window. It writes his name in two orders, Lukeni Nimi and Nimi Lukeni. Mbanza Kongo and the earliest royal burial grounds have not been properly excavated; only excavation can supply a date.",
+   "mono": "N",
+   "beyond": "Nimi a Lukeni and Lukeni lua Nimi are forms of the name used in later writing on Kongo; the book uses neither.",
+   "fr": {
+    "dates": "XIIIe-XIVe siècle ? (fondation probable du royaume)",
+    "place": "Mbanza Kongo, au sud du bas fleuve Congo (Zaïre)",
+    "role": "Fondateur du royaume de Kongo, selon la tradition",
+    "lead": "Le fondateur du royaume de Kongo selon sa propre tradition, mise par écrit pour la première fois en 1624.",
+    "recorded": "Aucune source de son temps ne le nomme : le premier manuscrit conservé pour la région date de 1492. La tradition de fondation du Kongo fut mise par écrit pour la première fois en 1624. Ce que le livre décrit des institutions du Kongo vient d’auteurs portugais à partir de 1483 environ et d’auteurs plus tardifs ; il montre donc le royaume après son époque.",
+    "tradition": "La tradition dit que la dynastie du Kongo venait du nord du fleuve, près de la dynastie du Loango. Lukeni Nimi quitta Bungu, dans le Mayombe, traversa le fleuve et conquit la chefferie ambundu de Mbanza Kongo. Il y partagea le pouvoir, et avec le temps conquérants et autochtones se mêlèrent, « les nobles avec les nobles, les gens du commun avec les gens du commun ». Le grand prêtre de la capitale, le kabunga, passait pour descendre du maître de la terre d’avant Nimi Lukeni ; dans des récits plus tardifs, le kabunga avait un droit de veto sur le choix de chaque nouveau roi.",
+    "view": "J. Vansina, l’auteur du chapitre, pense que les royaumes de Kongo, de Loango et de Tio furent probablement fondés entre le XIIIe et le XIVe siècle. Le nom du premier roi joint un nom qui le rattache à son père et un autre qui le rattache au père de sa mère ; ce sont deux noms de clans encore connus, ce qui suggère des clans très probablement matrilinéaires. Vansina décrit longuement le Kongo parce que la tradition le documente le mieux, non parce qu’il était l’État le plus grand ou le plus fort.",
+    "uncertain": "Le livre ne lui donne pas de dates, seulement la période probable de fondation du royaume. Il écrit son nom dans les deux ordres, Lukeni Nimi et Nimi Lukeni. Mbanza Kongo et les plus anciens cimetières royaux n’ont pas été fouillés comme il faudrait ; seule la fouille pourra fournir une date.",
+    "beyond": "Nimi a Lukeni et Lukeni lua Nimi sont des formes du nom employées dans des écrits plus tardifs sur le Kongo ; le livre n’emploie ni l’une ni l’autre."
+   }
+  },
+  {
+   "id": "mansa-musa",
+   "name": "Mansa Musa",
+   "dates": "r. c. 1307–32 (or to c. 1337)",
+   "place": "Mali; pilgrimage through Cairo to Mecca",
+   "role": "Emperor (mansa) of Mali",
+   "ch": [
+    6,
+    7,
+    15,
+    25,
+    26
+   ],
+   "lead": "The ruler of Mali whose pilgrimage to Mecca made the world see Mali as a land of gold.",
+   "recorded": "He came to the throne in about 1307 and went on pilgrimage to Mecca in 1324–5. In Cairo he gave away so much gold that its price stayed low there for a long time; Cairo's people remembered his gold above all. Al-'Umari reports what he told officials in Cairo: of a copper mine at Takedda, whose copper was sold to the south for gold, and of a predecessor who sailed into the Atlantic with a great fleet and never came back. Ibn Khaldun reports that he brought home an architect, Ishak al-Tuedjin, who built him a domed audience chamber at Niani. Ibn Battuta was received in that chamber by Musa's brother and successor, Mansa Sulayman, in 1353. The Marinid sultans and the cities of the Maghrib exchanged envoys and gifts with him. A generation after his pilgrimage, a Majorcan atlas made for Charles V of France showed the ruler of Mali holding a gold nugget.",
+   "tradition": "A written tradition kept by Mahmud Ka'ti says the head of his caravan reached Timbuktu while he was still in his palace. He is said to have bought land and houses in Cairo and Mecca for pilgrims from the Sudan. Mande oral traditions rarely mention him, and some ignore him: they blame him for breaking with ancestral custom and wasting the treasury.",
+   "view": "Niane sees Mali at its height under him, and credits him with bringing Muslim culture into Mali and making the mosques of Jenne and Timbuktu models of the Sudanese style. Ly-Tall adds that the heavy arrival of Islamic culture somewhat upset local customs. Dévisse judges the economic effects of the pilgrimage, with its huge export of gold, a failure. On the Atlantic voyage the authors differ: Dévisse thinks it worth serious study, Mauny holds it technically impossible, and claims that Mali discovered America are called unproven.",
+   "uncertain": "The book gives different reign dates (1307–32, to about 1337, or 1312–37) and puts the pilgrimage in 1324 or 1325. The well-known caravan figures, such as 60,000 porters, come from Delafosse (1913); Niane thinks such figures probably exaggerated. One chapter calls him a nephew of Sundiata; another puts him in the line of Sundiata's younger brother, Mande Bory. The predecessor who sailed west is called Mansa Abu Bakr in one chapter and left unnamed in others.",
+   "mono": "M",
+   "beyond": "The atlas is usually identified as the Catalan Atlas of about 1375, attributed to Abraham Cresques of Majorca and now in the Bibliothèque nationale de France; the book does not name it.",
+   "fr": {
+    "dates": "règne v. 1307–1332 (ou jusque vers 1337)",
+    "place": "Mali ; pèlerinage par Le Caire jusqu’à La Mecque",
+    "role": "Empereur (mansa) du Mali",
+    "lead": "Le souverain du Mali dont le pèlerinage à La Mecque fit voir au monde le Mali comme un pays de l’or.",
+    "recorded": "Il monta sur le trône vers 1307 et fit le pèlerinage de La Mecque en 1324–1325. Au Caire, il distribua tant d’or que son cours y resta bas longtemps ; les Cairotes se souvinrent avant tout de son or. Al-’Umari rapporte ce qu’il dit aux fonctionnaires du Caire : une mine de cuivre à Takedda, dont le cuivre se vendait au sud contre de l’or, et un prédécesseur parti sur l’Atlantique avec une grande flotte et jamais revenu. Ibn Khaldun rapporte qu’il ramena un architecte, Ishak al-Tuedjin, qui lui bâtit une salle d’audience à coupole à Niani. Ibn Battuta fut reçu dans cette salle par le frère et successeur de Musa, Mansa Sulayman, en 1353. Les sultans mérinides et les villes du Maghreb échangèrent avec lui ambassades et présents. Une génération après son pèlerinage, un atlas majorquin fait pour Charles V de France montrait le souverain du Mali tenant une pépite d’or.",
+    "tradition": "Une tradition écrite conservée par Mahmud Ka’ti dit que la tête de sa caravane atteignait Tombouctou alors qu’il était encore dans son palais. Il aurait acheté au Caire et à La Mecque des terres et des maisons pour les pèlerins du Soudan. Les traditions orales mandingues le mentionnent rarement, et certaines l’ignorent : elles lui reprochent d’avoir rompu avec la coutume des ancêtres et dilapidé le trésor.",
+    "view": "Niane voit le Mali à son apogée sous son règne, et lui attribue d’avoir fait entrer la culture musulmane au Mali et fait des mosquées de Djenné et de Tombouctou les modèles du style soudanais. Ly-Tall ajoute que l’arrivée massive de la culture islamique bouscula quelque peu les coutumes locales. Devisse juge un échec les effets économiques du pèlerinage, avec son énorme exportation d’or. Sur le voyage atlantique, les auteurs divergent : Devisse le juge digne d’une étude sérieuse, Mauny le tient pour techniquement impossible, et l’idée que le Mali aurait découvert l’Amérique est dite non prouvée.",
+    "uncertain": "Le livre donne des dates de règne différentes (1307–1332, jusque vers 1337, ou 1312–1337) et place le pèlerinage en 1324 ou en 1325. Les chiffres bien connus de la caravane, comme 60 000 porteurs, viennent de Delafosse (1913) ; Niane les juge probablement exagérés. Un chapitre fait de lui un neveu de Sundiata ; un autre le place dans la lignée du frère cadet de Sundiata, Mande Bory. Le prédécesseur parti vers l’ouest est appelé Mansa Abu Bakr dans un chapitre et n’est pas nommé dans les autres.",
+    "beyond": "On identifie d’ordinaire cet atlas à l’Atlas catalan de 1375 environ, attribué à Abraham Cresques de Majorque et conservé à la Bibliothèque nationale de France ; le livre ne le nomme pas."
+   }
+  },
+  {
+   "id": "ibn-battuta",
+   "name": "Ibn Battuta",
+   "dates": "1304–c. 1377",
+   "place": "From Morocco to Mali, the East African coast, India and China",
+   "role": "Traveller and writer",
+   "ch": [
+    1,
+    3,
+    6,
+    17,
+    18,
+    21,
+    25,
+    26
+   ],
+   "lead": "The Moroccan traveller whose eyewitness accounts of Mali and the East African coast are among the book's main sources.",
+   "recorded": "He sailed down the east coast from the Egyptian Red Sea to Kilwa. He visited Kilwa in 1331 and called it one of the most beautiful towns in the world. He described Mogadishu as a large trading centre whose cloth was sent to Egypt. Crossing the Sahara to Mali, he went from Sijilmasa to the salt mines of Teghazza, then to Walata, where he stayed 51 days, then 24 days on to Mali's capital. In 1353 Mansa Sulayman received him at the capital, where he stayed for months. He found the roads of Mali safe for lone travellers and admired the regular prayer of its Muslims, but was shocked by some practices he thought not Islamic. He left Takedda for Tuat with a caravan of about 600 enslaved women.",
+   "tradition": "",
+   "view": "Niane calls his accounts model ethnographic studies, and takes his journey as the model Saharan crossing. Talbi rates him far above the other travel writers of his time. Dévisse pairs him with al-'Umari as the main direct observers of 14th-century Africa. Fagan reads his report of gold reaching Kilwa through Sofala as a possible sign of a link between Great Zimbabwe's gold trade and Kilwa.",
+   "uncertain": "His death date is approximate. The book dates his written account to 1356 in one note and 1357 in another, and gives no travel dates apart from 1331 and 1353. Some places he names, such as Yufi, the inland source of Sofala's gold, have not been identified with certainty.",
+   "mono": "I",
+   "beyond": "",
+   "fr": {
+    "dates": "1304-v. 1377",
+    "place": "Du Maroc au Mali, à la côte d’Afrique orientale, à l’Inde et à la Chine",
+    "role": "Voyageur et écrivain",
+    "lead": "Le voyageur marocain dont les récits de témoin oculaire sur le Mali et la côte d’Afrique orientale comptent parmi les principales sources du livre.",
+    "recorded": "Il descendit la côte orientale depuis la mer Rouge égyptienne jusqu’à Kilwa. Il visita Kilwa en 1331 et la dit l’une des plus belles villes du monde. Il décrivit Mogadiscio comme un grand centre commercial dont les étoffes partaient pour l’Égypte. Traversant le Sahara vers le Mali, il alla de Sijilmasa aux salines de Teghazza, puis à Walata, où il resta 51 jours, puis 24 jours encore jusqu’à la capitale du Mali. En 1353, Mansa Sulayman le reçut à la capitale, où il resta des mois. Il trouva les routes du Mali sûres pour le voyageur seul et admira la prière régulière de ses musulmans, mais fut choqué par certaines pratiques qu’il jugeait non islamiques. Il quitta Takedda pour le Touat avec une caravane d’environ 600 femmes réduites en esclavage.",
+    "view": "Niane appelle ses récits des études ethnographiques modèles, et prend son voyage comme modèle de la traversée saharienne. Talbi le place bien au-dessus des autres auteurs de récits de voyage de son temps. Devisse l’associe à al-’Umari comme les principaux observateurs directs de l’Afrique du XIVe siècle. Fagan lit son récit de l’or arrivant à Kilwa par Sofala comme le signe possible d’un lien entre le commerce de l’or du Grand Zimbabwe et Kilwa.",
+    "uncertain": "La date de sa mort est approximative. Le livre date son récit écrit de 1356 dans une note et de 1357 dans une autre, et ne donne pas de dates de voyage hormis 1331 et 1353. Certains lieux qu’il nomme, comme Yufi, source intérieure de l’or de Sofala, n’ont pas été identifiés avec certitude."
+   }
+  },
+  {
+   "id": "ibn-khaldun",
+   "name": "Ibn Khaldun",
+   "dates": "1332–1406",
+   "place": "Tunis, Fez, Granada, Bidjaya, Tlemcen and Cairo",
+   "role": "Historian, statesman and judge",
+   "ch": [
+    1,
+    5,
+    6,
+    15,
+    26,
+    27
+   ],
+   "lead": "The historian from Tunis whose list of Mali's kings is the basis of its chronology.",
+   "recorded": "He was born in Tunis in 1332, to a family of Yemeni Arab origin that had held office in Seville. His father died in the plague of 1349. He served rulers in Tunis, Fez, Granada and Bidjaya, spent two years in prison at Fez, and went as an envoy to Peter the Cruel at Seville in 1364. He spent four years in retreat at Kal'at Ibn Salama, near Tiaret, writing the Mukaddima, the introduction to his Universal History (Kitab al-'Ibar). From 1382 he lived in Egypt, where he taught and was several times chief Maliki judge. He met Tamerlane at the siege of Damascus, and he died in 1406. His information on Mali came from merchants and from Mali's embassies in Cairo.",
+   "tradition": "",
+   "view": "Niane ranks him as the greatest historian of the Middle Ages and says the Mukaddima founded sociology. As the book sums up his ideas, group feeling ('asabiyya) is the force that founds dynasties, and nomad life stands against town life. Idris praises his realism but warns against reading him as a modern: his own history does not follow the method of his introduction. Niane credits him with seeing that the towns of the Maghrib and Egypt depended on trade with the black countries. Dévisse uses him to show how out of date Muslim book learning about Africa still was: the Mukaddima held that the far south could not amount to much.",
+   "uncertain": "The book dates his work on Mali in different ways: he mentioned Sundiata in 1376, finished his History soon after 1390, or did most of it in 1393–4 and went on revising it.",
+   "mono": "I",
+   "beyond": "",
+   "fr": {
+    "place": "Tunis, Fès, Grenade, Bidjaya, Tlemcen et Le Caire",
+    "role": "Historien, homme d’État et juge",
+    "lead": "L’historien de Tunis dont la liste des rois du Mali fonde sa chronologie.",
+    "recorded": "Il naquit à Tunis en 1332, dans une famille d’origine arabe yéménite qui avait exercé des charges à Séville. Son père mourut de la peste en 1349. Il servit des souverains à Tunis, Fès, Grenade et Bidjaya, passa deux ans en prison à Fès et fut envoyé en ambassade auprès de Pierre le Cruel à Séville en 1364. Il passa quatre ans retiré à Kal’at Ibn Salama, près de Tiaret, à écrire la Mukaddima, introduction à son Histoire universelle (Kitab al-’Ibar). À partir de 1382, il vécut en Égypte, où il enseigna et fut plusieurs fois grand cadi malikite. Il rencontra Tamerlan au siège de Damas, et mourut en 1406. Ses informations sur le Mali venaient de marchands et des ambassades du Mali au Caire.",
+    "view": "Niane le tient pour le plus grand historien du Moyen Âge et dit que la Mukaddima fonda la sociologie. Selon le résumé que le livre donne de ses idées, l’esprit de corps (’asabiyya) est la force qui fonde les dynasties, et la vie nomade s’oppose à la vie citadine. Idris loue son réalisme mais met en garde contre une lecture qui ferait de lui un moderne : sa propre histoire ne suit pas la méthode de son introduction. Niane lui reconnaît d’avoir vu que les villes du Maghreb et de l’Égypte dépendaient du commerce avec les pays des Noirs. Devisse s’appuie sur lui pour montrer combien le savoir livresque musulman sur l’Afrique était encore dépassé : la Mukaddima tenait que l’extrême sud ne pouvait pas compter pour grand-chose.",
+    "uncertain": "Le livre date de plusieurs façons son travail sur le Mali : il mentionna Sundiata en 1376, acheva son Histoire peu après 1390, ou en écrivit l’essentiel en 1393–1394 et continua de la réviser."
+   }
+  },
+  {
+   "id": "zera-yakob",
+   "name": "Zera-Yakob",
+   "dates": "r. 1434–68",
+   "place": "Ethiopia; capital at Debre-Birhan in Shoa",
+   "role": "Emperor of Ethiopia",
+   "ch": [
+    17
+   ],
+   "lead": "Emperor of Ethiopia, also spelled Zara Yaqob, whose reign the book calls the high point of late medieval Ethiopia.",
+   "recorded": "When he heard that the Coptic church of Mitmak in Egypt had been demolished, he sent a strong protest to Sultan Jakmak. Jakmak replied with a sarcastic letter, and Zera-Yakob held the envoy who brought it for four years. In return the sultan had the patriarch of Alexandria beaten, and in 1448 forbade him to deal with Ethiopia without permission. No new Egyptian bishop reached Ethiopia until 1480–1. In 1450 Zera-Yakob sent a mission to Europe that visited at least Rome and Naples. He founded a new capital at Debre-Birhan in Shoa, with a highly centralised government. He repelled attacks by Adal, crushed a revolt by his Muslim vassal the sultan of Hadya, and had a harbour dredged at Girar on the Red Sea. He ordered the suppression of all traditional religious beliefs, ended the Church's serious doctrinal disputes and persecuted monks who resisted.",
+   "tradition": "His own books, the royal chronicles and saints' lives tell of attempts to depose him, and of many high church and court officials exiled to remote places.",
+   "view": "T. Tamrat, the chapter's author, calls his reign 'the true culmination' of late medieval Ethiopia's cultural, political and military growth. He calls the emperor a genuine theological scholar. He reads Zera-Yakob's tone with Egypt as arrogant, unlike the humble style of the dynasty's founder, and as a sign of Ethiopia's new power. He also judges that Ethiopia could not end its isolation, because Egypt controlled the routes and could put pressure on the patriarch.",
+   "uncertain": "He is believed to have written theological treatises, but the book names none. The 1450 mission probably came home with European craftsmen, and the patriarch was probably made to plead for the envoy's release: the book says 'probably' for both. The book's dates leave a gap from 1430 to 1434 between his brother Yishak and him.",
+   "mono": "Z",
+   "beyond": "",
+   "fr": {
+    "dates": "règne 1434–1468",
+    "place": "Éthiopie ; capitale à Debre-Birhan, dans le Choa",
+    "role": "Empereur d’Éthiopie",
+    "lead": "Empereur d’Éthiopie, aussi écrit Zara Yaqob, dont le livre tient le règne pour le sommet de l’Éthiopie de la fin du Moyen Âge.",
+    "recorded": "Apprenant que l’église copte de Mitmak, en Égypte, avait été démolie, il adressa une vive protestation au sultan Jakmak. Jakmak répondit par une lettre sarcastique, et Zera-Yakob retint quatre ans l’envoyé qui l’apporta. En retour, le sultan fit battre le patriarche d’Alexandrie et, en 1448, lui interdit de traiter avec l’Éthiopie sans permission. Aucun nouvel évêque égyptien n’atteignit l’Éthiopie avant 1480–1481. En 1450, Zera-Yakob envoya en Europe une mission qui visita au moins Rome et Naples. Il fonda une nouvelle capitale à Debre-Birhan, dans le Choa, avec un gouvernement très centralisé. Il repoussa les attaques de l’Adal, écrasa la révolte de son vassal musulman, le sultan du Hadya, et fit draguer un port à Girar, sur la mer Rouge. Il ordonna la suppression de toutes les croyances religieuses traditionnelles, mit fin aux graves querelles doctrinales de l’Église et persécuta les moines qui résistaient.",
+    "tradition": "Ses propres livres, les chroniques royales et les vies de saints racontent des tentatives pour le déposer, et l’exil de nombreux hauts dignitaires de l’Église et de la cour dans des lieux reculés.",
+    "view": "T. Tamrat, l’auteur du chapitre, voit dans son règne « le véritable aboutissement » de l’essor culturel, politique et militaire de l’Éthiopie de la fin du Moyen Âge. Il appelle l’empereur un véritable savant théologien. Il lit le ton de Zera-Yakob envers l’Égypte comme arrogant, à la différence du style humble du fondateur de la dynastie, et comme le signe de la nouvelle puissance de l’Éthiopie. Il juge aussi que l’Éthiopie ne pouvait sortir de son isolement, parce que l’Égypte contrôlait les routes et pouvait faire pression sur le patriarche.",
+    "uncertain": "On pense qu’il écrivit des traités de théologie, mais le livre n’en nomme aucun. La mission de 1450 revint probablement avec des artisans européens, et le patriarche fut probablement contraint de plaider pour la libération de l’envoyé : le livre dit « probablement » dans les deux cas. Les dates du livre laissent un vide de 1430 à 1434 entre son frère Yishak et lui."
+   }
+  },
+  {
+   "id": "ewuare",
+   "name": "Ewuare",
+   "dates": "15th century",
+   "place": "Benin (Edo), south-east of Ife",
+   "role": "Ruler (oba) of Benin",
+   "ch": [
+    14
+   ],
+   "lead": "The ruler whom Benin tradition credits with turning a small, limited monarchy into a large kingdom.",
+   "recorded": "Archaeology confirms the traditions that date the great wall of Ewuare and a major rebuilding of the palace to the 15th century. No written source from his own time is cited; Benin was the first coastal state the Portuguese visited, but the book does not say that they met him.",
+   "tradition": "Benin court tradition says he took the throne by ousting and killing a younger brother, and that much of the capital was destroyed in the struggle. He rebuilt it to a new plan, with a huge ditch and rampart, and named it Edo. He reorganised the palace and government, created a new order of 'town' chiefs and made his eldest son heir with the title edaiken. He introduced facial scarification for his subjects and an annual festival to renew the ruler's powers, and he is remembered in Benin as a great magician. Leading his armies himself, he conquered other Edo peoples, many Ibo west of the Niger and some eastern Yoruba, including, it is said, Akure and Owo. His grandson Iginua became ruler of the Itsekiri.",
+   "view": "A. F. C. Ryder, the chapter's author, finds the story of the brothers suspicious: it looks like an effort to keep the royal line legitimate. He leans instead towards a conquest of Benin by an outside power. No military reform is recorded, so he suggests Ewuare won by calling up all his subjects; such a war machine then needed constant raids, and warrior kings went on campaigning for over a century after him.",
+   "uncertain": "The book gives no dates for his reign, only the 15th century. Whether he was a legitimate heir, a usurper or a conqueror is unclear. Benin's lost-wax brass casting became important only in the 16th century, so no Benin brass can be tied to him.",
+   "mono": "E",
+   "beyond": "",
+   "fr": {
+    "dates": "XVe siècle",
+    "place": "Bénin (Edo), au sud-est d’Ife",
+    "role": "Souverain (oba) du Bénin",
+    "lead": "Le souverain auquel la tradition du Bénin attribue d’avoir fait d’une petite monarchie limitée un grand royaume.",
+    "recorded": "L’archéologie confirme les traditions qui datent du XVe siècle le grand mur d’Ewuare et une importante reconstruction du palais. Aucune source écrite de son temps n’est citée ; le Bénin fut le premier État côtier visité par les Portugais, mais le livre ne dit pas qu’ils le rencontrèrent.",
+    "tradition": "La tradition de la cour du Bénin dit qu’il prit le trône en chassant et en tuant un frère cadet, et qu’une grande partie de la capitale fut détruite dans la lutte. Il la rebâtit selon un plan nouveau, avec un immense fossé et un rempart, et la nomma Edo. Il réorganisa le palais et le gouvernement, créa un nouvel ordre de chefs « de la ville » et fit de son fils aîné l’héritier, avec le titre d’edaiken. Il introduisit des scarifications faciales pour ses sujets et une fête annuelle pour renouveler les pouvoirs du souverain, et on se souvient de lui au Bénin comme d’un grand magicien. Menant lui-même ses armées, il conquit d’autres peuples edo, beaucoup d’Ibo à l’ouest du Niger et quelques Yoruba de l’Est, dont, dit-on, Akure et Owo. Son petit-fils Iginua devint souverain des Itsekiri.",
+    "view": "A. F. C. Ryder, l’auteur du chapitre, trouve suspecte l’histoire des deux frères : elle ressemble à un effort pour garder légitime la lignée royale. Il penche plutôt pour une conquête du Bénin par une puissance extérieure. Aucune réforme militaire n’est rapportée ; il suggère donc qu’Ewuare l’emporta en mobilisant tous ses sujets ; une telle machine de guerre exigea ensuite des razzias constantes, et des rois guerriers continuèrent de faire campagne plus d’un siècle après lui.",
+    "uncertain": "Le livre ne donne pas de dates pour son règne, seulement le XVe siècle. On ne sait s’il fut un héritier légitime, un usurpateur ou un conquérant. La fonte du laiton à la cire perdue ne prit de l’importance au Bénin qu’au XVIe siècle : aucun laiton du Bénin ne peut lui être rattaché."
+   }
+  },
+  {
+   "id": "bakwa-turunku",
+   "name": "Bakwa Turunku",
+   "dates": "end of the 15th century",
+   "place": "Turunku and Kufena, on the plain of Zazzau (Zaria)",
+   "role": "Ruler of Turunku, who joined it with Kufena",
+   "ch": [
+    11
+   ],
+   "lead": "A ruler of Turunku whose takeover of Kufena, in the account the book prefers, brought the kingdom of Zazzau into being.",
+   "recorded": "",
+   "tradition": "Tradition makes Amina, the warrior princess, a daughter of Bakwa. Zaria, the later capital of Zazzau, is said to be named after another of Bakwa's daughters.",
+   "view": "In Abdullahi Smith's reconstruction, which the book prefers, several towns arose on the Zazzau plain not long before the 15th century. Two of them, Turunku and Kufena, came to rule the others and stayed independent of each other until the end of the 15th century, when Bakwa, a Turunku ruler, also seized power at Kufena. With that merger, the kingdom of Zazzau really came into being. Murray Last proposed a very different history, with Hausa rule in Zazzau only from 1641; the book calls it bold and conjectural.",
+   "uncertain": "The book names this ruler only as Bakwa, a Turunku ruler, and gives no title, no reign dates and no indication of whether Bakwa was a man or a woman. The same chapter places Muhammad Rabo, by tradition Zaria's first Muslim ruler, in the late 15th century, without reconciling him with Bakwa.",
+   "mono": "B",
+   "beyond": "",
+   "fr": {
+    "dates": "fin du XVe siècle",
+    "place": "Turunku et Kufena, dans la plaine du Zazzau (Zaria)",
+    "role": "Souverain de Turunku, qui l’unit à Kufena",
+    "lead": "Un souverain de Turunku dont la prise de Kufena, dans la version que préfère le livre, fit naître le royaume de Zazzau.",
+    "tradition": "La tradition fait d’Amina, la princesse guerrière, une fille de Bakwa. Zaria, plus tard capitale du Zazzau, porterait le nom d’une autre fille de Bakwa.",
+    "view": "Dans la reconstitution d’Abdullahi Smith, que préfère le livre, plusieurs villes apparurent dans la plaine du Zazzau peu avant le XVe siècle. Deux d’entre elles, Turunku et Kufena, en vinrent à dominer les autres et restèrent indépendantes l’une de l’autre jusqu’à la fin du XVe siècle, quand Bakwa, un souverain de Turunku, prit aussi le pouvoir à Kufena. Avec cette union, le royaume de Zazzau naquit vraiment. Murray Last a proposé une histoire très différente, avec un pouvoir haoussa au Zazzau seulement à partir de 1641 ; le livre la dit audacieuse et conjecturale.",
+    "uncertain": "Le livre ne nomme ce souverain que Bakwa, un souverain de Turunku, et ne donne ni titre, ni dates de règne, ni aucune indication sur le fait que Bakwa était un homme ou une femme. Le même chapitre place Muhammad Rabo, selon la tradition premier souverain musulman de Zaria, à la fin du XVe siècle, sans le concilier avec Bakwa."
+   }
+  },
+  {
+   "id": "askiya-muhammad",
+   "name": "Askiya Muhammad",
+   "dates": "r. 1492/3–1528/9 (the chapters differ by a year)",
+   "place": "Gao and the Songhay empire, on the Niger",
+   "role": "Ruler (askiya) of Songhay, founder of the Askiya dynasty",
+   "ch": [
+    7,
+    8,
+    9,
+    11,
+    15
+   ],
+   "lead": "The Songhay ruler who took power at the head of a Muslim faction and carried the empire to its furthest limits.",
+   "recorded": "After the death of Sunni 'Ali in 1492, Muhammad, the ruler of Hombori, and his brother 'Umar Komdiagho led a Muslim faction against Sunni Baare, who refused to convert. They defeated him at Anfao near Gao, and Muhammad took the title askiya. In 1496–7 he went on pilgrimage with 800 horsemen, many scholars and nearly 300,000 dinars. In Cairo the scholar al-Suyuti advised him on government; in Mecca the sharif made him caliph of the Sudan. He appointed judges (kadis) in the Muslim towns, introduced accurate measures with market inspectors, set up farming settlements of enslaved war captives and eased taxes on produce. In 1528, when he was old and blind, his sons, led by Musa, overthrew him.",
+   "tradition": "He is said to have dug a canal between Kabara and Timbuktu; oral tradition in Timbuktu still points out its course.",
+   "view": "S. M. Cissoko, the chapter's author, calls him illiterate but a fervent Muslim, balanced, moderate and far-sighted, and 'an enlightened sovereign' who allied religion and the state. He sees Muhammad's victory as that of Islam and the towns over the traditional Songhay culture for which Sunni 'Ali stood. He also notes that the picture of the cruel Sunni 'Ali comes from Timbuktu scholars writing two centuries later, and that modern historians have rehabilitated him.",
+   "uncertain": "His clan is uncertain: Ture was then a religious title, and he probably belonged to the Sylla clan. One chapter says he took Agades and the Hausa towns of Katsina and Kano; another argues this rests only on Leo Africanus and most likely never happened. Two chapters differ on who killed the Fulani leader Tengella, and when.",
+   "mono": "A",
+   "beyond": "",
+   "fr": {
+    "dates": "règne 1492/1493–1528/1529 (les chapitres diffèrent d’un an)",
+    "place": "Gao et l’empire songhay, sur le Niger",
+    "role": "Souverain (askiya) du Songhay, fondateur de la dynastie des Askiya",
+    "lead": "Le souverain songhay qui prit le pouvoir à la tête d’un parti musulman et porta l’empire à ses plus lointaines limites.",
+    "recorded": "Après la mort de Sunni ’Ali en 1492, Muhammad, le gouverneur de Hombori, et son frère ’Umar Komdiagho menèrent un parti musulman contre Sunni Baare, qui refusait de se convertir. Ils le vainquirent à Anfao, près de Gao, et Muhammad prit le titre d’askiya. En 1496–1497, il fit le pèlerinage avec 800 cavaliers, de nombreux savants et près de 300 000 dinars. Au Caire, le savant al-Suyuti le conseilla sur le gouvernement ; à La Mecque, le chérif fit de lui le calife du Soudan. Il nomma des juges (cadis) dans les villes musulmanes, introduisit des mesures exactes avec des inspecteurs des marchés, établit des villages agricoles de captifs de guerre réduits en esclavage et allégea les impôts sur les récoltes. En 1528, alors qu’il était vieux et aveugle, ses fils, menés par Musa, le renversèrent.",
+    "tradition": "Il aurait fait creuser un canal entre Kabara et Tombouctou ; la tradition orale de Tombouctou en montre encore le tracé.",
+    "view": "S. M. Cissoko, l’auteur du chapitre, le dit illettré mais musulman fervent, équilibré, modéré et prévoyant, et « un souverain éclairé » qui allia la religion et l’État. Il voit dans la victoire de Muhammad celle de l’islam et des villes sur la culture songhay traditionnelle que représentait Sunni ’Ali. Il note aussi que l’image d’un Sunni ’Ali cruel vient de savants de Tombouctou écrivant deux siècles plus tard, et que les historiens modernes l’ont réhabilité.",
+    "uncertain": "Son clan est incertain : Ture était alors un titre religieux, et il appartenait probablement au clan Sylla. Un chapitre dit qu’il prit Agadès et les villes haoussa de Katsina et de Kano ; un autre soutient que cela ne repose que sur Léon l’Africain et n’eut très probablement jamais lieu. Deux chapitres divergent sur qui tua le chef peul Tengella, et quand."
+   }
+  },
+  {
+   "id": "amina",
+   "name": "Amina of Zazzau",
+   "dates": "15th or 16th century (disputed)",
+   "place": "Zazzau (Zaria), in the south of Hausaland",
+   "role": "Princess (gimbiya) of Zazzau",
+   "ch": [
+    11
+   ],
+   "lead": "A princess of Zazzau, remembered in legend as a great warrior; the book says she was never a queen.",
+   "recorded": "The Kano Chronicle says the ruler of Nupe sent her forty eunuchs and 10,000 kola nuts, and that she was the first in Hausaland to own them. It adds that in her time all the products of the west came into Hausaland. It makes her a contemporary of Dauda of Kano (1421–38). The Kano Chronicle is a late text, composed about 1890 from earlier records.",
+   "tradition": "Historical tradition makes her a daughter of Bakwa of Turunku and says she led the Zazzau army in some campaigns and fortified Zaria and Kufena with wide walls. Her sister, Princess Zaria, gave her name to the capital. Legend makes her a great warrior who campaigned as far as Nupeland and Kwararafa.",
+   "view": "The book states that nothing in the literature or in the oral traditions outside the palace shows that she was ever a monarch. Her name is on no list of Zazzau kings: she lived and died a princess, a very influential one, but never a queen. Some historians accept the Kano Chronicle's 15th-century date; others place her after 1576; the chapter's editors follow Abdullahi Smith in placing her at the beginning of the 16th century.",
+   "uncertain": "Her dates vary by about 150 years between sources. Whether the campaigns, the walls and the gifts are history or legend is not settled. The book does not report what the palace traditions say about her.",
+   "mono": "A",
+   "beyond": "She is widely called 'Queen Amina' in popular histories; this museum follows the book in calling her a princess.",
+   "fr": {
+    "name": "Amina du Zazzau",
+    "dates": "XVe ou XVIe siècle (discuté)",
+    "place": "Zazzau (Zaria), au sud du pays haoussa",
+    "role": "Princesse (gimbiya) du Zazzau",
+    "lead": "Une princesse du Zazzau, dont la légende garde le souvenir d’une grande guerrière ; le livre dit qu’elle ne fut jamais reine.",
+    "recorded": "La Chronique de Kano dit que le souverain du Nupe lui envoya quarante eunuques et 10 000 noix de kola, et qu’elle fut la première en pays haoussa à en posséder. Elle ajoute qu’en son temps tous les produits de l’ouest entrèrent en pays haoussa. Elle fait d’elle une contemporaine de Dauda de Kano (1421–1438). La Chronique de Kano est un texte tardif, composé vers 1890 à partir de documents antérieurs.",
+    "tradition": "La tradition historique fait d’elle une fille de Bakwa de Turunku et dit qu’elle mena l’armée du Zazzau dans certaines campagnes et fortifia Zaria et Kufena de larges murs. Sa sœur, la princesse Zaria, donna son nom à la capitale. La légende fait d’elle une grande guerrière qui mena campagne jusqu’au pays nupe et au Kwararafa.",
+    "view": "Le livre affirme que rien dans la littérature ni dans les traditions orales extérieures au palais ne montre qu’elle fut jamais souveraine. Son nom ne figure sur aucune liste des rois du Zazzau : elle vécut et mourut princesse, très influente, mais jamais reine. Certains historiens acceptent la date du XVe siècle donnée par la Chronique de Kano ; d’autres la placent après 1576 ; les directeurs du chapitre suivent Abdullahi Smith et la placent au début du XVIe siècle.",
+    "uncertain": "Ses dates varient d’environ 150 ans selon les sources. On ne sait si les campagnes, les murs et les présents relèvent de l’histoire ou de la légende. Le livre ne rapporte pas ce que disent d’elle les traditions du palais.",
+    "beyond": "Les histoires populaires l’appellent souvent « reine Amina » ; ce musée suit le livre et l’appelle princesse."
+   }
+  }
+ ],
+ "rules_fr": [
+  "Portraits écrits seulement : aucun visage ni aucune ressemblance n’est généré ou présenté comme un portrait.",
+  "Les affirmations reposent sur l’Histoire générale de l’Afrique de l’UNESCO, vol. IV, L’Afrique du XIIe au XVIe siècle (éd. complète, D. T. Niane, 1984), avec renvoi aux chapitres. Ce qui vient d’autres sources est signalé « Au-delà du livre ».",
+  "Ce que rapportent les sources, ce dont se souvient la tradition, ce qu’interprètent les historiens et ce qui reste incertain sont séparés et signalés.",
+  "Aucune parole, pensée ou citation inventée.",
+  "Les dates, noms et identités incertains sont dits incertains.",
+  "Quand le livre écrit un nom autrement, sa graphie est donnée.",
+  "Les portraits suivent l’ordre dans lequel les figures furent actives. Quand le livre ne donne pas de dates, la place dans l’ordre est approximative."
+ ]
+}

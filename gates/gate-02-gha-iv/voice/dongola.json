@@ -1,0 +1,26 @@
+{
+ "en": {
+  "dongola--intro": 29.3,
+  "dongola--aydhab": 26.97,
+  "dongola--oath": 32.01,
+  "dongola--mosque": 32.69,
+  "dongola--kanz": 17.63,
+  "dongola--graffito": 21.96,
+  "dongola--inside": 23.62,
+  "dongola--end": 23.3,
+  "dongola--ibrim": 27.63,
+  "dongola--alvares": 31.11
+ },
+ "fr": {
+  "dongola--intro": 28.73,
+  "dongola--aydhab": 26.14,
+  "dongola--oath": 27.85,
+  "dongola--mosque": 27.03,
+  "dongola--kanz": 18.37,
+  "dongola--graffito": 19.38,
+  "dongola--inside": 22.15,
+  "dongola--end": 22.66,
+  "dongola--ibrim": 26.12,
+  "dongola--alvares": 27.59
+ }
+}

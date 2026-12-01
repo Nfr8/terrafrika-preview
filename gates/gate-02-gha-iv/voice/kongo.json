@@ -1,0 +1,26 @@
+{
+ "en": {
+  "kongo--intro": 35.79,
+  "kongo--arguin": 31.22,
+  "kongo--senegambia": 23.49,
+  "kongo--mouth": 27.85,
+  "kongo--rapids": 18.93,
+  "kongo--kingdom": 28.44,
+  "kongo--money": 24.77,
+  "kongo--baptism": 24.5,
+  "kongo--turn": 26.67,
+  "kongo--howmany": 26.16
+ },
+ "fr": {
+  "kongo--intro": 34.91,
+  "kongo--arguin": 27.95,
+  "kongo--senegambia": 22.73,
+  "kongo--mouth": 25.65,
+  "kongo--rapids": 20.27,
+  "kongo--kingdom": 24.75,
+  "kongo--money": 24.2,
+  "kongo--baptism": 23.02,
+  "kongo--turn": 24.01,
+  "kongo--howmany": 24.2
+ }
+}

@@ -1,0 +1,1302 @@
+{
+ "title": {
+  "en": "Kingdoms, cities and routes",
+  "fr": "Royaumes, cités et routes"
+ },
+ "subtitle": {
+  "en": "Africa and its neighbours, 1100–1600",
+  "fr": "L’Afrique et ses voisins, 1100–1600"
+ },
+ "note": {
+  "en": "Names as spelled in the UNESCO volume, without diacritics. Positions and extents are approximate: the borders of this period are not known precisely, so regions are named, not outlined. Region names sit where they can be read, not on an exact point. The dates under each name are the book's; states rose and fell over these five centuries, so not every name on the map existed at the same time. Routes follow the book's maps: trans-Saharan routes of the 14th century, the spice routes of the Nile and Red Sea, the East African coast, and the Portuguese voyages of 1434–1498.",
+  "fr": "Noms tels qu’écrits dans le volume de l’UNESCO, sans signes diacritiques. Positions et étendues sont approximatives : les frontières de cette période ne sont pas connues avec précision ; les régions sont donc nommées, non tracées. Les noms de régions sont placés là où on peut les lire, non sur un point exact. Les dates sous chaque nom sont celles du livre ; des États naquirent et disparurent au cours de ces cinq siècles, et tous les noms de la carte n’existèrent pas en même temps. Les routes suivent les cartes du livre : routes transsahariennes du XIVe siècle, routes des épices du Nil et de la mer Rouge, côte d’Afrique orientale, et voyages portugais de 1434–1498."
+ },
+ "credit": "Map: Terrafrica, on Natural Earth relief and land (public domain) and NASA Earth Observatory Blue Marble colour. Rivers and routes simplified; routes after figs 6.11, 15.1, 18.1 and 26.5 of the UNESCO volume.",
+ "regions": [
+  {
+   "name": "Sahara",
+   "ll": [
+    9.0,
+    24.0
+   ],
+   "size": 3,
+   "sub": {
+    "en": "golden age of the caravans, 1100–1500",
+    "fr": "âge d’or des caravanes, 1100–1500"
+   }
+  },
+  {
+   "name": "Portugal",
+   "ll": [
+    -14.2,
+    36.0
+   ],
+   "size": 0.9,
+   "sub": {
+    "en": "takes Ceuta in 1415",
+    "fr": "prend Ceuta en 1415"
+   }
+  },
+  {
+   "name": "Granada",
+   "ll": [
+    -2.6,
+    38.0
+   ],
+   "size": 1.0,
+   "sub": {
+    "en": "Nasrid amirate, 1232–1492",
+    "fr": "émirat nasride, 1232–1492"
+   },
+   "fr": "Grenade"
+  },
+  {
+   "name": "Maghrib",
+   "fr": "Maghreb",
+   "ll": [
+    -3.2,
+    31.0
+   ],
+   "size": 1.5,
+   "sub": {
+    "en": "Almohads 1147–1269, then Marinids and Zayyanids",
+    "fr": "Almohades 1147–1269, puis Mérinides et Zayyanides"
+   }
+  },
+  {
+   "name": "Ifrikiya",
+   "ll": [
+    13.6,
+    33.4
+   ],
+   "size": 1.2,
+   "sub": {
+    "en": "Hafsids of Tunis, 1228–1574",
+    "fr": "Hafsides de Tunis, 1228–1574"
+   }
+  },
+  {
+   "name": "Egypt",
+   "fr": "Égypte",
+   "ll": [
+    27.6,
+    26.0
+   ],
+   "size": 1.6,
+   "sub": {
+    "en": "Ayyubids from 1171 · Mamluks 1250–1517",
+    "fr": "Ayyubides dès 1171 · Mamelouks 1250–1517"
+   }
+  },
+  {
+   "name": "Arabia",
+   "fr": "Arabie",
+   "ll": [
+    45.0,
+    24.0
+   ],
+   "size": 1.5
+  },
+  {
+   "name": "Nubia",
+   "fr": "Nubie",
+   "ll": [
+    31.6,
+    19.2
+   ],
+   "size": 1.3,
+   "sub": {
+    "en": "Mukurra and Alwa · Funj sultanate 1504",
+    "fr": "Mukurra et Alwa · sultanat funj 1504"
+   }
+  },
+  {
+   "name": "Ethiopia",
+   "fr": "Éthiopie",
+   "ll": [
+    37.4,
+    12.6
+   ],
+   "size": 1.4,
+   "sub": {
+    "en": "Solomonid kings from 1270",
+    "fr": "rois salomonides dès 1270"
+   }
+  },
+  {
+   "name": "Adal",
+   "ll": [
+    46.6,
+    7.6
+   ],
+   "size": 1.0,
+   "sub": {
+    "en": "Muslim state at Harar, from the late 14th c.",
+    "fr": "État musulman à Harar, dès la fin du XIVe s."
+   }
+  },
+  {
+   "name": "Takrur",
+   "fr": "Tekrour",
+   "ll": [
+    -13.6,
+    19.2
+   ],
+   "size": 1.0,
+   "sub": {
+    "en": "height late 11th–mid-12th c.",
+    "fr": "apogée fin XIe–milieu XIIe s."
+   }
+  },
+  {
+   "name": "Mali",
+   "ll": [
+    -9.6,
+    14.8
+   ],
+   "size": 1.6,
+   "sub": {
+    "en": "from 1235 · height in the 14th c.",
+    "fr": "dès 1235 · apogée au XIVe s."
+   }
+  },
+  {
+   "name": "Songhay",
+   "fr": "Songhaï",
+   "ll": [
+    0.6,
+    20.0
+   ],
+   "size": 1.3,
+   "sub": {
+    "en": "capital Gao · askiyas 1492–1592",
+    "fr": "capitale Gao · askiya 1492–1592"
+   }
+  },
+  {
+   "name": "Mossi",
+   "ll": [
+    -0.6,
+    11.4
+   ],
+   "size": 1.0,
+   "sub": {
+    "en": "took Timbuktu c. 1337, Walata 1480",
+    "fr": "prennent Tombouctou v. 1337, Walata 1480"
+   }
+  },
+  {
+   "name": "Hausaland",
+   "fr": "Pays haoussa",
+   "ll": [
+    7.6,
+    14.0
+   ],
+   "size": 0.9,
+   "sub": {
+    "en": "Kano, Katsina, Zazzau",
+    "fr": "Kano, Katsina, Zazzau"
+   }
+  },
+  {
+   "name": "Kanem",
+   "ll": [
+    17.8,
+    17.4
+   ],
+   "size": 1.3,
+   "sub": {
+    "en": "Sefuwa kings from the late 11th c.",
+    "fr": "rois sefuwa dès la fin du XIe s."
+   }
+  },
+  {
+   "name": "Bornu",
+   "ll": [
+    16.6,
+    10.4
+   ],
+   "size": 1.0,
+   "sub": {
+    "en": "Sefuwa centre from the late 14th c.",
+    "fr": "centre des Sefuwa dès la fin du XIVe s."
+   }
+  },
+  {
+   "name": "Ife",
+   "ll": [
+    0.6,
+    8.1
+   ],
+   "size": 0.8,
+   "sub": {
+    "en": "first Yoruba state, by tradition",
+    "fr": "premier État yoruba, selon la tradition"
+   }
+  },
+  {
+   "name": "Benin",
+   "fr": "Bénin",
+   "ll": [
+    9.4,
+    4.4
+   ],
+   "size": 1.0,
+   "sub": {
+    "en": "a kingdom perhaps by the 12th c.",
+    "fr": "un royaume peut-être dès le XIIe s."
+   }
+  },
+  {
+   "name": "Kitara",
+   "ll": [
+    29.2,
+    3.2
+   ],
+   "size": 1.0,
+   "sub": {
+    "en": "Bachwezi of tradition · Bigo 1350–1500",
+    "fr": "Bachwezi de la tradition · Bigo 1350–1500"
+   }
+  },
+  {
+   "name": "East African coast",
+   "fr": "Côte d’Afrique orientale",
+   "ll": [
+    47.2,
+    -3.4
+   ],
+   "size": 0.9,
+   "sub": {
+    "en": "Swahili civilization forms, 12th–15th c.",
+    "fr": "la civilisation swahili se forme, XIIe–XVe s."
+   }
+  },
+  {
+   "name": "Kilwa",
+   "ll": [
+    46.2,
+    -10.2
+   ],
+   "size": 1.1,
+   "sub": {
+    "en": "coins from the late 12th c. · peak 14th c.",
+    "fr": "monnaies dès la fin du XIIe s. · apogée au XIVe s."
+   }
+  },
+  {
+   "name": "Kongo",
+   "ll": [
+    15.2,
+    -9.0
+   ],
+   "size": 1.3,
+   "sub": {
+    "en": "founded 13th–14th c. (probably)",
+    "fr": "fondé aux XIIIe–XIVe s. (probablement)"
+   }
+  },
+  {
+   "name": "Luba",
+   "ll": [
+    26.4,
+    -9.6
+   ],
+   "size": 1.0,
+   "sub": {
+    "en": "a kingdom before 1500",
+    "fr": "un royaume avant 1500"
+   }
+  },
+  {
+   "name": "Mwene Mutapa",
+   "ll": [
+    32.4,
+    -14.4
+   ],
+   "size": 0.9,
+   "sub": {
+    "en": "from the late 15th c.",
+    "fr": "dès la fin du XVe s."
+   }
+  },
+  {
+   "name": "Great Zimbabwe",
+   "ll": [
+    26.2,
+    -19.4
+   ],
+   "size": 1.0,
+   "sub": {
+    "en": "a state by 1300 · abandoned late 15th c.",
+    "fr": "un État vers 1300 · abandonné fin XVe s."
+   },
+   "fr": "Grand Zimbabwe"
+  },
+  {
+   "name": "Mapungubwe",
+   "ll": [
+    24.6,
+    -23.8
+   ],
+   "size": 0.8,
+   "sub": {
+    "en": "hilltop rulers (book: 15th c.)",
+    "fr": "souverains de la colline (livre : XVe s.)"
+   }
+  },
+  {
+   "name": "Madagascar",
+   "ll": [
+    46.8,
+    -21.5
+   ],
+   "size": 1.1,
+   "sub": {
+    "en": "last arrivals from Asia, 13th–15th c.",
+    "fr": "dernières arrivées d’Asie, XIIIe–XVe s."
+   }
+  }
+ ],
+ "seas": [
+  {
+   "name": "Mediterranean Sea",
+   "fr": "Mer Méditerranée",
+   "ll": [
+    19.5,
+    35.2
+   ]
+  },
+  {
+   "name": "Atlantic Ocean",
+   "fr": "Océan Atlantique",
+   "ll": [
+    -13.5,
+    1.0
+   ]
+  },
+  {
+   "name": "Indian Ocean",
+   "fr": "Océan Indien",
+   "ll": [
+    53.0,
+    -8.0
+   ]
+  },
+  {
+   "name": "Red Sea",
+   "fr": "Mer Rouge",
+   "ll": [
+    38.0,
+    20.6
+   ],
+   "rot": 58
+  }
+ ],
+ "rivers": [
+  {
+   "name": "Nile",
+   "pts": [
+    [
+     31.2,
+     31.4
+    ],
+    [
+     31.2,
+     30.0
+    ],
+    [
+     31.0,
+     27.5
+    ],
+    [
+     32.9,
+     24.1
+    ],
+    [
+     31.35,
+     21.8
+    ],
+    [
+     30.5,
+     19.2
+    ],
+    [
+     32.2,
+     18.5
+    ],
+    [
+     33.33,
+     19.5
+    ],
+    [
+     33.98,
+     17.7
+    ],
+    [
+     32.53,
+     15.6
+    ],
+    [
+     32.66,
+     13.2
+    ],
+    [
+     31.65,
+     9.5
+    ],
+    [
+     30.7,
+     6.5
+    ],
+    [
+     31.6,
+     4.85
+    ],
+    [
+     32.3,
+     2.0
+    ],
+    [
+     33.1,
+     0.4
+    ]
+   ]
+  },
+  {
+   "name": "Blue Nile",
+   "pts": [
+    [
+     32.53,
+     15.6
+    ],
+    [
+     33.63,
+     13.55
+    ],
+    [
+     34.6,
+     11.2
+    ],
+    [
+     35.5,
+     10.5
+    ],
+    [
+     37.3,
+     12.0
+    ]
+   ]
+  },
+  {
+   "name": "Niger",
+   "pts": [
+    [
+     -10.7,
+     9.1
+    ],
+    [
+     -9.2,
+     11.6
+    ],
+    [
+     -8.0,
+     12.65
+    ],
+    [
+     -6.27,
+     13.43
+    ],
+    [
+     -4.2,
+     14.5
+    ],
+    [
+     -3.0,
+     16.6
+    ],
+    [
+     -1.0,
+     16.9
+    ],
+    [
+     0.05,
+     16.27
+    ],
+    [
+     1.5,
+     14.6
+    ],
+    [
+     2.1,
+     13.5
+    ],
+    [
+     3.5,
+     11.8
+    ],
+    [
+     4.6,
+     9.6
+    ],
+    [
+     6.74,
+     7.8
+    ],
+    [
+     6.2,
+     5.3
+    ],
+    [
+     6.0,
+     4.4
+    ]
+   ]
+  },
+  {
+   "name": "Benue",
+   "pts": [
+    [
+     6.74,
+     7.8
+    ],
+    [
+     9.5,
+     8.4
+    ],
+    [
+     12.4,
+     9.3
+    ]
+   ]
+  },
+  {
+   "name": "Senegal",
+   "pts": [
+    [
+     -10.8,
+     13.6
+    ],
+    [
+     -11.44,
+     14.45
+    ],
+    [
+     -12.46,
+     14.9
+    ],
+    [
+     -13.5,
+     15.8
+    ],
+    [
+     -14.96,
+     16.65
+    ],
+    [
+     -16.5,
+     16.0
+    ]
+   ]
+  },
+  {
+   "name": "Congo",
+   "pts": [
+    [
+     26.4,
+     -8.6
+    ],
+    [
+     25.9,
+     -2.95
+    ],
+    [
+     25.2,
+     0.5
+    ],
+    [
+     22.0,
+     1.5
+    ],
+    [
+     18.26,
+     0.05
+    ],
+    [
+     16.6,
+     -2.5
+    ],
+    [
+     15.3,
+     -4.3
+    ],
+    [
+     12.3,
+     -6.0
+    ]
+   ]
+  },
+  {
+   "name": "Zambezi",
+   "pts": [
+    [
+     24.0,
+     -11.4
+    ],
+    [
+     23.1,
+     -15.3
+    ],
+    [
+     25.85,
+     -17.92
+    ],
+    [
+     28.8,
+     -16.5
+    ],
+    [
+     30.5,
+     -15.6
+    ],
+    [
+     33.6,
+     -16.15
+    ],
+    [
+     35.4,
+     -17.6
+    ],
+    [
+     36.3,
+     -18.8
+    ]
+   ]
+  },
+  {
+   "name": "Limpopo",
+   "pts": [
+    [
+     26.5,
+     -24.6
+    ],
+    [
+     28.0,
+     -23.0
+    ],
+    [
+     29.4,
+     -22.2
+    ],
+    [
+     31.3,
+     -22.4
+    ],
+    [
+     32.6,
+     -24.0
+    ],
+    [
+     33.6,
+     -25.2
+    ]
+   ]
+  }
+ ],
+ "lakes": [
+  {
+   "ll": [
+    14.4,
+    13.1
+   ],
+   "rx": 1.0,
+   "ry": 0.7
+  },
+  {
+   "ll": [
+    33.0,
+    -1.0
+   ],
+   "rx": 1.3,
+   "ry": 1.2
+  },
+  {
+   "ll": [
+    29.6,
+    -6.4
+   ],
+   "rx": 0.35,
+   "ry": 2.6,
+   "rot": -18
+  },
+  {
+   "ll": [
+    34.6,
+    -12.0
+   ],
+   "rx": 0.3,
+   "ry": 2.3,
+   "rot": 8
+  }
+ ],
+ "routes": [
+  [
+   [
+    -1.32,
+    34.88
+   ],
+   [
+    -4.3,
+    31.3
+   ],
+   [
+    -4.98,
+    23.6
+   ],
+   [
+    -7.03,
+    17.3
+   ],
+   [
+    -8.38,
+    11.37
+   ]
+  ],
+  [
+   [
+    -8.0,
+    31.63
+   ],
+   [
+    -11.62,
+    20.93
+   ],
+   [
+    -14.6,
+    16.5
+   ]
+  ],
+  [
+   [
+    10.1,
+    35.7
+   ],
+   [
+    5.33,
+    31.95
+   ],
+   [
+    -0.3,
+    27.9
+   ],
+   [
+    -3.0,
+    16.77
+   ]
+  ],
+  [
+   [
+    10.17,
+    36.8
+   ],
+   [
+    9.5,
+    30.13
+   ],
+   [
+    1.13,
+    18.77
+   ]
+  ],
+  [
+   [
+    0.05,
+    16.27
+   ],
+   [
+    1.13,
+    18.77
+   ],
+   [
+    10.17,
+    24.96
+   ],
+   [
+    15.12,
+    26.17
+   ],
+   [
+    21.29,
+    29.1
+   ],
+   [
+    31.24,
+    30.04
+   ]
+  ],
+  [
+   [
+    13.19,
+    32.89
+   ],
+   [
+    15.12,
+    26.17
+   ],
+   [
+    12.92,
+    18.69
+   ],
+   [
+    15.4,
+    14.3
+   ]
+  ],
+  [
+   [
+    0.05,
+    16.27
+   ],
+   [
+    8.52,
+    12.0
+   ],
+   [
+    13.6,
+    12.4
+   ],
+   [
+    25.0,
+    13.6
+   ],
+   [
+    29.3,
+    21.4
+   ],
+   [
+    30.55,
+    25.44
+   ],
+   [
+    31.18,
+    27.18
+   ]
+  ],
+  [
+   [
+    -2.47,
+    8.2
+   ],
+   [
+    8.52,
+    12.0
+   ]
+  ],
+  [
+   [
+    4.56,
+    7.47
+   ],
+   [
+    8.52,
+    12.0
+   ]
+  ],
+  [
+   [
+    31.24,
+    30.04
+   ],
+   [
+    32.55,
+    29.97
+   ],
+   [
+    35.0,
+    29.53
+   ],
+   [
+    39.61,
+    24.47
+   ],
+   [
+    39.83,
+    21.42
+   ]
+  ],
+  [
+   [
+    45.03,
+    12.75
+   ],
+   [
+    43.4,
+    12.7
+   ],
+   [
+    41.0,
+    15.4
+   ],
+   [
+    38.2,
+    18.9
+   ],
+   [
+    36.49,
+    22.33
+   ],
+   [
+    32.76,
+    25.9
+   ],
+   [
+    31.0,
+    27.5
+   ],
+   [
+    31.24,
+    30.04
+   ],
+   [
+    29.92,
+    31.2
+   ]
+  ],
+  [
+   [
+    43.4,
+    12.7
+   ],
+   [
+    41.4,
+    16.6
+   ],
+   [
+    39.17,
+    21.49
+   ],
+   [
+    37.0,
+    25.0
+   ],
+   [
+    34.6,
+    27.4
+   ],
+   [
+    33.62,
+    28.24
+   ],
+   [
+    32.55,
+    29.97
+   ],
+   [
+    31.24,
+    30.04
+   ]
+  ],
+  [
+   [
+    45.03,
+    12.75
+   ],
+   [
+    43.5,
+    11.5
+   ],
+   [
+    47.5,
+    11.9
+   ],
+   [
+    51.4,
+    11.9
+   ],
+   [
+    49.8,
+    7.2
+   ],
+   [
+    45.5,
+    1.9
+   ],
+   [
+    44.2,
+    1.0
+   ],
+   [
+    41.6,
+    -2.1
+   ],
+   [
+    40.3,
+    -3.2
+   ],
+   [
+    39.8,
+    -4.1
+   ],
+   [
+    39.6,
+    -6.2
+   ],
+   [
+    39.65,
+    -8.9
+   ],
+   [
+    40.2,
+    -10.6
+   ],
+   [
+    41.0,
+    -14.6
+   ],
+   [
+    37.6,
+    -18.2
+   ],
+   [
+    35.0,
+    -20.2
+   ]
+  ],
+  [
+   [
+    -9.14,
+    38.72
+   ],
+   [
+    -8.9,
+    37.0
+   ],
+   [
+    -10.6,
+    33.0
+   ],
+   [
+    -15.6,
+    26.1
+   ],
+   [
+    -17.4,
+    20.6
+   ],
+   [
+    -18.0,
+    14.7
+   ],
+   [
+    -15.0,
+    9.8
+   ],
+   [
+    -12.0,
+    6.4
+   ],
+   [
+    -7.6,
+    4.1
+   ],
+   [
+    -1.35,
+    4.6
+   ],
+   [
+    3.8,
+    5.4
+   ],
+   [
+    6.6,
+    0.3
+   ],
+   [
+    11.8,
+    -6.0
+   ],
+   [
+    11.4,
+    -15.0
+   ],
+   [
+    14.0,
+    -24.0
+   ],
+   [
+    16.2,
+    -30.5
+   ],
+   [
+    18.3,
+    -35.0
+   ],
+   [
+    22.1,
+    -34.7
+   ],
+   [
+    27.2,
+    -34.2
+   ],
+   [
+    32.4,
+    -29.4
+   ],
+   [
+    36.0,
+    -24.6
+   ],
+   [
+    41.4,
+    -15.0
+   ],
+   [
+    41.6,
+    -10.0
+   ],
+   [
+    40.6,
+    -4.1
+   ]
+  ]
+ ],
+ "people": [
+  {
+   "id": "sundiata",
+   "ll": [
+    -8.38,
+    11.37
+   ],
+   "place": "Niani",
+   "off": [
+    0,
+    28
+   ],
+   "placeFr": "Niani"
+  },
+  {
+   "id": "mansa-musa",
+   "ll": [
+    -3.0,
+    16.77
+   ],
+   "place": "Timbuktu, where his architect built a great mosque",
+   "off": [
+    -12,
+    -26
+   ],
+   "placeFr": "Tombouctou, où son architecte bâtit une grande mosquée"
+  },
+  {
+   "id": "askiya-muhammad",
+   "ll": [
+    0.05,
+    16.27
+   ],
+   "place": "Gao, capital of Songhay",
+   "off": [
+    28,
+    -18
+   ],
+   "placeFr": "Gao, capitale du Songhay"
+  },
+  {
+   "id": "zera-yakob",
+   "ll": [
+    39.53,
+    9.68
+   ],
+   "place": "Debre-Birhan, his new capital",
+   "off": [
+    0,
+    26
+   ],
+   "placeFr": "Debre-Birhan, sa nouvelle capitale"
+  },
+  {
+   "id": "ewuare",
+   "ll": [
+    5.62,
+    6.34
+   ],
+   "place": "Edo (Benin)",
+   "off": [
+    -28,
+    22
+   ],
+   "placeFr": "Edo (Bénin)"
+  },
+  {
+   "id": "ibn-khaldun",
+   "ll": [
+    10.17,
+    36.8
+   ],
+   "place": "Tunis, where he was born",
+   "placeFr": "Tunis, où il naquit"
+  },
+  {
+   "id": "ibn-battuta",
+   "ll": [
+    39.51,
+    -8.96
+   ],
+   "place": "Kilwa, which he visited in 1331",
+   "off": [
+    -30,
+    8
+   ],
+   "placeFr": "Kilwa, qu’il visita en 1331"
+  },
+  {
+   "id": "amina",
+   "ll": [
+    7.7,
+    11.07
+   ],
+   "place": "Zaria",
+   "off": [
+    22,
+    -12
+   ],
+   "placeFr": "Zaria"
+  },
+  {
+   "id": "bakwa-turunku",
+   "ll": [
+    7.6,
+    10.8
+   ],
+   "place": "Turunku",
+   "off": [
+    -22,
+    14
+   ],
+   "placeFr": "Turunku"
+  },
+  {
+   "id": "nimi-a-lukeni",
+   "ll": [
+    14.24,
+    -6.27
+   ],
+   "place": "Mbanza Kongo",
+   "placeFr": "Mbanza Kongo"
+  },
+  {
+   "id": "dunama",
+   "ll": [
+    15.4,
+    14.3
+   ],
+   "place": "Kanem, ruled from Djimi",
+   "off": [
+    26,
+    -20
+   ],
+   "placeFr": "Kanem, gouverné depuis Djimi"
+  }
+ ],
+ "credit_fr": "Carte : Terrafrica, sur le relief et les terres de Natural Earth (domaine public) et les couleurs Blue Marble de la NASA Earth Observatory. Fleuves et routes simplifiés ; routes d’après les fig. 6.11, 15.1, 18.1 et 26.5 du volume de l’UNESCO."
+}

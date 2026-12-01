@@ -1,0 +1,30 @@
+{
+ "en": {
+  "mansa-musa--intro": 25.87,
+  "mansa-musa--niani-out": 23.09,
+  "mansa-musa--timbuktu-out": 16.22,
+  "mansa-musa--sahara": 19.31,
+  "mansa-musa--cairo-gold": 16.75,
+  "mansa-musa--cairo-told": 21.77,
+  "mansa-musa--mecca": 18.14,
+  "mansa-musa--gao": 15.24,
+  "mansa-musa--timbuktu-back": 11.38,
+  "mansa-musa--niani-hall": 24.88,
+  "mansa-musa--atlantic": 26.59,
+  "mansa-musa--map-1375": 23.81
+ },
+ "fr": {
+  "mansa-musa--intro": 23.52,
+  "mansa-musa--niani-out": 22.53,
+  "mansa-musa--timbuktu-out": 17.39,
+  "mansa-musa--sahara": 18.99,
+  "mansa-musa--cairo-gold": 16.43,
+  "mansa-musa--cairo-told": 22.04,
+  "mansa-musa--mecca": 18.61,
+  "mansa-musa--gao": 16.35,
+  "mansa-musa--timbuktu-back": 11.7,
+  "mansa-musa--niani-hall": 22.68,
+  "mansa-musa--atlantic": 24.15,
+  "mansa-musa--map-1375": 23.26
+ }
+}

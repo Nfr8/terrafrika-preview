@@ -1,0 +1,405 @@
+{
+ "note": "Pictures on the wall. Portraits under D-022 (made in the person’s time or close to it, free to use, labelled); plates: the place or the same kind of object, from the rights-checked stop pictures, never the book’s own image. From PR #19.",
+ "plates": {
+  "1": {
+   "file": "gates/gate-02-gha-iv/images/plates-sheet.webp",
+   "w": 871,
+   "h": 899,
+   "shown": {
+    "en": "Another manuscript copy of al-Idrisi’s world map, dated 1250/1325 by the source, BnF Arabe 2221, fols. 3v–4r; not a confirmed match to the manuscript reproduced in the book",
+    "fr": "Une autre copie manuscrite de la carte du monde d’al-Idrisi, datée de 1250/1325 par la source, BnF Arabe 2221, fol. 3v–4r ; l’identité avec le manuscrit reproduit dans le livre n’est pas confirmée"
+   },
+   "credit": "al-Idrisi, Bibliothèque nationale de France, MS Arabe 2221, fols. 3v–4r, Wikimedia Commons",
+   "licence": "Public domain",
+   "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Idrisi_MS_BNF_Ar_2221_f_3v-4r.JPEG",
+   "date": "1250/1325",
+   "provenance": "",
+   "shareAlike": false,
+   "sha256": "7792b52fb369ba4c246a8059b51fe72dd512f1106854f5fa7d65c0133f8225e1",
+   "from": "PR #21 plate-1",
+   "sheet": {
+    "x": 0,
+    "y": 0,
+    "w": 871,
+    "h": 899,
+    "W": 2700,
+    "H": 2700
+   }
+  },
+  "3": {
+   "file": "gates/gate-02-gha-iv/images/plates-sheet.webp",
+   "w": 900,
+   "h": 507,
+   "shown": {
+    "en": "The same monument: the exterior of the Tinmel mosque, photographed on 28 September 2021; a different view from the qibla wall illustrated in the book",
+    "fr": "Le même monument : l’extérieur de la mosquée de Tinmel, photographié le 28 septembre 2021 ; une vue différente du mur de la qibla illustré dans le livre"
+   },
+   "credit": "Emilien Lebourgeois, Photographer: Emilien Lebourgeois, Wikimedia Commons",
+   "licence": "Public domain",
+   "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:20210928_150208Em_Mosqu%C3%A9e_de_Tinmal_(51632065734).jpg",
+   "date": "28 September 2021, 15:02",
+   "provenance": "",
+   "shareAlike": false,
+   "sha256": "5f770f9b327cedfb7cba031e8e11b0ba605b9561022ecf1a5811c424a5757ce4",
+   "from": "PR #21 plate-3",
+   "sheet": {
+    "x": 900,
+    "y": 0,
+    "w": 900,
+    "h": 507,
+    "W": 2700,
+    "H": 2700
+   }
+  },
+  "4": {
+   "file": "gates/gate-02-gha-iv/images/plates-sheet.webp",
+   "w": 900,
+   "h": 675,
+   "shown": {
+    "en": "The same monument: metal doors at the entrance of the Bou Inania madrasa in Fez, photographed on 12 April 2015; not the courtyard window in the book",
+    "fr": "Le même monument : les portes métalliques de l’entrée de la médersa Bou Inania à Fès, photographiées le 12 avril 2015 ; pas la fenêtre de la cour reproduite dans le livre"
+   },
+   "credit": "Robert Prazeres, Photographer: Robert Prazeres, Wikimedia Commons",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Bou_inania_DSCF4703.jpg",
+   "date": "12 April 2015, 15:56:54",
+   "provenance": "",
+   "shareAlike": true,
+   "sha256": "08bab095ca8f7af04afd9571a0479853d78ebb54484173f7e8eeae6e3620c31c",
+   "from": "PR #21 plate-4",
+   "sheet": {
+    "x": 1800,
+    "y": 0,
+    "w": 900,
+    "h": 675,
+    "W": 2700,
+    "H": 2700
+   }
+  },
+  "6": {
+   "file": "gates/gate-02-gha-iv/images/sundiata-childhood.webp",
+   "w": 1400,
+   "h": 1050,
+   "credit": "David Sessoms, Wikimedia Commons",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Landscape_of_Kangaba.jpg",
+   "date": "2006-09-12 16:42:49",
+   "provenance": "",
+   "shareAlike": true,
+   "sha256": "c3b9393ee99c258a0cfa73d73b434662cc3e12f8f15d8123851543560cf724a6",
+   "shown": {
+    "en": "The place: the landscape at Kangaba, Mali, photographed in September 2006; not the Kamablon",
+    "fr": "Le lieu : le paysage de Kangaba au Mali, photographié en septembre 2006 ; pas le Kamablon"
+   },
+   "from": "sundiata--childhood"
+  },
+  "7": {
+   "file": "gates/gate-02-gha-iv/images/mansa-musa-gao.webp",
+   "w": 530,
+   "h": 398,
+   "credit": "Taguelmoust, Wikimedia Commons",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Askia.jpg",
+   "date": "Photograph/object date not stated by source",
+   "provenance": "",
+   "shareAlike": true,
+   "sha256": "548b49a5c54a7ca8efa111453e691f79122847adb672303e93a34bc462653684",
+   "shown": {
+    "en": "The place: the Tomb of Askia at Gao (the date of the photograph is not stated); not the gravestone in the book",
+    "fr": "Le lieu : le tombeau des Askia à Gao (date de la photographie non indiquée) ; pas la stèle du livre"
+   },
+   "from": "askiya--home"
+  },
+  "8": {
+   "file": "gates/gate-02-gha-iv/images/china-kanem.webp",
+   "w": 1400,
+   "h": 1050,
+   "credit": "NASA, Wikimedia Commons",
+   "licence": "Public domain",
+   "licenceUrl": "https://commons.wikimedia.org/wiki/File:Lake_Chad_from_Apollo_7.jpg",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Lake_Chad_from_Apollo_7.jpg",
+   "date": "1968-10",
+   "provenance": "",
+   "shareAlike": false,
+   "sha256": "f2ee03e10b9c6b86c11c3daa5f597b604e17eda871f537de59fd0733c2db04ba",
+   "shown": {
+    "en": "The place: Lake Chad seen from Apollo 7 in October 1968; neither Ibn Said’s map nor the lake’s medieval extent",
+    "fr": "Le lieu : le lac Tchad vu depuis Apollo 7 en octobre 1968 ; ni la carte d’Ibn Said ni l’étendue médiévale du lac"
+   },
+   "from": "china--kanem"
+  },
+  "9": {
+   "file": "gates/gate-02-gha-iv/images/plates-sheet.webp",
+   "w": 590,
+   "h": 900,
+   "shown": {
+    "en": "Another Sierra Leone ivory: a lidded saltcellar by Temne or Bullom artist(s), about 1490–1530, Met 1991.435a, b; not the hunting-scene tusk in the book",
+    "fr": "Un autre ivoire de Sierra Leone : une salière à couvercle d’un ou plusieurs artistes temne ou bullom, vers 1490–1530, Met 1991.435a, b ; pas la défense ornée de scènes de chasse du livre"
+   },
+   "credit": "Temne or Bullom artist(s), The Metropolitan Museum of Art, 1991.435a, b",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "sourcePage": "https://www.metmuseum.org/art/collection/search/316442",
+   "date": "ca. 1490–1530",
+   "provenance": "Jay C. Leff, Uniontown, PA, by 1959–ca. 1970; Paul and Ruth W. Tishman, New York, ca. 1970–1991",
+   "shareAlike": false,
+   "sha256": "7a64fd9436fc7d402a3ad00ee5d6527be8d8c4d4dec512f2555429f1ed7fdddb",
+   "from": "PR #21 plate-9",
+   "sheet": {
+    "x": 0,
+    "y": 900,
+    "w": 590,
+    "h": 900,
+    "W": 2700,
+    "H": 2700
+   }
+  },
+  "10": {
+   "file": "gates/gate-02-gha-iv/images/plates-sheet.webp",
+   "w": 675,
+   "h": 900,
+   "shown": {
+    "en": "Another Owo terracotta: a hand presenting a lizard or rat, dated early fifteenth century on the visible museum label, photographed on 28 September 2023; not the terracotta head in the book",
+    "fr": "Une autre terre cuite d’Owo : une main présentant un lézard ou un rat, datée du début du XVe siècle sur le cartel visible, photographiée le 28 septembre 2023 ; pas la tête en terre cuite du livre"
+   },
+   "credit": "Stephanie cheks, Wikimedia Commons",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Owo_terracotta_representation_of_a_hand_presenting_a_lizard_or_rat.jpg",
+   "date": "28 September 2023",
+   "provenance": "OWO TERRACOTTA REPRESENTATION OF A HAND PRESENTING A LIZARD OR RAT. EARLY 15TH C A.D.",
+   "shareAlike": true,
+   "sha256": "c882b1eeed31d4107747c618fb694f726ec7979a26d7599162adf771ccaf8493",
+   "from": "PR #21 plate-10",
+   "sheet": {
+    "x": 900,
+    "y": 900,
+    "w": 675,
+    "h": 900,
+    "W": 2700,
+    "H": 2700
+   }
+  },
+  "12": {
+   "file": "gates/gate-02-gha-iv/images/benin-wars.webp",
+   "w": 1120,
+   "h": 1400,
+   "credit": "Ìgùn Ẹ́rọ̀nwwọ̀n (brass-casting guild) artists, The Metropolitan Museum of Art",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "sourcePage": "https://www.metmuseum.org/art/collection/search/316393",
+   "date": "ca. 1540–70",
+   "provenance": "Commissioned by Ẹsìgie (r. ca. 1517–50) or Òrhògbùà (r. ca. 1550–70), Benin City; by descent to Òvọ́nránmwẹ̀ (r. 1889–97); taken from the Royal Palace in 1897 during the British military occupation of Benin; (Sotheby's, London, May 20, 1964, no. 114); Paul Rose; Robert Owen Lehman, New York; Mr. and Mrs. Klaus G. Perls, New York, by 1990",
+   "shareAlike": false,
+   "sha256": "a36eaa7cd4208b0bbdf913c2322df4e16c659d4623fde9da370ae933a4ab670a",
+   "shown": {
+    "en": "Another Benin plaque: a warrior and attendants, ca. 1540–70, Met 1990.332, taken from the Royal Palace in 1897; not the plaque in the book",
+    "fr": "Une autre plaque du Bénin : un guerrier et ses suivants, vers 1540–1570, Met 1990.332, prise au palais royal en 1897 ; pas la plaque du livre"
+   },
+   "from": "benin--wars"
+  },
+  "13": {
+   "file": "gates/gate-02-gha-iv/images/plates-sheet.webp",
+   "w": 505,
+   "h": 900,
+   "shown": {
+    "en": "The roped pot of Igbo-Ukwu, as identified by the source, photographed on 21 September 2022; a modern photograph, not the book’s photograph or casting diagram",
+    "fr": "Le vase à cordes d’Igbo-Ukwu, ainsi identifié par la source, photographié le 21 septembre 2022 ; une photographie moderne, pas la photographie ni le schéma de fonte du livre"
+   },
+   "credit": "Timzy D'Great, Wikimedia Commons",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Igbo-Ukwu_Bronze.jpg",
+   "date": "21 September 2022, 14:53:40",
+   "provenance": "Roped pot of Igboukwu",
+   "shareAlike": true,
+   "sha256": "a19113c7547bacffe663a41f118767db0a6be3aac2d07d304a2d081db0f8777e",
+   "from": "PR #21 plate-13",
+   "sheet": {
+    "x": 1800,
+    "y": 900,
+    "w": 505,
+    "h": 900,
+    "W": 2700,
+    "H": 2700
+   }
+  },
+  "14": {
+   "file": "gates/gate-02-gha-iv/images/plates-sheet.webp",
+   "w": 900,
+   "h": 675,
+   "shown": {
+    "en": "The place: lakes of the Upemba Depression seen by NASA’s Terra satellite on 11 April 2022; the regional landscape, not the Kisalian flagon or a view of the Sanga excavation",
+    "fr": "Le lieu : les lacs de la dépression de l’Upemba vus par le satellite Terra de la NASA le 11 avril 2022 ; le paysage régional, pas la gourde kisalienne ni une vue de la fouille de Sanga"
+   },
+   "credit": "NASA Goddard Space Flight Center, MODIS Land Rapid Response Team, Wikimedia Commons",
+   "licence": "Public domain",
+   "licenceUrl": "https://commons.wikimedia.org/wiki/File:Upemba_Depression_(MODIS_2022-04-14).jpg",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Upemba_Depression_(MODIS_2022-04-14).jpg",
+   "date": "Taken on 11 April 2022",
+   "provenance": "",
+   "shareAlike": false,
+   "sha256": "919a10b3a3b3490d8deccffc208312ce613aa2a5d511e91ee1d9b7955fa32490",
+   "from": "PR #21 plate-14",
+   "sheet": {
+    "x": 0,
+    "y": 1800,
+    "w": 900,
+    "h": 675,
+    "W": 2700,
+    "H": 2700
+   }
+  },
+  "15": {
+   "file": "gates/gate-02-gha-iv/images/great-zimbabwe-enclosure.webp",
+   "w": 1400,
+   "h": 1050,
+   "credit": "Jens Klinzing, Wikimedia Commons",
+   "licence": "CC BY 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Wall_of_the_great_enclosure,_Great_Zimbabwe.JPG",
+   "date": "2010-01-12",
+   "provenance": "",
+   "shareAlike": false,
+   "sha256": "2c88b7f63a1c259bb991cb0c00349d2385c815b6e195b6d5eb225189a98fbbef",
+   "shown": {
+    "en": "The outside granite wall of the Great Enclosure, photographed by Jens Klinzing in January 2010",
+    "fr": "Le mur extérieur en granite du Grand Enclos, photographié par Jens Klinzing en janvier 2010"
+   },
+   "from": "great-zimbabwe--enclosure"
+  },
+  "17": {
+   "file": "gates/gate-02-gha-iv/images/kilwa-kilwa-town.webp",
+   "w": 1050,
+   "h": 1400,
+   "credit": "Halidtz, Wikimedia Commons",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Great_Mosque_Kilwa_Kisiwani.jpg",
+   "date": "2021-07-08 16:06:23",
+   "provenance": "",
+   "shareAlike": true,
+   "sha256": "a6ed76342d21a03db4a01c17041a9d76efb4ef24a67e4297f8db0dfc928d2b68",
+   "shown": {
+    "en": "The Great Mosque at Kilwa Kisiwani, photographed in July 2021; the building as it survives",
+    "fr": "La Grande Mosquée de Kilwa Kisiwani, photographiée en juillet 2021 ; le bâtiment tel qu’il subsiste"
+   },
+   "from": "kilwa--kilwa-town"
+  },
+  "18": {
+   "file": "gates/gate-02-gha-iv/images/ethiopia-lalibela.webp",
+   "w": 1400,
+   "h": 925,
+   "credit": "A. Davey from Where I Live Now: Pacific Northwest, Wikimedia Commons",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Church_of_Bet_Giyorgis,_Lalibela,_Ethiopia_(3279437544).jpg",
+   "date": "2007-11-01 17:20",
+   "provenance": "",
+   "shareAlike": false,
+   "sha256": "0d3921cac1bbfd45f53bcf2f9bfa8d533b8992c2160601c395bd144f96fd1466",
+   "shown": {
+    "en": "Bete Giyorgis (St George’s) at Lalibela from above, photographed by A. Davey in November 2007",
+    "fr": "Bete Giyorgis (Saint-Georges) à Lalibela vue d’en haut, photographiée par A. Davey en novembre 2007"
+   },
+   "from": "ethiopia--lalibela"
+  },
+  "19": {
+   "file": "gates/gate-02-gha-iv/images/plates-sheet.webp",
+   "w": 729,
+   "h": 900,
+   "shown": {
+    "en": "A mural from Faras: a cross, twelfth–thirteenth century, National Museum in Warsaw, inventory 234049; not the view of the church and monastery behind walls in the book",
+    "fr": "Une peinture murale de Faras : une croix, XIIe–XIIIe siècle, Musée national de Varsovie, inventaire 234049 ; pas la vue de l’église et du monastère derrière leurs murs dans le livre"
+   },
+   "credit": "Unknown artist; National Museum in Warsaw, inv. 234049, Wikimedia Commons",
+   "licence": "Public domain",
+   "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Autor_nieznany,_Krzy%C5%BC._Malowid%C5%82o_%C5%9Bcienne.jpg",
+   "date": "12th-13th c. CE",
+   "provenance": "Place of discovery: Faras, Sudan; Accession number: 234049",
+   "shareAlike": false,
+   "sha256": "e12635296e33acd238338e0bc67720397ca28cde93a859a1dda92259174939f6",
+   "from": "PR #21 plate-19",
+   "sheet": {
+    "x": 900,
+    "y": 1800,
+    "w": 729,
+    "h": 900,
+    "W": 2700,
+    "H": 2700
+   }
+  },
+  "20": {
+   "file": "gates/gate-02-gha-iv/images/plates-sheet.webp",
+   "w": 900,
+   "h": 739,
+   "shown": {
+    "en": "The same monument: the exterior of the mosque of Gawhar (Jawhar) al-Lala in Cairo, photographed on 8 June 2019; not the interior view in the book",
+    "fr": "Le même monument : l’extérieur de la mosquée de Gawhar (Djawhar) al-Lala au Caire, photographié le 8 juin 2019 ; pas la vue intérieure du livre"
+   },
+   "credit": "R Prazeres, Photographer: R Prazeres, Wikimedia Commons",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Mosque_of_Gawhar_al-Lala_DSCF3441.jpg",
+   "date": "8 June 2019, 16:46:06",
+   "provenance": "",
+   "shareAlike": true,
+   "sha256": "fea660360be4d2d354733f4e88aafe44d1001d72e3d62fe24afac7f90f60b45b",
+   "from": "PR #21 plate-20",
+   "sheet": {
+    "x": 1800,
+    "y": 1800,
+    "w": 900,
+    "h": 739,
+    "W": 2700,
+    "H": 2700
+   }
+  }
+ },
+ "portraits": {
+  "mansa-musa": {
+   "file": "gates/gate-02-gha-iv/images/portrait-mansa-musa.webp",
+   "w": 1227,
+   "h": 1400,
+   "shown": {
+    "en": "The king of Mali on a detail of the Catalan Atlas, made in Majorca in 1375. The mapmaker never saw the king: this is not a portrait from life",
+    "fr": "Le roi du Mali dans un détail de l’Atlas catalan, réalisé à Majorque en 1375. Le cartographe n’a jamais vu le roi : ce n’est pas un portrait d’après nature"
+   },
+   "credit": "attributed to Abraham Cresques, Bibliothèque nationale de France, Département des manuscrits, Espagnol 30, Wikimedia Commons",
+   "licence": "Public domain",
+   "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.en",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Catalan_Atlas_BNF_Sheet_6_Mansa_Musa_(cropped).jpg",
+   "date": "1375",
+   "provenance": "",
+   "shareAlike": false,
+   "sha256": "cd1e0740b37560ce71eaf0b5c04994294081eb3323fa939a43e5d41487833732"
+  },
+  "ibn-khaldun": {
+   "file": "gates/gate-02-gha-iv/images/sundiata-khaldun.webp",
+   "w": 951,
+   "h": 1400,
+   "shown": {
+    "en": "An autograph manuscript leaf of Ibn Khaldun’s Muqaddima, fourteenth century, MS Atıf Efendi 1936, folio 7a, Süleymaniye Library, Istanbul. This is handwriting, not a likeness; 1936 is the manuscript shelfmark, not the date",
+    "fr": "Un feuillet autographe de la Muqaddima d’Ibn Khaldoun, XIVe siècle, manuscrit Atıf Efendi 1936, folio 7a, bibliothèque Süleymaniye à Istanbul. Il s’agit d’écriture manuscrite, pas d’un portrait ; 1936 est la cote, et non la date"
+   },
+   "credit": "Ibn Khaldūn, Süleymaniye Kütüphanesi, Istanbul, Wikimedia Commons",
+   "licence": "Public domain",
+   "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.en",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Ibn_Khald%C5%ABn_autograph,_al-Muqaddima,_MS_At%C4%B1f_Efendi_1936,_f._7a.png",
+   "date": "14th century",
+   "provenance": "",
+   "shareAlike": false,
+   "sha256": "6ac0aac46e4c59bb8f6c02e35140e6b9ec751b6c44d3ca66485204c5d40656f1"
+  }
+ },
+ "heldPlates": {
+  "2": "the 1413 chart itself qualifies under D-024 and has been asked of the council; the Palma cathedral photograph is only the island’s city",
+  "16": "a beach at Mahajanga, not Antsoheribory or the Bay of Boina: held by the council for the founder"
+ }
+}
