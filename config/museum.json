@@ -171,7 +171,7 @@
    "status": "page",
    "page": "gate2.html",
    "module": { "plan": "ellipse", "a": 18, "b": 14, "wallHeight": 3.8, "roofRise": 2.6, "oculus": 0.52, "shell": 0.5, "terrace": [1.06, 1.15, 1.3, 1.55, 1.85],
-     "arches": [ { "deg": 90, "width": 8, "height": 4.4, "role": "passage", "to": "history", "length": 15, "murals": { "left": "assets/corridors/swahili-coast.jpg", "right": "assets/corridors/niger-city.jpg" } } ],
+     "arches": [ { "deg": 90, "width": 8, "height": 4.4, "role": "passage", "to": "history", "length": 15, "murals": { "left": "assets/corridors/swahili-coast.jpg", "right": "assets/corridors/niger-city.jpg" } }, { "deg": 270, "width": 8, "height": 4.4, "role": "passage", "to": "gallery-5", "length": 7.5 } ],
      "artworkSize": [1.7, 2.25], "artworkCentre": 1.86, "archMargin": 1.2 },
    "floorMap": { "image": "assets/gates/gate-01/map.jpg", "size": [22, 20.9] },
    "title": {
@@ -180,7 +180,7 @@
    },
    "theme": {
     "en": "Africa, 1100–1600",
-    "fr": "Afrique, 1100-1600"
+    "fr": "Afrique, 1100–1600"
    },
    "joins": {
     "gallery": "history",

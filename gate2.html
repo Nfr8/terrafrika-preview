@@ -227,6 +227,15 @@ body.arriving #intro,body.arriving #rail,body.arriving #lensBox,body.arriving #b
 #rail .rx .chev{font-size:20px;line-height:1;color:var(--ink2)}
 #rail .rx small{display:block;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}#rail .rx b{font:400 14px var(--serif);white-space:nowrap}
 #rail .rx:hover{background:rgba(176,141,87,.14)}
+/* F-025: the same rail as Gallery III's page, with its way on: Gallery V, in preparation (not a button that goes anywhere yet) */
+#rail .rx.next{padding:4px 8px 4px 12px;text-align:right}#rail .rx.next[aria-disabled=true]{cursor:default;opacity:.62}#rail .rx.next[aria-disabled=true]:hover{background:none}
+/* F-025: the Galleries menu, as on Gallery III's page */
+#dirBtn{pointer-events:auto;display:inline-flex;align-items:center;gap:6px}#dirBtn .dsym{display:inline-flex;width:16px;height:16px}
+@media (max-width:520px){#dirBtn .dl{display:none}}   /* a phone: the gallery's sign and ▾, as Gallery III's page shows */
+.dir{position:fixed;z-index:13;left:clamp(14px,3vw,40px);top:clamp(64px,10vh,96px);width:min(392px,calc(100vw - 28px));background:rgba(251,250,247,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:18px;box-shadow:0 24px 80px rgba(30,25,15,.14);padding:20px;max-height:calc(100dvh - clamp(64px,10vh,96px) - 110px);overflow-y:auto;overscroll-behavior:contain;opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .5s var(--easeO),transform .6s var(--easeO)}
+.dir.on{opacity:1;transform:none;pointer-events:auto}.dir h3{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--ink2);font-weight:500;margin:0 4px 10px}
+.dir button{display:flex;width:100%;text-align:left;align-items:baseline;gap:10px;padding:11px 10px;border-radius:10px;min-height:44px}.dir button:hover:not([disabled]){background:#f1ede5}.dir button[disabled]{cursor:default;opacity:.5}
+.dir .sym{flex:none;display:inline-flex;align-self:center;width:22px;height:22px}.dir .l{font-family:var(--serif);font-size:18px;min-width:96px}.dir .t{font-size:13px;color:var(--ink2)}.dir .s{margin-left:auto;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
 #rail .rplan{flex:none;width:84px;height:38px;border-radius:12px;background:rgba(255,255,255,.45);display:grid;place-items:center}#rail .rplan svg{width:80px;height:36px}
 #rTrack{position:relative;flex:1;min-width:90px;height:38px;cursor:pointer;touch-action:none;outline:none}
 #rTrack .line{position:absolute;left:10px;right:10px;top:50%;height:2px;margin-top:-1px;border-radius:2px;background:rgba(43,34,25,.18)}
@@ -246,6 +255,8 @@ body.arriving #intro,body.arriving #rail,body.arriving #lensBox,body.arriving #b
 #beat,#wall{bottom:max(60px,calc(env(safe-area-inset-bottom) + 56px));max-height:calc(100dvh - 60px - 120px)}
 #lensBox{z-index:7}
 #toList,#wback{display:none!important}
+/* the founder (device test, 5 Dec): no visible way back out of a journey. A named button at the top of the card, as Gallery III's card has; the row's ↩ gave way to it */
+#jclose{float:right;margin:-3px -4px 6px 10px;white-space:nowrap;font-family:var(--way)}#jback{display:none!important}
 .ret{margin-left:4px;padding:5px 11px;border-radius:999px;font-size:12.5px;border:1px solid rgba(0,0,0,.14);background:rgba(255,255,255,.5)}
 .more.ic{min-width:30px}
 #wvnote{font-size:11.5px;color:var(--champagne-text);margin:-2px 0 6px}#wvnote:empty{display:none}
@@ -257,6 +268,10 @@ body.arriving #intro,body.arriving #rail,body.arriving #lensBox,body.arriving #b
 .strip .sc button[aria-current=true]{background:rgba(29,27,24,.84);color:#fff}
 .strip .sc .t{display:block;font:400 14.5px/1.2 var(--serif)}.strip .sc .d{display:block;font-size:11px;opacity:.7;margin-top:3px}
 .strip .sx{flex:none;width:28px;height:28px;border-radius:50%;font-size:17px;background:rgba(255,255,255,.5)}
+/* F-027 (founder: yes, 5 Dec): all 14 journeys in view when there is room (two rows of seven); on smaller screens the strip says how many there are */
+@media (min-width:1000px) and (min-height:640px){.strip{width:min(1180px,calc(100vw - 32px))}.strip .sc{flex-wrap:wrap;overflow:visible;scroll-snap-type:none}.strip .sc button{width:calc((100% - 6 * 7px) / 7)}.strip .sx{display:none}}
+.strip::before{content:attr(data-count);position:absolute;left:10px;top:-26px;padding:3px 10px;border-radius:999px;background:rgba(251,250,247,.9);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+@media (min-width:1000px) and (min-height:640px){.strip::before{display:none}}
 body.on .strip{bottom:auto;top:max(150px,calc(env(safe-area-inset-top) + 144px))}
 #credit{bottom:62px}
 @media (max-width:640px),(max-height:520px){
@@ -289,6 +304,8 @@ body.on .strip{bottom:auto;top:max(150px,calc(env(safe-area-inset-top) + 144px))
 /* ---- 29 Nov (F-022): during the walk out the visitor can go back or skip to the arrival, as on the main page ---- */
 .walkbar{position:fixed;left:50%;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 70px);transform:translateX(-50%);z-index:13;display:flex;gap:10px;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
 .walkbar.on{opacity:1;visibility:visible}
+/* F-022: the pause between the two, and a line saying what scrolling and a tap do */
+.walkbar{flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100vw - 24px)}.walkbar #wkPause{min-width:44px;padding:0 14px}.walkbar .wkhint{flex-basis:100%;text-align:center;font:500 12px var(--sans);color:var(--ink);opacity:.75;text-shadow:0 0 8px rgba(255,255,255,.95)}
 .walkbar button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(29,27,24,.14);background:rgba(255,255,255,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--ink);font:500 14px var(--sans);cursor:pointer;white-space:nowrap;box-shadow:0 6px 24px rgba(0,0,0,.08)}
 .walkbar button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 
@@ -309,7 +326,7 @@ body.on .strip{bottom:auto;top:max(150px,calc(env(safe-area-inset-top) + 144px))
 @media (pointer:coarse){#top .langs button{min-height:40px}#top a,#top>button{min-height:48px}}
 @media (max-width:720px){#top{gap:8px;padding:12px;padding-top:max(12px,env(safe-area-inset-top))}#top .brand .logo{height:21px;width:calc(21px * 6.476)}#top .brand small{display:none}#top .langs button{min-height:40px}#top a,#top>button{min-height:48px;display:inline-flex;align-items:center}#top #helpBtn{width:48px;justify-content:center}}
 @media (max-width:520px){#top{gap:6px}#top .langs button[aria-pressed=true]{display:none}#top a,#top>button{padding:11px 13px;letter-spacing:.03em}}
-@media (max-width:460px){#top .brand{display:none}}   /* as inside Gallery III on a phone: the controls need the whole bar */
+@media (max-width:520px){#top .brand,#top #brandHome{display:none}}   /* as inside Gallery III on a phone: the controls need the whole bar (520 px since the Galleries menu, F-025) */
 @media (max-width:380px){#top{gap:4px;padding:12px 8px}#top a,#top>button{padding:11px 11px}}
 /* Council (Codex) on #70: with the room button showing (on a journey, at the walls) the bar was full at some widths: 23 px to spare at
    461 px, 14 px at 521 px, none from 721 to about 790 px, 3 px at 320 px. The brand gives way first, then the smallest phones wrap. */
@@ -321,8 +338,7 @@ body.on .strip{bottom:auto;top:max(150px,calc(env(safe-area-inset-top) + 144px))
 @media (max-width:720px){#lensBox{top:calc(max(12px,env(safe-area-inset-top)) + 54px)}}
 </style>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
-<link rel="stylesheet" href="css/brand.css?v=202612010040">
-<style>/* public preview: only Gallery IV is published, so the way back to Gallery III is hidden */#back1,#rPrev{display:none!important}</style>
+<link rel="stylesheet" href="css/brand.css?v=202612061649">
 </head>
 <body class="booting sheetOff g4">
 <div id="whiteout" class="on"></div>
@@ -330,7 +346,9 @@ body.on .strip{bottom:auto;top:max(150px,calc(env(safe-area-inset-top) + 144px))
 (function(){ try { var h = JSON.parse(sessionStorage.getItem('tf-handoff') || 'null'); sessionStorage.removeItem('tf-handoff');
   if (h && Date.now() - h.t < 30000 && /#from-gate-[12]/.test(location.hash)){ var w = document.getElementById('whiteout'); w.style.background = '#fbfaf7 url(' + h.img + ') center/cover no-repeat'; w.classList.add('on'); } } catch (e) {} })();</script>
 <canvas id="gl" aria-label="Gallery IV floor map: a journey drawn across Africa, stop by stop"></canvas>
-<header id="top"><a class="brand" id="brandHome" href="index.html" aria-label="Terrafrika — back to the garden"><span class="logo"></span></a><a id="back1" href="index.html#from-gate-2" aria-label="Back to Gallery III">Gallery III</a><button id="homeBtn" hidden></button><span class="sp"></span><button id="helpBtn" aria-label="?">?</button><div class="langs" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="fr" aria-pressed="false">FR</button></div></header>
+<style>/* public preview (D-049, updated 7 Dec): only the entrance and Gallery IV are published, so the ways to Gallery III and the
+   Galleries menu are hidden, and the plan in the rail no longer walks out */#back1,#rPrev,#dirBtn,#dir{display:none!important}#rPlan{pointer-events:none}</style>
+<header id="top"><a class="brand" id="brandHome" href="index.html" aria-label="Terrafrika — back to the garden"><span class="logo"></span></a><a id="back1" href="index.html#from-gate-2" aria-label="Back to Gallery III">Gallery III</a><button id="dirBtn" aria-expanded="false" aria-controls="dir"></button><button id="homeBtn" hidden></button><span class="sp"></span><button id="helpBtn" aria-label="?">?</button><div class="langs" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="fr" aria-pressed="false">FR</button></div></header>
 <div id="cap" aria-live="polite"><div class="nm"></div><div class="rl"></div></div>
 <section id="pod" class="card" role="dialog" aria-modal="true" aria-labelledby="podT" hidden>
   <button id="podX" class="x"></button><div class="kick" id="podK"></div><h2 id="podT"></h2><p id="podS"></p>
@@ -344,7 +362,9 @@ body.on .strip{bottom:auto;top:max(150px,calc(env(safe-area-inset-top) + 144px))
   <button id="rPrev" class="rx"><span class="chev" aria-hidden="true">‹</span><span class="xl"><small></small><b></b></span></button>
   <button id="rPlan" class="rplan"><svg viewBox="34 -20 92 40" aria-hidden="true"></svg></button>
   <div id="rTrack" role="slider" tabindex="0" aria-valuemin="1"><div class="line"></div><div class="ticks"></div><div class="puck"><span class="tip"></span></div></div>
+  <button id="rNext" class="rx next"><span class="xl"><small></small><b></b></span><span class="chev" aria-hidden="true">›</span></button>
 </nav>
+<aside class="dir" id="dir" aria-label="Galleries" inert></aside>
 <div id="pad" aria-hidden="true"><i></i></div>
 <section id="intro" class="card" aria-labelledby="jt"><button id="introX" class="x"></button>
   <div class="kick" id="kick"></div>
@@ -357,6 +377,7 @@ body.on .strip{bottom:auto;top:max(150px,calc(env(safe-area-inset-top) + 144px))
 </section>
 <section id="lensBox" class="card" aria-labelledby="lensT"><button id="lensT" aria-expanded="false"></button><div id="lens" role="group"></div><p id="lensSum" aria-live="polite"></p></section>
 <section id="beat" class="card" aria-live="polite">
+  <button id="jclose" class="ret"></button>
   <div id="jn"></div>
   <div class="head"><button id="bthumb" class="thumb" hidden></button><div><div id="bp"></div><h2 id="bh"></h2></div></div>
   <button id="bfig" hidden></button><div class="kindrow"><div id="bk" class="kind"></div></div><div id="bodyx"><p id="bshown"></p><p id="bi"></p><p id="bt"></p><p id="bnote"></p><div id="bc"></div><p id="bs"></p></div>
@@ -372,9 +393,9 @@ body.on .strip{bottom:auto;top:max(150px,calc(env(safe-area-inset-top) + 144px))
 </section>
 <div class="atlas" id="atlas" role="dialog" aria-modal="true" aria-labelledby="atT" hidden></div>
 <div id="credit"></div>
-<div class="walkbar" id="walkbar"><button id="wkBack"></button><button id="wkSkip"></button></div>
+<div class="walkbar" id="walkbar"><button id="wkBack"></button><button id="wkPause" aria-pressed="false" aria-label="Pause the walk">❚❚</button><button id="wkSkip"></button><div class="wkhint" id="wkHint"></div></div>
 <div id="lightbox" role="dialog" aria-modal="true" hidden><figure><img alt=""><figcaption></figcaption></figure><button id="lbClose" aria-label="Close"></button></div>
 
-<script type="module" src="js/gate2.js?v=202612010040"></script>
+<script type="module" src="js/gate2.js?v=202612061649"></script>
 </body>
 </html>

@@ -4,7 +4,8 @@
 // Images are shown only when a rights-cleared file is listed for a plate; otherwise the wall carries its name.
 import * as THREE from 'three';
 
-import { GALLERY, symbolSVG } from './brand.js?v=202612010040';
+import { GALLERY, symbolSVG } from './brand.js?v=202612061649';
+import { pic, picFallback } from './gallery.js?v=202612061649';
 
 // F-032 phase 4: the walls speak with the brand's voices — Outfit for kickers and places, Playfair for titles, the room's colour
 // where the old gold was (its dark shade for text), the atlas board on a deep shade of the room's colour. The room is the page's
@@ -44,7 +45,7 @@ function wrap(g, text, x, y, maxW, lh, maxLines = 99){ const words = String(text
 const pad2 = n => String(n).padStart(2, '0');
 
 export async function loadGate(dir, opt = {}){
-  const j = u => fetch(`${dir}/${u}`, { cache: 'no-cache' }).then(r => r.json());
+  const j = u => fetch(`${dir}/${u}`, { cache: opt.cacheFor ? opt.cacheFor(`${dir}/${u}`) : 'no-cache' }).then(r => r.json());   // F-025: from the browser's cache when warmed (js/warm.js)
   const [plates, portraits, podcast, atlas, images] = await Promise.all([j('plates.json'), j('portraits.json'), opt.noPodcast ? null : j('podcast.json').catch(() => null), j('atlas.json'),
     j('images.json').catch(() => ({ plates: {}, portraits: {} }))]);   // rights-cleared images only (see images.json)
   return { dir, plates: plates.plates, portraits: portraits.portraits, rules: portraits.rules, podcast, atlas, images }; }
@@ -56,7 +57,7 @@ const T = {
     leaders: 'Leaders of the age', leadersS: 'Written portraits. No portrait from the period is known for any of them, so no face is shown.', enWall: '', inBook: 'In the book, fig.', pending: 'The book’s image is not shown: rights not cleared', fig: 'Fig.' },
   fr: { kick: 'Musée Terrafrika · Galerie III', t1: 'Afrique, 600–1100\u202f:', t2: 'cinq siècles fondateurs', sub: 'Croyances, commerce, cités et États qui ont façonné un continent', src: 'D’après l’UNESCO, Histoire générale de l’Afrique, vol. III (édition abrégée, 1992)', listen: 'Écouter · la galerie en 10 minutes (en anglais)',
     mapT: 'Un continent relié', mapS: 'Les lieux de cette galerie, 600–1100', mapP: 'L’or traversait le Sahara vers le nord, le sel vers le sud\u202f; la foi voyageait avec les marchands ; la Nubie tenait le Nil par un traité\u202f; l’océan reliait la côte de l’Afrique de l’Est à l’Arabie, l’Inde et la Chine.', open: '▶  Touchez un numéro pour lire sa pièce · la carte, pour ouvrir l’atlas', legend: 'Pointillés\u202f: grandes routes · Noms du volume de l’UNESCO\u202f; positions approximatives · Relief\u202f: Natural Earth\u202f; couleur\u202f: NASA Earth Observatory',
-    leaders: 'Figures de l’époque', leadersS: 'Portraits écrits. Aucun portrait d’époque n’est connu pour eux\u202f: aucun visage n’est montré.', enWall: 'Traduction française assistée par IA, relecture humaine en attente\u202f; notes audio en anglais.', inBook: 'Dans le livre, fig.', pending: 'Image du livre non montrée\u202f: droits non acquis', fig: 'Fig.' } };
+    leaders: 'Figures de l’époque', leadersS: 'Portraits écrits. Aucun portrait d’époque n’est connu pour eux\u202f: aucun visage n’est montré.', enWall: 'Traduction française assistée par IA, relecture humaine en attente\u202f; notes lues en français, podcast en anglais.', inBook: 'Dans le livre, fig.', pending: 'Image du livre non montrée\u202f: droits non acquis', fig: 'Fig.' } };
 const ROUTES = [[[-4.3, 31.3], [-6.5, 25], [-9.5, 19.5], [-10.4, 17.4], [-7.9, 15.3]], [[10.1, 35.7], [5.3, 31.9], [1.4, 23], [0.0, 16.3]], [[31.2, 30.0], [32.9, 24.1], [31.6, 22.2], [30.7, 18.2]],
   [[43.0, 11.6], [45.0, 2.0], [40.9, -2.3], [39.5, -8.9], [44.5, -12.2]], [[31.2, 30.0], [10.1, 35.7], [-4.97, 34.06]], [[39.8, 21.4], [38.7, 14.1]]];
 
@@ -78,8 +79,28 @@ export function buildGate(data, gal, opts){
   const endLimit = ent.sc + ent.hw + marg - P, blockedLen = blocked.filter(([b0, b1]) => b0 !== ent.sc - ent.hw - marg).reduce((k, [b0, b1]) => k + b1 - b0 + 0.6, 0);
   const avail = cursor - endLimit - blockedLen - 0.5, nP = data.plates.length, nL = data.portraits.length;
   const fixed = 6.4 + 1.8 + 6.6 + 1.3 + 1.4 + 0.4 + nL * 1.2;
-  const plateStep = Math.max(1.75, Math.min(2.4, (avail - fixed) / nP)), plateGap = Math.min(0.32, plateStep * 0.14), plateW0 = plateStep - plateGap;
-  if (fixed + nP * plateStep > avail + 0.01) console.warn('gate: exhibition longer than the free wall', (fixed + nP * plateStep).toFixed(1), '>', avail.toFixed(1));
+  // The estimate above counts each arch's width but not the wall it wastes when a piece will not fit before it and jumps past it.
+  // With a room's exit as well as its entrance (D-052; the founder, 6 Dec: "the portraits infos are mixed with the gallery title
+  // details"), that waste pushed the portraits' row past the entrance and onto the title wall. So the sequence is now laid out dry
+  // first, exactly as place() will lay it, and the plate spacing gives way until it ends before the entrance; a gallery that
+  // already fits (Gallery III) keeps the spacing it had.
+  const seq = st => { const gap = Math.min(0.32, st * 0.14), w = st - gap; return [[6.4, 0], [6.6, 1.8], ...data.plates.map(p => [w, p.n === 1 ? 1.3 : gap]), [nL * 1.2 + 0.4, 1.4]]; };
+  const dry = (st, extra = []) => { let c = cursor, seg = 0; const segOf = [], slack = [];
+    seq(st).forEach(([wd, gb], i) => { c -= gb + (extra[i] || 0); let s1 = c, s0 = c - wd, hit;
+      while ((hit = inBlock(s0, s1)) !== null){ if (slack[seg] === undefined) slack[seg] = c - (hit + blockW); seg++; c = hit - 0.3; s1 = c; s0 = c - wd; }
+      segOf[i] = seg; c = s0; });
+    slack[seg] = c - endLimit; return { ok: c >= endLimit, segOf, slack }; };
+  const blockW = 2 * (ent.hw + marg);   // every arch of a room has the same width (gallery.js)
+  let plateStep = Math.max(1.75, Math.min(2.4, (avail - fixed) / nP));
+  while (!dry(plateStep).ok && plateStep > 1.3) plateStep = Math.round((plateStep - 0.05) * 100) / 100;
+  if (!dry(plateStep).ok) console.warn('gate: exhibition longer than the free wall, even with plates', plateStep, 'm apart');
+  // opts.justify (Gallery IV): the wall left over on each stretch between two arches is shared out between the pieces on it,
+  // so that no stretch ends in a bare patch before an arch (at most 0.8 m more between two pieces)
+  const EXTRA = []; if (opts.justify){ const d = dry(plateStep), n = seq(plateStep).length;
+    for (let k = 0; k < d.slack.length; k++){ const idx = []; for (let i = 2; i < n; i++) if (d.segOf[i] === k && d.segOf[i - 1] === k) idx.push(i);
+      const e = Math.min(0.8, Math.max(0, d.slack[k] - 0.2) / (idx.length + 1)); for (const i of idx) EXTRA[i] = e; }
+    if (!dry(plateStep, EXTRA).ok) EXTRA.length = 0; }
+  const plateGap = Math.min(0.32, plateStep * 0.14), plateW0 = plateStep - plateGap;
   function place(w, gapBefore = 0.3){ cursor -= gapBefore; let s1 = cursor, s0 = cursor - w, hit;
     while ((hit = inBlock(s0, s1)) !== null){ cursor = hit - 0.3; s1 = cursor; s0 = cursor - w; }
     cursor = s0; used += w + gapBefore; return (((s0 + s1) / 2) % P + P) % P; }
@@ -101,7 +122,6 @@ export function buildGate(data, gal, opts){
     g.fillStyle = INK2; g.font = `italic 400 ${62 * k}px ${SERIF}`; g.fillText(tx('sub'), 116 * k, 770 * k);
     g.fillStyle = GOLD; g.fillRect(120 * k, 830 * k, 160 * k, 3 * k);
     g.fillStyle = INK2; g.font = `400 ${34 * k}px ${SANS}`; g.fillText(tx('src'), 120 * k, 905 * k);
-    g.fillStyle = INK; g.font = `600 ${36 * k}px ${SANS}`; g.fillText('▶  ' + tx('listen'), 120 * k, 1010 * k);
     if (tx('enWall')){ g.fillStyle = INK2; g.font = `italic 400 ${30 * k}px ${SERIF}`; g.fillText(tx('enWall'), 120 * k, 1070 * k); } });
   textures.push(titleTex);
   { const sc = place(6.4, 0), W = mkWall(sc, 6.4, 2.7, 2.15, titleTex); const st = station('title', null, W.geo, 5.6, () => tx('t1') + ' ' + tx('t2'), 6.0); W.o.userData.pick = () => stations.indexOf(st); pick.push(W.o); }
@@ -112,7 +132,7 @@ export function buildGate(data, gal, opts){
   const MW = 2600 * S | 0, MH = 1400 * S | 0, mk = MW / 2600, mapBox = { x: 1180 * mk, y: 40 * mk, h: 1320 * mk }; mapBox.w = mapBox.h * (LON1 - LON0) / (LAT1 - LAT0) * Math.cos(5 * Math.PI / 180) * 1.0;
   const ll2px = ([lon, lat]) => [mapBox.x + (lon - LON0) / (LON1 - LON0) * mapBox.w, mapBox.y + (LAT1 - lat) / (LAT1 - LAT0) * mapBox.h];
   const groups = []; for (const p of data.plates){ const key = p.place.split(' (')[0].replace(/^Cairo.*/, 'Cairo').replace(/^Tegdaoust.*/, 'Tegdaoust');
-    let gr = groups.find(x => x.key === key); if (!gr){ gr = { key, ll: p.ll, ns: [] }; groups.push(gr); } gr.ns.push(p.n); }
+    let gr = groups.find(x => x.key === key); if (!gr){ gr = { key, frKey: (p.fr?.place || '').split(' (')[0], ll: p.ll, ns: [] }; groups.push(gr); } gr.ns.push(p.n); }   // F-028: the French name from the plate's own French text
   const LEFT = ML.left ? new Set(ML.left) : new Set(['Faras', 'Old Dongola', 'Nyaruhengeri, Rwanda', 'Sanga', 'Tegdaoust', 'Niger valley', 'Ife', 'Aksum', 'Kairouan', 'Domoni, Anjouan']);
   const DY = ML.dy || { Tegdaoust: -20, Walata: 24, Faras: -14, 'Old Dongola': 14, Mecca: 10, Cairo: -6 };
   const FRN = ML.fr || { Cairo: 'Le Caire', 'Old Dongola': 'Vieux Dongola', 'Limpopo valley': 'Vallée du Limpopo', Mecca: 'La Mecque', Fez: 'Fès', Aksum: 'Aksoum' };
@@ -131,7 +151,7 @@ export function buildGate(data, gal, opts){
     for (const [i, gr] of groups.entries()){ const [x, y] = ll2px(gr.ll), on = i === mapHover, r = (on ? 15 : 11) * k;
       g.beginPath(); g.arc(x, y, r + 6 * k, 0, 6.283); g.fillStyle = on ? 'rgba(138,59,29,.35)' : 'rgba(255,250,240,.75)'; g.fill();
       g.beginPath(); g.arc(x, y, r, 0, 6.283); g.fillStyle = on ? '#a3461f' : '#7a3b1d'; g.fill();
-      const lab = `${lang === 'fr' && FRN[gr.key] ? FRN[gr.key] : gr.key}  ${gr.ns.join(' · ')}`, dy = (DY[gr.key] || 0) * k; g.font = `${on ? 700 : 600} ${(on ? 34 : 29) * k}px ${SANS}`; const tw = g.measureText(lab).width, left = LEFT.has(gr.key), lx = left ? x - 22 * k - tw : x + 22 * k;
+      const lab = `${lang === 'fr' ? (FRN[gr.key] || gr.frKey || gr.key) : gr.key}  ${gr.ns.join(' · ')}`, dy = (DY[gr.key] || 0) * k; g.font = `${on ? 700 : 600} ${(on ? 34 : 29) * k}px ${SANS}`; const tw = g.measureText(lab).width, left = LEFT.has(gr.key), lx = left ? x - 22 * k - tw : x + 22 * k;
       g.fillStyle = on ? 'rgba(122,59,29,.92)' : 'rgba(255,250,240,.86)'; g.fillRect(lx - 8 * k, y + dy - 26 * k, tw + 16 * k, 38 * k);
       g.fillStyle = on ? '#fff6e6' : '#3b2a1c'; g.fillText(lab, lx, y + dy + 3 * k); gr.px = [x, y, lx, tw, dy];
       { const head = lab.slice(0, lab.length - gr.ns.join(' · ').length); gr.nx = gr.ns.map((n, j) => { const a = lx + g.measureText(head + gr.ns.slice(0, j).map(String).concat(j ? [''] : []).join(' · ')).width; return [a, a + g.measureText(String(n)).width, n]; }); } }   // where each number sits, so a click picks that very number
@@ -163,7 +183,7 @@ export function buildGate(data, gal, opts){
   const IMGS = (data.images && data.images.plates) || {}, imgCache = {}, texFor = {};
   // one Image per file: several plates can share a sheet, and all of them are redrawn when it arrives
   const plateImg = p => { const m = IMGS[p.n]; if (!m) return null; const src = m.file; let c = imgCache[src];
-    if (!c){ const im = new Image(); c = imgCache[src] = { im, ns: new Set() }; im.decoding = 'async'; im.onload = () => { for (const n of c.ns){ const t = texFor[n]; if (t) redraw(t); } opts.dirty(); }; later(() => { im.src = src; }); }
+    if (!c){ const im = new Image(); c = imgCache[src] = { im, ns: new Set() }; im.decoding = 'async'; im.onload = () => { for (const n of c.ns){ const t = texFor[n]; if (t) redraw(t); } opts.dirty(); }; picFallback(im, src); later(() => { im.src = pic(src); }); }   // F-026: the phone's copy on a phone
     c.ns.add(p.n); return c.im; };
   // what a wall picture shows, always introduced as such; its credit with the licence when the credit does not already name it
   const shownLine = m => { const t = (lang === 'fr' && m.shown.fr) || m.shown.en; return /^(Shown|Montré|On voit)/.test(t) ? t : `${lang === 'fr' ? 'On voit\u202f:' : 'Shown:'} ${t}`; };
@@ -172,7 +192,7 @@ export function buildGate(data, gal, opts){
     const ix = alignLeft ? x : x + (bw - w) / 2, iy = y + (bh - h) / 2, pad = 10 * k;
     g.save(); g.shadowColor = 'rgba(40,30,15,.28)'; g.shadowBlur = 22 * k; g.shadowOffsetY = 8 * k; g.fillStyle = '#fbf8f2'; g.fillRect(ix - pad, iy - pad, w + 2 * pad, h + 2 * pad); g.restore();
     g.strokeStyle = 'rgba(120,100,70,.35)'; g.lineWidth = 1.5 * k; g.strokeRect(ix - pad, iy - pad, w + 2 * pad, h + 2 * pad);
-    if (im && im.complete && im.naturalWidth){ const r = m.sheet; if (r) g.drawImage(im, r.x, r.y, r.w, r.h, ix, iy, w, h); else g.drawImage(im, ix, iy, w, h); } else { g.fillStyle = '#ece6da'; g.fillRect(ix, iy, w, h); } };
+    if (im && im.complete && im.naturalWidth){ const r = m.sheet, f = r ? im.naturalWidth / r.W : 1; if (r) g.drawImage(im, r.x * f, r.y * f, r.w * f, r.h * f, ix, iy, w, h); else g.drawImage(im, ix, iy, w, h); } else { g.fillStyle = '#ece6da'; g.fillRect(ix, iy, w, h); } };   // f: a phone's copy of a sheet is smaller
   const plateW = plateW0, plateTex = p => { let tex; tex = canvasTex(900 * S | 0, 840 * S | 0, (g, W, H) => { const k = W / 900, m = IMGS[p.n], im = m && plateImg(p), q = lz(p);
     if (m && m.w / m.h >= 1.1){   // wide image on top
       mount(g, im, m, 40 * k, 40 * k, 820 * k, 380 * k, k, true);
@@ -197,14 +217,14 @@ export function buildGate(data, gal, opts){
     g.fillStyle = INK2; g.font = `italic 400 ${34 * k}px ${SERIF}`; y = wrap(g, `${tx('inBook')} ${q.fig}${lang === 'fr' ? '\u202f' : ''}: ${q.caption}`, 32 * k, y + 10 * k, 820 * k, 46 * k, 4);
     g.fillStyle = '#7d7062'; g.font = `400 ${24 * k}px ${SANS}`; wrap(g, tx('pending'), 32 * k, H - 40 * k, 840 * k, 30 * k, 2); });
     texFor[p.n] = tex; return tex; };
-  for (const p of data.plates){ const sc = place(plateW, p.n === 1 ? 1.3 : plateGap), tex = plateTex(p); textures.push(tex);
+  data.plates.forEach((p, i) => { const sc = place(plateW, (p.n === 1 ? 1.3 : plateGap) + (EXTRA[i + 2] || 0)), tex = plateTex(p); textures.push(tex);
     const W = mkWall(sc, plateW, plateW * 840 / 900, 0.6 + plateW * 420 / 900, tex); const st = station('plate', p, W.geo, 2.7, () => `${pad2(p.n)} · ${lz(p).title}`, plateW); W.o.userData.pick = () => stations.indexOf(st); W.o.userData.station = st; pick.push(W.o);
-    st.mesh = W; st.tex = tex; }
+    st.mesh = W; st.tex = tex; });
 
   // 4. the leaders' wall: names in a row under one heading (a dedication wall), each name a stop
-  const pw = 1.2, n = data.portraits.length, rowW = pw * n, scRow = place(rowW + 0.4, 1.4);
+  const pw = 1.2, n = data.portraits.length, rowW = pw * n, scRow = place(rowW + 0.4, 1.4 + (EXTRA[data.plates.length + 2] || 0));
   const PIMG = (opts.wallPortraitImages && data.images && data.images.portraits) || {}, pcache = {}; let rowTexRef = null;
-  const pimg = id => { let im = pcache[id]; if (!im){ im = pcache[id] = new Image(); im.decoding = 'async'; im.onload = () => { if (rowTexRef){ redraw(rowTexRef); opts.dirty(); } }; later(() => { im.src = PIMG[id].file; }); } return im; };
+  const pimg = id => { let im = pcache[id]; if (!im){ im = pcache[id] = new Image(); im.decoding = 'async'; im.onload = () => { if (rowTexRef){ redraw(rowTexRef); opts.dirty(); } }; picFallback(im, PIMG[id].file); later(() => { im.src = pic(PIMG[id].file); }); } return im; };
   let portraitHover = -1;
   const rowTex = canvasTex(Math.round(rowW * 420 * S), Math.round(2.5 * 420 * S), (g, W, H) => { const k = W / (rowW * 420), cw = pw * 420 * k;
     // heading at the right-hand end: the visitor walks in from that side and meets it first

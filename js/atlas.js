@@ -6,7 +6,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const S = {
   en: { open: 'Atlas', close: 'Close the atlas', places: 'Places', people: 'People', listen: 'Listen', sv: 'Read by a synthetic voice.', wall: 'See it on the wall', wallP: 'Find the name on the wall', prev: 'Previous place', next: 'Next place',
     zoomIn: 'Zoom in', zoomOut: 'Zoom out', reset: 'Whole map', pick: 'Choose a point on the map to read its story.', routes: 'Main routes of the period', rivers: 'Rivers', fig: 'In the book, fig.', beyond: 'Beyond the book', recorded: 'What the sources record', uncertain: 'What remains uncertain', en: '' },
-  fr: { open: 'Atlas', close: 'Fermer l’atlas', places: 'Lieux', people: 'Personnages', listen: 'Écouter', sv: 'Lu par une voix de synthèse (en anglais).', wall: 'Voir sur le mur', wallP: 'Trouver le nom sur le mur', prev: 'Lieu précédent', next: 'Lieu suivant',
+  fr: { open: 'Atlas', close: 'Fermer l’atlas', places: 'Lieux', people: 'Personnages', listen: 'Écouter', sv: 'Lu par une voix de synthèse.', wall: 'Voir sur le mur', wallP: 'Trouver le nom sur le mur', prev: 'Lieu précédent', next: 'Lieu suivant',
     zoomIn: 'Agrandir', zoomOut: 'Réduire', reset: 'Carte entière', pick: 'Choisissez un point de la carte pour lire son histoire.', routes: 'Grandes routes de l’époque', rivers: 'Fleuves', fig: 'Dans le livre, fig.', beyond: 'Au-delà du livre', recorded: 'Ce que disent les sources', uncertain: 'Ce qui reste incertain', en: 'Traduction française assistée par IA, relecture humaine en attente\u202f; audio en anglais.' } };
 
 export function createAtlas(root, data, opts){

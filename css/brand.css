@@ -43,6 +43,9 @@ button,.pill button,#enter,.envs button,.kicker,.kick,.where,.dir,.dir .s,.dir h
 .panel .acts button{min-height:40px;padding:9px 16px;border-radius:999px;font-family:var(--way);font-size:14px;font-weight:500}
 .panel .acts .pri{background:var(--ink);color:#fff}.panel .acts .sec{border:1px solid #cfc8bb;background:#fff}
 .panel .acts .pos{margin-left:auto;font-family:var(--way);font-size:12px;letter-spacing:.08em;color:var(--ink2);font-variant-numeric:tabular-nums}
+/* D-051: Gallery III's card has a third button, Back to the room; on a phone the row stays on one line (Previous keeps its sign, the count gives way) */
+.panel .acts button{white-space:nowrap}
+@media (max-width:520px){.panel .acts{gap:6px}.panel .acts button{padding:9px 12px}.panel .acts .lb{display:none}.panel .acts:has([data-room]) .pos{display:none}}
 /* the picture, full screen */
 .lbx{border:0;padding:0;max-width:min(1100px,94vw);max-height:92dvh;background:#111;color:#f3eee4;border-radius:12px;overflow:hidden}
 .lbx::backdrop{background:rgba(10,10,10,.78)}

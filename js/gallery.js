@@ -29,6 +29,22 @@ function makeProfile(m){ const ro = m.oculus, H1 = m.wallHeight, rise = m.roofRi
   return { at, pOfH, L, top: H1 + rise }; }
 
 // ---------- the module ----------
+// F-026 (founder: yes, 5 Dec): one rule for phones on both pages. A screen whose short side is under 700 px is a phone.
+//  - Sharpness: the picture is drawn at up to 1.5 device pixels per CSS pixel on a phone and 2 elsewhere (never above the screen's own),
+//    and both pages start there; only a page whose frames come slowly lowers it (Gallery III's page did, and started at 1 on a phone).
+//  - Pictures: on a phone the walls and cards use a copy at most 800 px long (tools/make_small.py writes <name>.sm.webp next to the
+//    original); the enlarged view keeps the original. A copy that is missing falls back to the original (picFallback).
+export const PHONE = Math.min(innerWidth, innerHeight) < 700 && Math.max(innerWidth, innerHeight) < 1100;   // F-009: a phone is small in both directions. A laptop browser window that is merely short (the founder's MacBook in the preview, 6 Dec: about 1290 × 610) is not a phone
+export const DPR_TOP = Math.min(PHONE ? 1.5 : 2, devicePixelRatio || 1);
+const SMALLDIRS = /^(assets\/gates\/gate-01\/plates|gates\/gate-02-gha-iv\/images)\//;   // keep in step with DIRS in tools/make_small.py
+export const pic = src => PHONE && src && SMALLDIRS.test(src) && !/\.sm\.webp$/.test(src) ? src.replace(/\.(webp|jpe?g|png)$/i, '.sm.webp') : src;
+export function picFallback(im, src){ im.addEventListener('error', () => { if (im.src.includes('.sm.webp') && pic(src) !== src) im.src = src; }, { once: true }); }
+// the cards: an <img data-full> whose phone copy fails shows the original; so does a cropped sheet drawn as a background (data-bgfull),
+// which cannot report an error itself, so its copy is tried once in an Image first (Codex, #158)
+if (PHONE) addEventListener('error', e => { const t = e.target; if (t && t.tagName === 'IMG' && t.dataset.full && t.src.includes('.sm.webp')) t.src = t.dataset.full; }, true);
+export function cardFallbacks(root){ if (!PHONE || !root) return; root.querySelectorAll('[data-bgfull]').forEach(el => { const full = el.dataset.bgfull, sm = pic(full); if (sm === full) return;
+  const t = new Image(); t.onerror = () => { el.style.backgroundImage = `url('${full}')`; }; t.src = sm; }); }
+
 export function buildGallery(G, light){
   const m = G.module, a = m.a, b = m.b, T = m.shell, lut = ellipseLUT(a, b), prof = makeProfile(m), P = lut.P;
   const pt = (t, r, h) => new THREE.Vector3(a * r * Math.cos(t), h, b * r * Math.sin(t));
@@ -62,10 +78,12 @@ export function buildGallery(G, light){
     for (let i = 0; i < N; i++){ // stratified samples inside the half ellipse of the opening
       const u = ((i * 0.618034) % 1) * 2 - 1, v = (i + .5) / N, x = u * A.hw, hmax = A.height * Math.sqrt(Math.max(0, 1 - u * u)), y = v * hmax, t = lut.tAt(A.sc + x);
       emit.push({ p: pt(t, 1, y), n: wallNormalOut(t).negate(), w: Lr.clone().multiplyScalar(area / N * (hmax / A.height) * 1.5) }); } }
-  const tmp = new THREE.Vector3();
-  function daylight(p, n, out){ let r = 0, g = 0, bl = 0;
-    for (const e of emit){ tmp.subVectors(e.p, p); const d2 = tmp.lengthSq() + 0.35, d = Math.sqrt(d2), cp = (n.x * tmp.x + n.y * tmp.y + n.z * tmp.z) / d; if (cp <= 0) continue;
-      const cq = -(e.n.x * tmp.x + e.n.y * tmp.y + e.n.z * tmp.z) / d; if (cq <= 0) continue; const k = cp * cq / (Math.PI * d2); r += e.w.x * k; g += e.w.y * k; bl += e.w.z * k; }
+  // F-025: the emitters in one flat typed array (position, normal, radiance: 9 numbers each), read in a plain loop. The same sums as
+  // before, in the same order; it was a quarter of the start-up work of Gallery IV's page (560 ms of 4.5 s, headless), run per vertex.
+  const EM = new Float64Array(emit.length * 9); emit.forEach((e, i) => EM.set([e.p.x, e.p.y, e.p.z, e.n.x, e.n.y, e.n.z, e.w.x, e.w.y, e.w.z], i * 9));
+  function daylight(p, n, out){ let r = 0, g = 0, bl = 0; const px = p.x, py = p.y, pz = p.z, nx = n.x, ny = n.y, nz = n.z;
+    for (let i = 0; i < EM.length; i += 9){ const tx = EM[i] - px, ty = EM[i + 1] - py, tz = EM[i + 2] - pz, d2 = tx * tx + ty * ty + tz * tz + 0.35, d = Math.sqrt(d2), cp = (nx * tx + ny * ty + nz * tz) / d; if (cp <= 0) continue;
+      const cq = -(EM[i + 3] * tx + EM[i + 4] * ty + EM[i + 5] * tz) / d; if (cq <= 0) continue; const k = cp * cq / (Math.PI * d2); r += EM[i + 6] * k; g += EM[i + 7] * k; bl += EM[i + 8] * k; }
     const up = Math.max(0, -n.y) * 0.22;   // roof faces see the sunlit floor
     out.set(bounce.x + r + up, bounce.y + g + up * .98, bounce.z + bl + up * .95); return out; }
 

@@ -4,8 +4,8 @@
 // then sends the player an 'ended' event, as a single clip would. Start and end lie in silence, so seeking and stopping
 // a few hundredths of a second early or late is never heard. A clip with no cue plays from its own file, as before.
 const CUES = {};
-export async function loadCues(url){
-  try { const r = await fetch(url, { cache: 'no-cache' }); if (r.ok) Object.assign(CUES, (await r.json()).cues); } catch (e) {} }
+export async function loadCues(url, cache = 'no-cache'){   // cache: 'force-cache' when the previous page has just fetched it (js/warm.js)
+  try { const r = await fetch(url, { cache }); if (r.ok) Object.assign(CUES, (await r.json()).cues); } catch (e) {} }
 export const hasCue = src => !!CUES[src];
 
 const ST = new WeakMap();

@@ -4,31 +4,35 @@
 // camera rises and follows while the walls dissolve; the evidence lens dims every beat that does not rest on the chosen
 // kind of evidence. Journeys are data (gates/gate-02-gha-iv/journeys.json); this file is the engine.
 import * as THREE from 'three';
-import { buildGallery, daylitMaterial, muralMaterial, wallStrip, pictureCredits, roomGuide } from './gallery.js?v=202612010040';
-import { loadGate, buildGate, sharpen } from './gate.js?v=202612010040';
-import { createAtlas } from './atlas.js?v=202612010040';
-import { planMarkup, planView, planMeIn, planMeOn } from './plan.js?v=202612010040';
-import { loadCues, playClip } from './cues.js?v=202612010040';
-import { mountPlayer } from './player.js?v=202612010040';
+import { buildGallery, pic, DPR_TOP, cardFallbacks, daylitMaterial, muralMaterial, wallStrip, pictureCredits, roomGuide } from './gallery.js?v=202612061649';
+import { loadGate, buildGate, sharpen } from './gate.js?v=202612061649';
+import { createAtlas } from './atlas.js?v=202612061649';
+import { planMarkup, planView, planMeIn, planMeOn } from './plan.js?v=202612061649';
+import { loadCues, playClip } from './cues.js?v=202612061649';
+import { warm, cacheFor, startIII } from './warm.js?v=202612061649';
+import { walkCtl, walkToggle, walkRate, walkWheel, walkHold, walkDown, walkMove, walkUp, walkPauseUI } from './walkctl.js?v=202612061649';
+import { symbolSVG } from './brand.js?v=202612061649';
+import { mountPlayer } from './player.js?v=202612061649';
+import { governor } from './governor.js?v=202612061649';
 
 const $ = s => document.querySelector(s), Q = new URLSearchParams(location.search);
-const BUILD = '202612010040';   // tools/stamp_build.py: the same build on both pages
+const BUILD = '202612061649';   // tools/stamp_build.py: the same build on both pages
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x)), lerp = (a, b, t) => a + (b - a) * t, ease = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches || Q.has('reduced'), MANUAL = Q.has('manual');
 let awake = 3;   // seconds of drawing still owed (F-026, see drawIfNeeded); declared here because pictures can arrive before the loop is set up
-const SMALL = Math.min(innerWidth, innerHeight) < 700;
+const SMALL = Math.min(innerWidth, innerHeight) < 700 && Math.max(innerWidth, innerHeight) < 1100;   // F-009: a phone is small in both directions. A laptop browser window that is merely short (the founder's MacBook in the preview, 6 Dec: about 1290 × 610) is not a phone (js/gallery.js)
 let LANG = (Q.get('lang') || navigator.language || 'en').slice(0, 2) === 'fr' ? 'fr' : 'en';
 const UI = {
   en: { kick: 'Gallery IV · Africa, 1100–1600', room: 'Journeys of the age', lede: 'Between about 1100 and 1600, African kingdoms, empires and cities organised trade, faith and learning across the continent, and were linked to each other and to the world. Choose a journey: it is drawn on the floor beneath you.',
-    walkBack: '← Go back', walkSkip: 'Skip the walk →', begin: 'Begin', next: 'Next', prev: 'Back', play: 'Play', pause: 'Pause', playW: 'Journey', playA: 'Play the journey: the stops follow one another by themselves', pauseA: 'Pause the journey', lens: 'Evidence lens', all: 'All', again: 'Start again', list: 'All journeys', back1: 'Gallery III', brand: 'Portraits of Africa', langL: 'Language',
+    walkBack: '← Go back', walkSkip: 'Skip the walk →', walkHint: 'Scroll to hurry or to turn back · tap to pause', begin: 'Begin', next: 'Next', prev: 'Back', play: 'Play', pause: 'Pause', playW: 'Journey', playA: 'Play the journey: the stops follow one another by themselves', pauseA: 'Pause the journey', lens: 'Evidence lens', all: 'All', again: 'Start again', list: 'All journeys', back1: 'Gallery III', brand: 'Portraits of Africa', langL: 'Language',
     none: 'No beat in this journey rests on archaeology.', none_: k => `No beat in this journey rests on: ${k.toLowerCase()}.`, of: (n, N, k) => `${n} of ${N} beats rest on ${k.toLowerCase()}`, allN: N => `${N} beats · choose a kind of evidence to see what each part of the story rests on`,
     reduced: 'Reduced motion: the camera stays still and each stop appears in turn.', more: 'Read the story ▾', less: 'Hide the story ▴', listen: 'Listen', vnote: 'Read by a synthetic voice (Kokoro, af_heart), from the text of this stop.', vroom: 'Each journey can be heard, read by a synthetic voice.', shown: 'Shown', srcPage: 'source', close: 'Close', enlarge: 'Enlarge the image', step: (k, N) => `Stop ${k} of ${N}`, src: 'Source', stops: n => `${n} stops`,
     canvas: 'Gallery IV: a map of Africa inlaid in the floor; a journey is drawn across it, stop by stop',
-    wT: 'On the walls', wI: 'Around the room: the gallery’s title, a wall map that opens the atlas, 20 numbered plates from the book and 11 written portraits.', wallGo: 'Walk the walls →', atlasGo: 'Open the atlas', wback: 'Back to the room',
+    wT: 'On the walls', wI: 'Around the room: the gallery’s title, a wall map that opens the atlas, 20 numbered plates from the book and 11 written portraits.', wallGo: 'Walk the walls →', atlasGo: 'Open the atlas', wback: 'Back to the room', jroomS: 'The room', jcount: n => `${n} journeys · swipe for more`,
     no: 'No.', figure: 'In the book', credit: 'Credit', image: 'Image', noImage: 'Not shown until its rights are cleared; the wall carries its name.', recorded: 'What the sources record', tradition: 'Tradition and memory', view: 'Historians’ interpretation',
     uncertain: 'What remains uncertain', beyond: 'Beyond the book', source: 'Source', srcBook: 'UNESCO General History of Africa IV, ch.', likeness: 'Likeness', noLikeness: 'None shown: a written portrait, from the book.', places: 'Places on the map', of2: (k, N) => `${k} / ${N}`,
     enNote: '',
-    choose: 'Choose a journey', rback: 'Back to', rGate1: 'Gallery III', wvnote: 'Read by a synthetic voice (Kokoro, af_heart), from the text of this wall.', listenW: 'Listen',
+    choose: 'Choose a journey', rback: 'Back to', rGate1: 'Gallery III', rnext: 'Next', rGate5: 'Gallery V', soon: 'In preparation', here: 'You are here', dirB: 'Galleries', dirT: 'The Ribbon Loop', wvnote: 'Read by a synthetic voice (Kokoro, af_heart), from the text of this wall.', listenW: 'Listen',
     home: 'Gallery IV', homeL: 'Back to the Gallery IV room', help: 'How this gallery works', text: 'Text', hideText: 'Hide text', dockJ: 'Journeys', dockW: 'Walls', dockA: 'Atlas', dockP: 'Podcast', podK: 'Gallery IV · Podcast', podT: 'Journeys of the Age: Africa, 1100 to 1600', podAt: t => `Play resumes at ${t}.`, podS: m => `About ${m} minutes, two voices, the whole volume in eleven chapters.`, podN: 'Ama and Daniel are synthetic voices (Kokoro-82M). The background sounds and music were synthesised for this podcast in the manner of West African instruments (kora, balafon, hand drums), with desert, river, forest and ocean sounds; no recording is used. Every line rests on a chapter of UNESCO’s General History of Africa, volume IV.', podCh: 'Chapters', podTr: 'Transcript', close: 'Close', close: 'Close',
     passCap: 'The passage', passSub: 'From Gallery III into Gallery IV',
     wlK: 'Gallery IV · Africa, 1100–1600', wlT: 'Welcome to Gallery IV', wlP: 'Five centuries of African kingdoms, cities and roads, told from the UNESCO General History of Africa, vol. IV. Three ways to visit:',
@@ -37,19 +41,19 @@ const UI = {
       ['♪', 'Listening', 'Every journey, plate and portrait can be read aloud by a synthetic voice, in English or French.'],
       ['✥', 'Moving', 'The pad at the bottom left walks; drag the view to look around. The bar at the bottom shows the plan of the museum and every stop of the room: touch or slide it to go there. Swipe sideways to move along the walls or a journey. On a keyboard: the arrow keys.'],
       ['⌂', 'Coming back', 'At any time, the Gallery IV button at the top brings you back to the room.']], wlGo: 'Enter the room', wlCr: 'Picture credits' },
-  fr: { kick: 'Galerie IV · Afrique, 1100-1600', room: 'Voyages d’une époque', lede: 'Entre 1100 et 1600 environ, royaumes, empires et cités d’Afrique organisaient commerce, foi et savoir à travers le continent, reliés entre eux et au monde. Choisissez un voyage : il se dessine sur le sol, sous vos pieds.',
-    walkBack: '← Revenir', walkSkip: 'Passer la marche →', begin: 'Commencer', next: 'Suivant', prev: 'Retour', play: 'Lecture', pause: 'Pause', playW: 'Parcours', playA: 'Lire le parcours : les étapes se suivent seules', pauseA: 'Mettre le parcours en pause', lens: 'Loupe des sources', all: 'Tout', again: 'Recommencer', list: 'Tous les voyages', back1: 'Galerie III', brand: 'Portraits d’Afrique', langL: 'Langue',
+  fr: { kick: 'Galerie IV · Afrique, 1100–1600', room: 'Voyages d’une époque', lede: 'Entre 1100 et 1600 environ, royaumes, empires et cités d’Afrique organisaient commerce, foi et savoir à travers le continent, reliés entre eux et au monde. Choisissez un voyage : il se dessine sur le sol, sous vos pieds.',
+    walkBack: '← Revenir', walkSkip: 'Passer la marche →', walkHint: 'Défilez pour presser le pas ou revenir · touchez pour une pause', begin: 'Commencer', next: 'Suivant', prev: 'Retour', play: 'Lecture', pause: 'Pause', playW: 'Parcours', playA: 'Lire le parcours : les étapes se suivent seules', pauseA: 'Mettre le parcours en pause', lens: 'Loupe des sources', all: 'Tout', again: 'Recommencer', list: 'Tous les voyages', back1: 'Galerie III', brand: 'Portraits d’Afrique', langL: 'Langue',
     none: 'Aucune étape de ce voyage ne repose sur l’archéologie.', none_: k => `Aucune étape de ce voyage ne repose sur : ${k.toLowerCase()}.`, of: (n, N, k) => `${n} étapes sur ${N} reposent sur : ${k.toLowerCase()}`, allN: N => `${N} étapes · choisissez un type de source pour voir sur quoi repose chaque partie du récit`,
     reduced: 'Mouvement réduit : la caméra reste immobile et chaque étape apparaît à son tour.', more: 'Lire le récit ▾', less: 'Masquer le récit ▴', listen: 'Écouter', vnote: 'Lu par une voix de synthèse (Kokoro, ff_siwis), d’après le texte de cette étape.', vroom: 'Chaque voyage peut s’écouter, lu par une voix de synthèse.', shown: 'On voit', srcPage: 'source', close: 'Fermer', enlarge: 'Agrandir l’image', step: (k, N) => `Étape ${k} sur ${N}`, src: 'Source', stops: n => `${n} étapes`,
     canvas: 'Galerie IV : une carte de l’Afrique incrustée dans le sol ; un voyage s’y dessine, étape par étape',
-    wT: 'Sur les murs', wI: 'Autour de la salle : le titre de la galerie, une carte murale qui ouvre l’atlas, 20 planches numérotées du livre et 11 portraits écrits.', wallGo: 'Longer les murs →', atlasGo: 'Ouvrir l’atlas', wback: 'Retour à la salle',
+    wT: 'Sur les murs', wI: 'Autour de la salle : le titre de la galerie, une carte murale qui ouvre l’atlas, 20 planches numérotées du livre et 11 portraits écrits.', wallGo: 'Longer les murs →', atlasGo: 'Ouvrir l’atlas', wback: 'Retour à la salle', jroomS: 'La salle', jcount: n => `${n} voyages · faites glisser`,
     no: 'N°', figure: 'Dans le livre', credit: 'Crédit', image: 'Image', noImage: 'Non montrée tant que ses droits ne sont pas acquis\u202f; le mur porte son nom.', recorded: 'Ce que disent les sources', tradition: 'Tradition et mémoire', view: 'Interprétation des historiens',
     uncertain: 'Ce qui reste incertain', beyond: 'Au-delà du livre', source: 'Source', srcBook: 'UNESCO, Histoire générale de l’Afrique IV, chap.', likeness: 'Visage', noLikeness: 'Aucun\u202f: un portrait écrit, d’après le livre.', places: 'Lieux de la carte', of2: (k, N) => `${k} / ${N}`,
     enNote: 'Traduction française assistée par IA, relecture humaine en attente.',
-    choose: 'Choisir un voyage', rback: 'Retour', rGate1: 'Galerie III', wvnote: 'Lu par une voix de synthèse (Kokoro, ff_siwis), d’après le texte de ce mur.', listenW: 'Écouter',
+    choose: 'Choisir un voyage', rback: 'Retour', rGate1: 'Galerie III', rnext: 'Ensuite', rGate5: 'Galerie V', soon: 'En préparation', here: 'Vous êtes ici', dirB: 'Galeries', dirT: 'La boucle', wvnote: 'Lu par une voix de synthèse (Kokoro, ff_siwis), d’après le texte de ce mur.', listenW: 'Écouter',
     home: 'Galerie IV', homeL: 'Retour à la salle de la Galerie IV', help: 'Comment visiter cette galerie', text: 'Texte', hideText: 'Masquer', dockJ: 'Voyages', dockW: 'Murs', dockA: 'Atlas', dockP: 'Podcast', podK: 'Galerie IV · Podcast', podT: 'Voyages d’une époque : l’Afrique de 1100 à 1600', podAt: t => `La lecture reprend à ${t}.`, podS: m => `Environ ${m} minutes, deux voix, en anglais : tout le volume en onze chapitres.`, podN: 'Ama et Daniel sont des voix de synthèse (Kokoro-82M). Les sons et la musique de fond ont été synthétisés pour ce podcast à la manière d’instruments d’Afrique de l’Ouest (kora, balafon, tambours), avec des sons de désert, de fleuve, de forêt et d’océan ; aucun enregistrement n’est utilisé. Chaque phrase repose sur un chapitre du volume IV de l’Histoire générale de l’Afrique (UNESCO).', podCh: 'Chapitres', podTr: 'Transcription (en anglais)', close: 'Fermer', close: 'Fermer',
     passCap: 'Le passage', passSub: 'De la Galerie III à la Galerie IV',
-    wlK: 'Galerie IV · Afrique, 1100-1600', wlT: 'Bienvenue dans la Galerie IV', wlP: 'Cinq siècles de royaumes, de cités et de routes africaines, racontés d’après l’Histoire générale de l’Afrique de l’UNESCO, vol. IV. Trois façons de visiter\u202f:',
+    wlK: 'Galerie IV · Afrique, 1100–1600', wlT: 'Bienvenue dans la Galerie IV', wlP: 'Cinq siècles de royaumes, de cités et de routes africaines, racontés d’après l’Histoire générale de l’Afrique de l’UNESCO, vol. IV. Trois façons de visiter\u202f:',
     wlL: [['◎', 'Les voyages au sol', 'Choisissez l’un des 14 voyages\u202f: il se dessine étape par étape sur la carte de l’Afrique incrustée dans le sol. Chaque étape dit sur quoi elle repose (source écrite, tradition, archéologie ou débat)\u202f; la loupe des sources les fait ressortir.'],
       ['▭', 'Les murs', 'Autour de la salle\u202f: 20 planches du livre, 11 portraits écrits et une carte murale qui ouvre l’atlas.'],
       ['♪', 'L’écoute', 'Chaque voyage, chaque planche et chaque portrait peut être lu par une voix de synthèse, en français ou en anglais.'],
@@ -60,22 +64,30 @@ const lz = o => o ? (o[LANG] ?? o.en ?? o) : '';
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 // ---------------- data ----------------
-const [CFG, DATA] = await Promise.all(['config/museum.json', 'gates/gate-02-gha-iv/journeys.json'].map(u => fetch(u, { cache: 'no-cache' }).then(r => r.json())));
+// F-025 ("a 4 s freeze from III to IV"): every file this page reads at start is asked for at once, not one after another (seven waits in a row
+// before), and read from the browser's cache when Gallery III's page has just fetched it during the walk here (js/warm.js).
+const gj = (u, bad) => fetch(u, { cache: cacheFor(u) }).then(r => r.ok ? r.json() : bad).catch(() => bad);
+const STARTP = { cfg: gj('config/museum.json'), data: gj('gates/gate-02-gha-iv/journeys.json'), voice: gj('gates/gate-02-gha-iv/voice/voice.json', null),
+  cues: loadCues('gates/gate-02-gha-iv/audio/cues.json', cacheFor('gates/gate-02-gha-iv/audio/cues.json')), notes: gj('gates/gate-02-gha-iv/notes/notes.json', null),
+  imgs: gj('gates/gate-02-gha-iv/stop-images.json', {}), wd: loadGate('gates/gate-02-gha-iv/walls', { noPodcast: true, cacheFor }), pod: gj('gates/gate-02-gha-iv/podcast.json', null),
+  font: document.fonts.load('400 64px "Playfair Display"').catch(() => {}) };
+const [CFG, DATA] = await Promise.all([STARTP.cfg, STARTP.data]);
 const MAP = DATA.map, KINDS = DATA.kinds;
 // the spoken stops (tools/tts_journeys.py): a synthetic voice, always disclosed on screen
-const VOICE = await fetch('gates/gate-02-gha-iv/voice/voice.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
+const VOICE = await STARTP.voice;
 // rights-cleared images for the stops (verified by the council, prepared by the crew); a stop without one shows none
-await loadCues('gates/gate-02-gha-iv/audio/cues.json');   // journeys and wall notes, joined (js/cues.js)
-const NOTES = await fetch('gates/gate-02-gha-iv/notes/notes.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
+await STARTP.cues;   // journeys and wall notes, joined (js/cues.js)
+const NOTES = await STARTP.notes;
 const hasNote = (lang, key) => !!(NOTES && NOTES.durations[lang] && NOTES.durations[lang][key]);
-const IMGS = await fetch('gates/gate-02-gha-iv/stop-images.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).then(d => d.images || {}).catch(() => ({}));
+const IMGS = await STARTP.imgs.then(d => (d && d.images) || {});
 // the room: the entrance arch faces Gate 1 and opens on the passage that leads back to it
 const ROOM = { id: 'gate-2', module: CFG.galleries.find(g => g.id === 'gate-2').module };   // config/museum.json: Gate 1's page builds the same room at the end of corridor 2
 
 // ---------------- renderer, sky, room ----------------
 const canvas = $('#gl'), R = new THREE.WebGLRenderer({ canvas, antialias: true });
 R.outputColorSpace = THREE.SRGBColorSpace; R.toneMapping = THREE.NeutralToneMapping; R.toneMappingExposure = 1.05; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.shadowMap.autoUpdate = false;
-R.setPixelRatio(Math.min(SMALL ? 1.5 : 2, devicePixelRatio || 1));
+const GOV = governor({ top: DPR_TOP, start: Q.get('q') === 'low' ? Math.min(DPR_TOP, 1) : DPR_TOP, apply: d => { R.setPixelRatio(d); resize(); wake(.2); } });   // F-009: lowers the sharpness when the device cannot keep up (js/governor.js)
+R.setPixelRatio(GOV.dpr);   // F-026: the same top sharpness as Gallery III's page (js/gallery.js)
 const SC = new THREE.Scene(), CAM = new THREE.PerspectiveCamera(60, 1, .05, 900);
 const L = CFG.light, E = CFG.environment || {}, skyGain = { value: L.skyGain };
 const sunDir = (() => { const uOff = -((E.seamAzimuthDeg ?? 0) * Math.PI / 180) / (2 * Math.PI), az = (E.sunU - uOff) * 2 * Math.PI, el = (E.sunElevationDeg ?? 40) * Math.PI / 180;
@@ -126,7 +138,11 @@ if (G1){ let prev = { grp: G1.grp, gal: G1.gal, id: 'history' }; const lineMat =
     const addN = (geo, mat) => { const o = new THREE.Mesh(geo, mat); o.receiveShadow = true; grp.add(o); SHELL.push(o); return o; };
     addN(gl.inner, shellMat); addN(gl.outer, shellMat); addN(gl.rim, shellMat); gl.reveals.forEach(x => addN(x, shellMat)); gl.coveGeo.forEach(x => addN(x, coveMat)); addN(gl.floor, floorMat); { const o = new THREE.Mesh(prev.gal.sill(E), floorMat); o.receiveShadow = true; prev.grp.add(o); SHELL.push(o); }   // the threshold where this corridor meets the curved wall of the room before
     gl.passages.forEach(p => { addN(p.vault, shellMat); if (p.arch.length && p.floor) addN(p.floor, floorMat); if (p.arch.length && p.lines) addN(p.lines, lineMat); });
-    prev = { grp, gal: gl, id }; } }
+    prev = { grp, gal: gl, id }; }
+  // F-025: beyond Gallery I's entrance this page has no Pavilion, and a patch of trees showed at the far end of the line of arches. The opening
+  // now ends in light, as the passages to the galleries in preparation do (about 40 × 22 px at 1280 px wide; the Pavilion stays on its own page).
+  { const E1 = prev.gal.arches.find(a => a.role === 'entrance'); if (E1 && prev.id === 'gallery-1'){ const no = prev.gal.wallNormalOut(E1.t), c = prev.gal.pt(E1.t, 1, 0).addScaledVector(no, 6);
+    const o = new THREE.Mesh(new THREE.PlaneGeometry(E1.hw * 2 + 4, (E1.height || 4.4) + 3), endMat); o.position.set(c.x, ((E1.height || 4.4) + 3) / 2 - .2, c.z); o.lookAt(o.position.clone().sub(no)); prev.grp.add(o); SHELL.push(o); } } }
 // F-030 (Compliance) and the founder's rule of 29 Nov: each gallery's "?" carries the credits of its own pictures; a line at the foot of
 // the list leads to the gallery next door, whose walls can be seen from here
 const SCR = CFG.wallStrips?.credits ? pictureCredits({ lang: LANG, own: { url: CFG.wallStrips.credits['gate-2'], room: CFG.galleries.find(g => g.id === 'gate-2').title }, others: G1 && G1.strip ? [{ url: CFG.wallStrips.credits.history, room: CFG.galleries.find(g => g.id === 'history').title }] : [] }) : null;
@@ -137,13 +153,24 @@ const GUIDE = roomGuide({ texts: { en: guideT('en'), fr: guideT('fr') }, lang: L
 const cardOpen = () => GUIDE.isOpen() || !!SCR?.isOpen();   // while a card is open the keys belong to it
 if (SCR) addEventListener('keydown', e => { if (SCR.isOpen()) e.stopImmediatePropagation(); }, true);   // while the list is open the keys belong to it (Escape closes it and does nothing else)
 corridorFloor.forEach(g => add(g, floorMat, false, true)); gal.passages.forEach(p => add(p.lines, new THREE.MeshBasicMaterial({ color: 0xa8854f }), false, false));
-gal.passages.forEach(p => Object.entries(p.murals).forEach(([k, g]) => SHELL.push(add(g, muralMaterial(p.arch.murals[k]), false, false))));   // the corridor's paintings (same corridor as Gate 1's far passage: the walls continue)
+gal.passages.forEach(p => Object.entries(p.murals).forEach(([k, g]) => SHELL.push(add(g, muralMaterial(p.arch.murals[k]), false, false))));
+// Gallery V's entrance (founder, 5 Dec: "Add an entrance for gallery 5 in gallery 4 as it is missing"): the far arch opens on a short
+// passage that ends in light, as Galleries I and II did before their rooms were built. A sign in it says which gallery this will be.
+// No exhibit, no picture: only the gallery's name, its period and "In preparation" (the closed-room signs of the index page).
+const G5 = (() => { const p = gal.passages.find(x => x.arch.to === 'gallery-5'), g5 = CFG.galleries.find(g => g.id === 'gallery-5'); if (!p || !g5) return null;
+  SHELL.push(add(p.end, endMat, false, false)); const c = document.createElement('canvas'); c.width = 1024; c.height = 352; const g = c.getContext('2d'), tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  const draw = () => { const l = LANG; g.fillStyle = '#f7f3ec'; g.fillRect(0, 0, 1024, 352); g.strokeStyle = '#b08d57'; g.lineWidth = 3; g.strokeRect(14, 14, 996, 324); g.textAlign = 'center';
+    g.fillStyle = '#9c7743'; g.font = '500 40px -apple-system, Segoe UI, Helvetica, Arial, sans-serif'; g.fillText(lz(g5.title).toUpperCase(), 512, 92, 940);
+    g.fillStyle = '#2b2219'; g.font = '400 86px "Playfair Display", Georgia, serif'; g.fillText(lz(g5.theme), 512, 208, 940);
+    g.fillStyle = '#6a5c4c'; g.font = 'italic 400 42px "Playfair Display", Georgia, serif'; g.fillText(l === 'fr' ? 'En préparation' : 'In preparation', 512, 286); tex.needsUpdate = true; wake(); };
+  draw(); const no = gal.wallNormalOut(p.arch.t), W = 3.4, m = new THREE.Mesh(new THREE.PlaneGeometry(W, W * 352 / 1024), new THREE.MeshBasicMaterial({ map: tex, transparent: true }));
+  m.position.copy(gal.pt(p.arch.t, 1, 0)).addScaledVector(no, (p.arch.length || 7.5) - .6).setY(2.05); m.lookAt(m.position.clone().sub(no)); SC.add(m); SHELL.push(m); return { draw, lang: LANG }; })();   // the corridor's paintings (same corridor as Gate 1's far passage: the walls continue)
 const sun = new THREE.DirectionalLight(new THREE.Color(...L.sunColor), L.sunIntensity); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
 Object.assign(sun.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, near: 20, far: 130 }); sun.position.copy(sunDir).multiplyScalar(60); sun.shadow.bias = -.0004; sun.shadow.normalBias = .03; SC.add(sun, sun.target);
 
 // ---------------- the walls: Gate 1's exhibition engine (gate.js) with this gate's plates, written portraits and atlas ----------------
 // They hang on the inner wall, so they dissolve with the shell when the camera rises over a journey.
-const WD = await loadGate('gates/gate-02-gha-iv/walls', { noPodcast: true });   // this gallery's podcast is read from its own folder: no file to look for here (it was a 404 at every load)
+const WD = await STARTP.wd;   // this gallery's podcast is read from its own folder: no file to look for here (it was a 404 at every load)
 const WT = {
   en: { kick: 'Terrafrika Museum · Gallery IV', t1: 'Africa, 1100–1600:', t2: 'Kingdoms, cities and roads', sub: 'Gold and salt, faith and learning, coast and ocean: a continent linked to itself and to the world',
     src: 'After UNESCO, General History of Africa, vol. IV (D. T. Niane, ed., 1984)', listen: 'Fourteen journeys are drawn on the floor of this room', enWall: '',
@@ -163,7 +190,7 @@ const shadowTex = (() => { const c = document.createElement('canvas'); c.width =
   g.putImageData(im, 0, 0); return new THREE.CanvasTexture(c); })();
 const focusFor = (w, base) => { const asp = innerWidth / innerHeight, vf = (SMALL && innerHeight > innerWidth ? 68 : 58) - 3, hf = 2 * Math.atan(Math.tan(vf * Math.PI / 360) * asp), need = (w / 2) / Math.tan(hf / 2) * (asp < 1 ? 1.08 : 1.0); return Math.max(base, Math.min(need, 11.5)); };
 const ATLAS_IMG = 'assets/gates/gate-01/atlas.jpg';   // the same relief and extent (20°W–60°E, 36°S–40°N) serve both gates
-const GATE = buildGate(WD, gal, { room: 'gate-2', add: addW, tint: wallTint, small: SMALL, lang: LANG, mapSrc: ATLAS_IMG, shadowTex, focusFor, dirty: () => wake(.4), wallPortraitImages: true, texts: WT, routes: WD.atlas.routes,
+const GATE = buildGate(WD, gal, { room: 'gate-2', justify: true, add: addW, tint: wallTint, small: SMALL, lang: LANG, mapSrc: ATLAS_IMG, shadowTex, focusFor, dirty: () => wake(.4), wallPortraitImages: true, texts: WT, routes: WD.atlas.routes,
   mapLabels: { left: WLEFT, dy: { Kangaba: -16, Niani: 16, Owo: -18, 'Igbo-Ukwu': 20, Kilwa: -6, Majorca: 22, Palermo: 18, Fez: 6 }, fr: { Majorca: 'Majorque', Palermo: 'Palerme', Fez: 'Fès', 'Lake Chad': 'Lac Tchad', 'Sierra Leone coast': 'Côte de Sierra Leone', Cairo: 'Le Caire', 'Bay of Boina': 'Baie de Boina', 'Benin City': 'Bénin', 'Great Zimbabwe': 'Grand Zimbabwe' } } });
 const WS = GATE.stations;
 
@@ -287,9 +314,10 @@ const camPos = new THREE.Vector3(), camLook = new THREE.Vector3(), wantPos = new
 const portrait = () => innerHeight > innerWidth;
 const OVER = () => ({ pos: new THREE.Vector3(0, portrait() ? 27 : 17.5, portrait() ? 6 : 9.5), look: new THREE.Vector3(0, 0, portrait() ? -.6 : -1.2) });
 const ENTRY = { pos: new THREE.Vector3(0, 1.62, 15.2), look: new THREE.Vector3(0, .2, 2) }, DOOR = { pos: new THREE.Vector3(0, 1.62, 20), look: new THREE.Vector3(0, 1.0, 8) };
-function shotAt(p, lift){ const z = (JR && cur >= 0 && JR.STOPS[cur].zoom) || JR?.J.zoom || 1, H = ((portrait() ? 8.6 : 6.8) + lift) * z, D = ((portrait() ? 3.4 : 4.8) + lift * .45) * z, sx = portrait() ? 0 : -H * .22, sz = portrait() ? H * .2 : 0;   // the stop sits right of the card, or above it on a phone
+function shotAt(p, lift){ const z = Math.max(ZMIN, (JR && cur >= 0 && JR.STOPS[cur].zoom) || JR?.J.zoom || 1), H = ((portrait() ? 8.6 : 6.8) + lift) * z, D = ((portrait() ? 3.4 : 4.8) + lift * .45) * z, sx = portrait() ? 0 : -H * .22, sz = portrait() ? H * .2 : 0;   // the stop sits right of the card, or above it on a phone
   return { pos: new THREE.Vector3(p.x + sx, H, p.z + D + sz), look: new THREE.Vector3(p.x + sx, 0, p.z - .3 + sz) }; }
 const matches = k => lens === 'all' || JR.STOPS[k].kind === lens;
+const ZMIN = .8;   // F-027 (founder: yes, 5 Dec): close views (zoom .42 to .7) showed a blurred patch of the floor map, 93 px to the metre; the camera now stays at .8 of its height or more
 camPos.copy(REDUCED ? ENTRY.pos : DOOR.pos); camLook.copy(REDUCED ? ENTRY.look : DOOR.look);
 
 function go(k){ if (!JR || k < 0 || k >= JR.STOPS.length) return; const was = cur; cur = k; phase = 'stop'; syncInert(); dwellT = 0; stopVoice(); wantSpeak = voiceOn;
@@ -321,9 +349,11 @@ function arriveStep(dt){ ARR.t += dt; const W = ARR.walk ? 3.4 : 0, S = 3.2, t =
   wantPos.set(0, 1.62, z); wantLook.set(0, 1.62 + Math.sin(pitch) * 5, z - Math.cos(pitch) * 5); fovNow = WIDE() + (NORMAL() - WIDE()) * k;
   if (v >= 1){ fovNow = null; Object.assign(WK, { x: 0, z, yaw: 0, pitch: -.1 }); phase = 'room'; arrived(); syncInert(); } }
 let LV = null;
+const warmIII = () => { const X = CFG.galleries.find(g => g.id === 'history')?.exhibit; return warm('index.html?v=' + BUILD + '&lang=' + LANG, X ? startIII(X) : []); };
 function toGate1(){ if (phase === 'leave') return; endArrival(); stopVoice(); playing = false; const url = 'index.html?v=' + BUILD + '&lang=' + LANG + '#from-gate-2';   // F-025: the language always goes with the visitor
+  warmIII();   // F-025: Gallery III's page and its data are fetched during the walk back
  
-  if (REDUCED || !G1){ podKeep(); location.href = url; return; }
+  if (!G1){ podKeep(); location.href = url; return; }   // F-018: with reduced motion the walk is kept too, gently (no widening of the view)
   stripShow(false); dropJourney(); cur = -1; wk = -1; document.body.classList.remove('on', 'walls'); welcome(false); setSheet(false); phase = 'leave'; document.body.classList.add('arriving'); syncInert();
   // Where Gallery III's page comes to rest (it left this when the visitor walked here; same window size only): the walk then ends there, at
   // rest, with the wide shot closed, and nothing moves after the page has changed. Without it, the walk ends in the wide shot as before.
@@ -336,12 +366,13 @@ function toGate1(){ if (phase === 'leave') return; endArrival(); stopVoice(); pl
   const f0 = CAM.getWorldDirection(new THREE.Vector3()), H = 0, T1 = Math.max(2, sweepAt * len / 1.6), T2 = Math.max(3.5, (1 - sweepAt) * len / 1.6);
   // F-023: the first turn takes the time its angle needs (at most the glide's own 55 degrees a second; before, a half turn in 1.2 s), and the walk waits for most of it
   const y0 = Math.atan2(-f0.x, -f0.z), tg0 = C.getTangentAt(.02), dY = Math.abs(((Math.atan2(-tg0.x, -tg0.z) - y0 + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI), TT = Math.max(1.2, dY * 1.5 / TURN), W0 = Math.max(0, TT - 1.2) * .6;
-  LV = { C, t: 0, H, T1, T2, T: W0 + T1 + H + T2, W0, TT, sweepAt, y0, p0: Math.atan2(f0.y, Math.hypot(f0.x, f0.z)), url: RET ? url + '-settled' : url, RET, done: false }; }
-function leaveStep(dt){ const F = LV; if (!F) return; F.t += dt; if (F.T - F.t < 2.5 && !F.done) soundOut(2.4); const t = Math.max(0, F.t - F.W0), e = x => x * x * (3 - 2 * x);
+  LV = { C, t: 0, H, T1, T2, T: W0 + T1 + H + T2, W0, TT, sweepAt, y0, p0: Math.atan2(f0.y, Math.hypot(f0.x, f0.z)), url: RET ? url + '-settled' : url, RET, done: false, W: walkCtl() }; pauseUI(); }
+function leaveStep(dt){ const F = LV; if (!F) return; const vR = F.done || F.skip ? 1 : walkRate(F.W, dt, walkHold(k => WK.keys.has(k) || WK.keys.has({ arrowup: 'ArrowUp', arrowdown: 'ArrowDown' }[k]))); F.t += dt * vR;   // F-022: the visitor sets the pace, and can walk it back
+  if (F.t <= 0 && vR < 0){ walkedBack(); return; } if (F.T - F.t < 2.5 && !F.done && vR > 0) soundOut(2.4); const t = Math.max(0, F.t - F.W0), e = x => x * x * (3 - 2 * x);
   const u = t < F.T1 ? F.sweepAt * e(t / F.T1) : t < F.T1 + F.H ? F.sweepAt : F.sweepAt + (1 - F.sweepAt) * e(clamp((t - F.T1 - F.H) / F.T2, 0, 1));
   const p = F.C.getPointAt(clamp(u, 0, 1)), tg = F.C.getTangentAt(clamp(u, 0, .999));
   let yaw = Math.atan2(-tg.x, -tg.z), pitch = -.08; const k = clamp(F.t / F.TT, 0, 1); yaw = F.y0 + (((yaw - F.y0 + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI) * e(k); pitch = F.p0 + (pitch - F.p0) * e(k);
-  const b = clamp((t - F.T1 + .6) / .9, 0, 1) * (1 - clamp((t - F.T1 - F.H + .6) / .9, 0, 1)); void b; fovNow = NORMAL() + (WIDE() - NORMAL()) * ease(clamp(t / 1.6, 0, 1));   // the wide shot of the corridors
+  const b = clamp((t - F.T1 + .6) / .9, 0, 1) * (1 - clamp((t - F.T1 - F.H + .6) / .9, 0, 1)); void b; fovNow = REDUCED ? NORMAL() : NORMAL() + (WIDE() - NORMAL()) * ease(clamp(t / 1.6, 0, 1));   // the wide shot of the corridors (F-018: none with reduced motion)
   const v = clamp((t - F.T1 - F.H) / F.T2, 0, 1), R = F.RET, kE = ease(clamp((v - .6) / .4, 0, 1)); pitch += ((R ? R.pitch : 0) - pitch) * kE;
   if (R){ yaw += (((R.yaw - yaw + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI) * kE; fovNow += (R.fov - fovNow) * ease(clamp((v - .7) / .3, 0, 1)); }   // turning to the view Gallery III's page rests in, the wide shot closing
   wantPos.copy(p); wantLook.set(p.x - Math.sin(yaw) * Math.cos(pitch) * 5, p.y + Math.sin(pitch) * 5, p.z - Math.cos(yaw) * Math.cos(pitch) * 5);
@@ -352,6 +383,11 @@ let walkShown = false; function walkOn(on){ if (on === walkShown) return; walkSh
 let noPicture = false;
 function skipLeave(){ if (phase !== 'leave' || !LV || LV.done || LV.skip) return; const F = LV; F.skip = true; walkOn(false); soundOut(.22); const w = $('#whiteout'); w.style.background = ''; w.classList.add('quick', 'on');
   setTimeout(() => { if (LV === F && !F.done){ noPicture = true; F.t = F.T; } }, 250); }
+// walked back to where the walk out began: the view is the one the visitor left, so the room simply resumes (F-022)
+function walkedBack(){ const F = LV; LV = null; fovNow = null; walkOn(false); soundBack(); document.body.classList.remove('arriving');
+  Object.assign(WK, { x: F.C.getPointAt(0).x, z: F.C.getPointAt(0).z, yaw: F.y0, pitch: F.p0, moved: false }); phase = 'room'; setSheet(false); shellUI(); render(); syncInert(); if (!greeted) arrived(); }
+const pauseUI = () => walkPauseUI(LV && LV.W, { pause: '❚❚', go: '▶' });
+function walkPause(){ if (phase !== 'leave' || !LV || LV.done || LV.skip) return; walkToggle(LV.W); pauseUI(); $('#wkPause').setAttribute('aria-label', LV.W.paused ? (LANG === 'fr' ? 'Reprendre la marche' : 'Continue the walk') : (LANG === 'fr' ? 'Mettre la marche en pause' : 'Pause the walk')); }
 function cancelLeave(){ if (phase !== 'leave' || !LV || LV.done || LV.skip) return; LV = null; fovNow = null; walkOn(false); soundBack(); document.body.classList.remove('arriving');
   const inside = camPos.z <= 11 && inRoom(camPos.x, camPos.z);   // still in the room: turn round on the spot. Already in the corridor: a short fade back to the room's door
   Object.assign(WK, { x: inside ? camPos.x : 0, z: inside ? camPos.z : 11, yaw: 0, pitch: -.1, moved: false }); phase = 'room'; if (!inside) dipTo(); setSheet(false); shellUI(); render(); syncInert(); if (!greeted) arrived(); }   // a visitor who turned back during the arrival still gets the welcome
@@ -366,7 +402,7 @@ function clipsFor(k){ if (!JR || k < 0) return []; const first = JR.STOPS.findIn
   if (k === first) L.push(`${JR.J.id}--intro`); L.push(`${JR.J.id}--${JR.STOPS[k].id}`); return L.filter(hasClip); }
 function stopVoice(){ vq = []; speaking = false; au.pause(); }
 // ---------------- the gate's podcast: two synthetic voices through the whole volume, with chapters and a transcript ----------------
-const POD = await fetch('gates/gate-02-gha-iv/podcast.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
+const POD = await STARTP.pod;
 const podA = document.getElementById('podA'); let podBack = null;
 const PLAYER = mountPlayer(podA, { lang: LANG, duration: () => (POD || {}).duration || 0, ensure: () => podSrc() });   // F-032 phase 5: the brand's player (js/player.js)
 const mmss = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
@@ -435,13 +471,14 @@ function syncInert(){ if (bgSaved) return; const room = phase === 'room';
   const set = (id, on) => { const el = $(id); el.inert = !on; if (id === '#intro' || id === '#dock') el.setAttribute('aria-hidden', String(!on)); };
   set('#intro', room && sheet); set('#dock', room); set('#beat', phase === 'stop'); set('#lensBox', phase === 'stop'); set('#wall', phase === 'wall'); set('#rail', room || phase === 'wall' || phase === 'stop'); }
 function cards(){ syncInert(); }
-function render(){ document.documentElement.lang = LANG; canvas.setAttribute('aria-label', ui('canvas'));
-  $('#kick').textContent = ui('kick'); $('#jt').textContent = ui('room'); $('#ji').textContent = ui('lede'); $('#back1').textContent = ui('back1'); $('#back1').setAttribute('aria-label', LANG === 'fr' ? 'Retour à la Galerie III' : 'Back to Gallery III'); document.querySelector('#top .langs').setAttribute('aria-label', ui('langL')); $('#wkBack').textContent = ui('walkBack'); $('#wkSkip').textContent = ui('walkSkip');
+function render(){ document.documentElement.lang = LANG; if (G5 && G5.lang !== LANG){ G5.lang = LANG; G5.draw(); } buildDir(); document.title = LANG === 'fr' ? 'Galerie IV · Afrique, 1100–1600 — Terrafrika' : 'Gallery IV · Africa, 1100–1600 — Terrafrika';   // F-028
+  canvas.setAttribute('aria-label', ui('canvas'));
+  $('#kick').textContent = ui('kick'); $('#jt').textContent = ui('room'); $('#ji').textContent = ui('lede'); $('#back1').textContent = ui('back1'); $('#back1').setAttribute('aria-label', LANG === 'fr' ? 'Retour à la Galerie III' : 'Back to Gallery III'); document.querySelector('#top .langs').setAttribute('aria-label', ui('langL')); $('#wkBack').textContent = ui('walkBack'); $('#wkSkip').textContent = ui('walkSkip'); $('#wkHint').textContent = ui('walkHint');
   $('#list').innerHTML = DATA.journeys.map(j => `<li><button data-j="${esc(j.id)}"><span class="t">${esc(lz(j.title))}</span><span class="d">${esc(lz(j.dates))} · ${esc(ui('stops')(j.stops.length))}</span><span class="g">${esc(ui('begin'))} →</span></button></li>`).join('');
   document.querySelectorAll('#list button').forEach(b => b.onclick = () => begin(b.dataset.j));
   $('#brandHome').setAttribute('aria-label', LANG === 'fr' ? 'Terrafrika — revenir au jardin' : 'Terrafrika — back to the garden');   // F-032 phase 5: the logo leads to the garden
   $('#credit').textContent = lz(MAP.credit); $('#vroom').textContent = VOICE ? ui('vroom') : ''; $('#rm').textContent = REDUCED ? ui('reduced') : ''; lensLabel();
-  lab('#prev', '‹', ui('prev'), '← ' + ui('prev')); lab('#jpick', '☰', ui('choose'), '☰'); lab('#jback', '↩', ui('list'), '↩ ' + ui('list')); $('#toList').textContent = ui('list'); uiPlay(); shellUI();
+  lab('#prev', '‹', ui('prev'), '← ' + ui('prev')); lab('#jpick', '☰', ui('choose'), '☰'); lab('#jback', '↩', ui('list'), '↩ ' + ui('list')); { const b = $('#jclose'); b.textContent = '↩ ' + (COMPACT() ? ui('jroomS') : ui('wback')); b.setAttribute('aria-label', ui('wback')); } $('#toList').textContent = ui('list'); uiPlay(); shellUI();
   $('#wT').textContent = ui('wT'); $('#wI').textContent = ui('wI'); $('#wallGo').textContent = ui('wallGo'); $('#atlasGo').textContent = ui('atlasGo'); renderWall();
   if (!JR || cur < 0) return; const STOPS = JR.STOPS, st = STOPS[cur];
   $('#lens').innerHTML = ['all', 'written', 'tradition', 'archaeology', 'debated'].map(k => { const n = STOPS.filter(s => s.kind === k).length;
@@ -449,8 +486,8 @@ function render(){ document.documentElement.lang = LANG; canvas.setAttribute('ar
   document.querySelectorAll('#lens button').forEach(b => b.onclick = () => { if (b.getAttribute('aria-disabled') === 'true'){ $('#lensSum').textContent = ui('none_')(lz(KINDS[b.dataset.k])); if (b.dataset.k === 'archaeology') $('#lensSum').textContent = ui('none'); return; } setLens(b.dataset.k); });
   $('#lensSum').textContent = lensText();
   $('#jn').textContent = `${lz(JR.J.title)} · ${lz(JR.J.dates)}`; $('#bi').textContent = cur === STOPS.findIndex((s, i) => matches(i)) ? `${lz(JR.J.intro)} ${lz(JR.J.route)}` : '';
-  const fg = $('#bfig'); fg.hidden = !st.img; fg.innerHTML = st.img ? `<img src="${esc(st.img.file)}" alt="${esc(lz(st.img.shown))}"><span aria-hidden="true">⤢ ${LANG === 'fr' ? 'Agrandir' : 'Enlarge'}</span>` : ''; fg.setAttribute('aria-label', ui('enlarge')); fg.onclick = () => { lbBack = fg; openImg(st); };   // F-032: the picture first and large
-  const th = $('#bthumb'); th.hidden = true; th.innerHTML = st.img ? `<img src="${esc(st.img.thumb || st.img.file)}" alt="">` : ''; th.setAttribute('aria-label', ui('enlarge')); th.onclick = () => openImg(st);
+  const fg = $('#bfig'); fg.hidden = !st.img; fg.innerHTML = st.img ? `<img src="${esc(pic(st.img.file))}" data-full="${esc(st.img.file)}" alt="${esc(lz(st.img.shown))}"><span aria-hidden="true">⤢ ${LANG === 'fr' ? 'Agrandir' : 'Enlarge'}</span>` : ''; fg.setAttribute('aria-label', ui('enlarge')); fg.onclick = () => { lbBack = fg; openImg(st); };   // F-032: the picture first and large
+  const th = $('#bthumb'); th.hidden = true; th.innerHTML = st.img ? `<img src="${esc(st.img.thumb || pic(st.img.file))}" data-full="${esc(st.img.thumb || st.img.file)}" alt="">` : ''; th.setAttribute('aria-label', ui('enlarge')); th.onclick = () => openImg(st);
   $('#bshown').innerHTML = st.img ? imgLine(st.img) : '';
   setCollapsed(collapsed); document.body.classList.toggle('lensOn', lens !== 'all'); voiceUI();
   $('#bp').textContent = lz(st.place); $('#bh').textContent = lz(st.head); $('#bt').textContent = lz(st.text);
@@ -469,7 +506,9 @@ document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { if (b.
   if (had && getComputedStyle(b).display === 'none') document.querySelector(`[data-lang]:not([data-lang="${LANG}"])`)?.focus({ preventScroll: true }); });   // the pressed button hides on a narrow screen: the focus goes to the one that remains
 langUI();
 addEventListener('keydown', e => { if (!$('#lightbox').hidden){ if (e.key === 'Escape') $('#lbClose').click(); return; }   // nothing else moves while a picture is enlarged
-  if (phase === 'leave'){ if (!e.repeat && LV && LV.t > .6){ if (e.key === 'Escape') cancelLeave(); else if ((e.key === 'Enter' || e.key === ' ') && !(e.target.closest && e.target.closest('button, a'))){ e.preventDefault(); skipLeave(); } } return; }   // during the walk out: Escape goes back, Enter or Space skips
+  if (phase === 'leave'){ if (['ArrowUp', 'ArrowDown', 'w', 'W', 's', 'S'].includes(e.key)){ e.preventDefault(); WK.keys.add(e.key.length === 1 ? e.key.toLowerCase() : e.key); return; }   // F-022: the arrows hurry the walk or walk it back
+    if (!e.repeat && LV && (LV.t > .6 || LV.W?.paused)){   // a walk paused in its first moments still answers the keys (Codex, #159)
+      if (e.key === 'Escape') cancelLeave(); else if (e.key === ' ' && !(e.target.closest && e.target.closest('button, a'))){ e.preventDefault(); walkPause(); } else if (e.key === 'Enter' && !(e.target.closest && e.target.closest('button, a'))){ e.preventDefault(); skipLeave(); } } return; }   // during the walk out: Escape goes back, Space pauses, Enter skips
   if (ATLAS.isOpen()) return; if (!$('#pod').hidden){ if (e.key === 'Escape') closePod(); return; } if (cardOpen()) return;
   if (phase === 'wall'){ if (e.key === 'ArrowRight') wallGo(wk + 1); else if (e.key === 'ArrowLeft') wallGo(wk - 1); else if (e.key === 'Escape') wallExit(); return; } if (!document.body.classList.contains('on')) return; if (e.key === 'ArrowRight') next(); else if (e.key === 'ArrowLeft') prev(); else if (e.key === 'Escape') toList(); });
 let sheet = false;   // the old vertical journeys sheet never opens by itself: journeys are chosen on the sideways strip at every size (declared before the first syncInert)
@@ -523,8 +562,8 @@ const sec = (h, t, c = '') => t ? `<div class="sec ${c}"><h4>${esc(h)}</h4><p>${
 const pad2 = n => String(n).padStart(2, '0');
 // a picture listed in walls/images.json (rights checked by the council): what it shows, its credit and licence always beside it
 // a picture on a sheet is shown as its own region of the sheet
-const wpic = m => { const r = m.sheet; if (!r) return `<img src="${esc(m.file)}" alt="${esc(lz(m.shown))}" loading="lazy">`;
-  return `<span class="wsheet" role="img" aria-label="${esc(lz(m.shown))}" style="aspect-ratio:${r.w}/${r.h};width:min(100%, calc(34vh * ${(r.w / r.h).toFixed(4)}));background-image:url('${esc(m.file)}');background-size:${(r.W / r.w * 100).toFixed(3)}% ${(r.H / r.h * 100).toFixed(3)}%;background-position:${(r.W > r.w ? r.x / (r.W - r.w) * 100 : 0).toFixed(3)}% ${(r.H > r.h ? r.y / (r.H - r.h) * 100 : 0).toFixed(3)}%"></span>`; };
+const wpic = m => { const r = m.sheet; if (!r) return `<img src="${esc(pic(m.file))}" data-full="${esc(m.file)}" alt="${esc(lz(m.shown))}" loading="lazy">`;
+  return `<span class="wsheet" role="img" aria-label="${esc(lz(m.shown))}" data-bgfull="${esc(m.file)}" style="aspect-ratio:${r.w}/${r.h};width:min(100%, calc(34vh * ${(r.w / r.h).toFixed(4)}));background-image:url('${esc(pic(m.file))}');background-size:${(r.W / r.w * 100).toFixed(3)}% ${(r.H / r.h * 100).toFixed(3)}%;background-position:${(r.W > r.w ? r.x / (r.W - r.w) * 100 : 0).toFixed(3)}% ${(r.H > r.h ? r.y / (r.H - r.h) * 100 : 0).toFixed(3)}%"></span>`; };
 const wfig = m => m ? `<figure class="wfig">${wpic(m)}<figcaption>${esc(ui('shown'))}${LANG === 'fr' ? '\u202f:' : ':'} ${esc(lz(m.shown))} · ${esc(m.credit)} · <a href="${esc(m.licenceUrl || '#')}" target="_blank" rel="noopener">${esc(m.licence || '')}</a></figcaption></figure>` : '';
 function wallCards(){ syncInert(); }
 function wallGo(k, keepFocus = false){ endArrival(); stripShow(false); if (phase === 'stop'){ stopVoice(); playing = false; cur = -1; document.body.classList.remove('on'); cards(false); dropJourney(); }   // from a journey (the atlas or a link): the journey closes first
@@ -548,7 +587,7 @@ function renderWall(){ if (wk < 0) return; const st = WS[wk], g = GATE.tx, colon
       <dl><dt>${esc(ui('source'))}</dt><dd>${esc(ui('srcBook'))} ${[].concat(d.ch).join(', ')}</dd><dt>${esc(ui('likeness'))}</dt><dd>${(WD.images?.portraits || {})[st.d.id] ? esc(lz(WD.images.portraits[st.d.id].shown)) : esc(ui('noLikeness'))}</dd></dl>`; }
   if (ui('enNote') && st.d && !st.d.fr) b = `<p class="note">Texte en anglais\u202f: traduction française en préparation.</p>` + b;
   else if (ui('enNote') && st.d) b += `<p class="note">${esc(ui('enNote'))}</p>`;
-  $('#wk').textContent = k; $('#wk').style.textTransform = st.kind === 'portrait' ? 'none' : ''; $('#wh').textContent = h; $('#wsub').textContent = sub; $('#wbody').innerHTML = b; $('#wall').scrollTop = 0;
+  $('#wk').textContent = k; $('#wk').style.textTransform = st.kind === 'portrait' ? 'none' : ''; $('#wh').textContent = h; $('#wsub').textContent = sub; $('#wbody').innerHTML = b; cardFallbacks($('#wbody')); $('#wall').scrollTop = 0;
   lab('#wprev', '‹', ui('prev'), '← ' + ui('prev')); lab('#wret', '↩', ui('wback'), '↩ ' + ui('wback')); wallVoiceUI(); lab('#wnext', '›', ui('next'), ui('next') + ' →'); setWCollapsed(wcollapsed); $('#wn').textContent = ui('of2')(wk + 1, WS.length); $('#wback').textContent = ui('wback');
   $('#wbody').querySelectorAll('[data-plate]').forEach(x => x.onclick = () => wallShow(plateK(+x.dataset.plate)));
   $('#wbody').querySelector('[data-atlas]')?.addEventListener('click', () => openAtlas());
@@ -571,20 +610,23 @@ function bgInert(on, keep = 'atlas'){ const els = [...document.body.children].fi
 // touching a piece on the wall goes to it; touching the wall map once it is in front of you opens the atlas at that place
 const RC = new THREE.Raycaster(), NDC = new THREE.Vector2(); let downAt = null;
 let lookFrom = null;
-canvas.addEventListener('pointerdown', e => { downAt = [e.clientX, e.clientY]; lookFrom = phase === 'room' ? [e.clientX, e.clientY, WK.yaw, WK.pitch] : null; });
-canvas.addEventListener('pointermove', e => { if (!lookFrom || !(e.buttons & 1) && e.pointerType === 'mouse') return; if (!lookFrom) return;
+canvas.addEventListener('pointerdown', e => { if (phase === 'leave'){ if (LV && !LV.done && !LV.skip){ walkDown(LV.W, e); try { canvas.setPointerCapture(e.pointerId); } catch (x) {} } return; }   // F-022: a tap pauses the walk out, a drag hurries it or walks it back
+  downAt = [e.clientX, e.clientY]; lookFrom = phase === 'room' ? [e.clientX, e.clientY, WK.yaw, WK.pitch] : null; });
+canvas.addEventListener('pointermove', e => { if (phase === 'leave'){ if (LV && LV.W) walkMove(LV.W, e); return; } if (!lookFrom || !(e.buttons & 1) && e.pointerType === 'mouse') return; if (!lookFrom) return;
   const k = 1.6 / Math.min(innerWidth, innerHeight); WK.yaw = lookFrom[2] + (e.clientX - lookFrom[0]) * k; WK.pitch = clamp(lookFrom[3] + (e.clientY - lookFrom[1]) * k * .8, -.75, .35); WK.moved = true; });
 addEventListener('pointerup', () => { lookFrom = null; });
 // F-025: the wheel and the trackpad mean something in Gallery IV too (they glide in Gallery III and did nothing here). In the room they walk:
 // forward and back, and sideways to turn. On a journey or at the walls one gesture goes to the next or the previous stop or piece, like a swipe;
 // a gesture counts once, and the next one starts after a fifth of a second of quiet (a trackpad goes on sending its coasting).
 let whAcc = 0, whLock = false, whLast = 0;
-canvas.addEventListener('wheel', e => { e.preventDefault(); if (e.ctrlKey || phase === 'arrive' || phase === 'leave' || document.body.classList.contains('welcome')) return;
+canvas.addEventListener('wheel', e => { e.preventDefault(); if (phase === 'leave'){ if (LV && !LV.done && !LV.skip && !e.ctrlKey) walkWheel(LV.W, e.deltaY * (e.deltaMode === 1 ? 16 : 1)); return; }   // F-022: scrolling hurries the walk out or walks it back
+  if (e.ctrlKey || phase === 'arrive' || document.body.classList.contains('welcome')) return;
   const u = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1, dx = clamp(e.deltaX * u, -240, 240), dy = clamp(e.deltaY * u, -240, 240), side = Math.abs(dx) > Math.abs(dy);
   if (phase === 'room'){ if (side) WK.wt = clamp(WK.wt + dx / 400, -.6, .6); else WK.wf = clamp(WK.wf + dy / 200, -1, 1); return; }
   const now = performance.now(); if (now - whLast > 220){ whAcc = 0; whLock = false; } whLast = now; if (whLock) return; whAcc += side ? dx : dy;
   if (Math.abs(whAcc) > 50){ const fwd = whAcc > 0; whLock = true; whAcc = 0; if (phase === 'wall') wallGo(wk + (fwd ? 1 : -1), true); else if (fwd) next(); else prev(); } }, { passive: false });
-canvas.addEventListener('pointerup', e => { if (downAt && (phase === 'wall' || phase === 'stop')){ const dx = e.clientX - downAt[0], dy = e.clientY - downAt[1];   // a quick sideways swipe: next or previous piece / stop
+canvas.addEventListener('pointerup', e => { if (phase === 'leave'){ if (LV && LV.W && walkUp(LV.W)) walkPause(); return; }
+  if (downAt && (phase === 'wall' || phase === 'stop')){ const dx = e.clientX - downAt[0], dy = e.clientY - downAt[1];   // a quick sideways swipe: next or previous piece / stop
     if (Math.abs(dx) > 45 && Math.abs(dx) > 1.5 * Math.abs(dy)){ downAt = null; if (phase === 'wall') wallGo(wk + (dx < 0 ? 1 : -1)); else if (dx < 0) next(); else prev(); return; } }
   if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 8 || !(phase === 'room' || phase === 'wall')) return; downAt = null;
   NDC.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); RC.setFromCamera(NDC, CAM); const hit = RC.intersectObjects(GATE.pick, false)[0]; if (!hit || hit.distance > 30) return;
@@ -607,7 +649,7 @@ $('#wret').onclick = () => wallExit();
 function stripBuild(){ const sc = $('#jstrip .sc');
   sc.innerHTML = DATA.journeys.map(j => `<button role="listitem" data-j="${esc(j.id)}" aria-current="${!!(JR && JR.J.id === j.id)}"><span class="t">${esc(lz(j.title))}</span><span class="d">${esc(lz(j.dates))} · ${esc(ui('stops')(j.stops.length))}</span></button>`).join('');
   sc.querySelectorAll('button').forEach(b => b.onclick = () => { stripShow(false); begin(b.dataset.j); });
-  $('#jstrip').setAttribute('aria-label', ui('choose')); }
+  $('#jstrip').setAttribute('aria-label', ui('choose')); $('#jstrip').dataset.count = ui('jcount')(DATA.journeys.length); }
 function stripShow(on){ const st = $('#jstrip'); st.hidden = !on; $('#jpick').setAttribute('aria-expanded', String(on)); $('#dockJ').setAttribute('aria-pressed', String(on || (sheet && !COMPACT())));
   if (on){ stripBuild(); const c = st.querySelector('[aria-current=true]') || st.querySelector('.sc button'); c?.scrollIntoView({ inline: 'center', block: 'nearest' }); c?.focus({ preventScroll: true }); } }
 $('#jstrip').querySelectorAll('.sx').forEach(b => b.onclick = () => { const sc = $('#jstrip .sc'); sc.scrollBy({ left: +b.dataset.d * sc.clientWidth * .8, behavior: REDUCED ? 'auto' : 'smooth' }); });
@@ -617,6 +659,7 @@ $('#jstrip').addEventListener('keydown', e => { const bs = [...$('#jstrip').quer
   if (j === null) return; e.preventDefault(); e.stopPropagation(); const b = bs[clamp(j, 0, bs.length - 1)]; b?.focus(); b?.scrollIntoView({ inline: 'nearest', block: 'nearest' }); });
 $('#jpick').onclick = () => stripShow($('#jstrip').hidden);
 $('#jback').onclick = () => { stripShow(false); toList(); stripShow(true); };
+$('#jclose').onclick = () => toList();   // back to the room, as Gallery III's card does
 
 // ---------------- the rail: a plan of the museum (sliding with the visitor) and every stop of the room on one track ----------------
 // In the room and on the walls, the stops are the 33 wall stations; in a journey, they are its stops. Touch or drag to go.
@@ -626,6 +669,7 @@ const railItems = () => phase === 'stop' && JR ? JR.STOPS.map((st, i) => ({ kind
 function railBuild(){ const it = railItems(), N = it.length; railMode = phase === 'stop' && JR ? 'j:' + JR.J.id : 'w'; railK = -2;
   $('#rTrack .ticks').innerHTML = it.map((x, i) => `<i class="k-${x.kind}" style="left:${(N > 1 ? i / (N - 1) * 100 : 50).toFixed(2)}%"></i>`).join(''); $('#rTrack').setAttribute('aria-valuemax', N);
   $('#rTrack').setAttribute('aria-label', phase === 'stop' && JR ? lz(JR.J.title) : ui('wT'));
+  $('#rNext small').textContent = ui('rnext'); $('#rNext b').textContent = ui('rGate5'); $('#rNext').setAttribute('aria-disabled', 'true'); $('#rNext').setAttribute('aria-label', `${ui('rnext')}: ${ui('rGate5')}, ${ui('soon')}`); $('#rNext').title = ui('soon');
   $('#rPrev small').textContent = ui('rback'); $('#rPrev b').textContent = ui('rGate1'); $('#rPrev').setAttribute('aria-label', `${ui('rback')} ${ui('rGate1')}`); $('#rPlan').setAttribute('aria-label', `${ui('rback')} ${ui('rGate1')}`); }
 function railNow(){ if (phase === 'stop') return cur; if (phase === 'wall') return wk; let k = 0, bd = 1e9; WS.forEach((w, i) => { const d = Math.hypot(w.centre.x - camPos.x, w.centre.z - camPos.z); if (d < bd){ bd = d; k = i; } }); return k; }
 function railUpdate(){ if ((phase === 'stop' && JR ? 'j:' + JR.J.id : 'w') !== railMode) railBuild(); const it = railItems(), N = it.length, k = railNow();
@@ -643,8 +687,21 @@ $('#rTrack').addEventListener('pointermove', e => { if (rScrub) railTo(e.clientX
 const rEnd = () => { rScrub = null; }; $('#rTrack').addEventListener('pointerup', rEnd); $('#rTrack').addEventListener('pointercancel', rEnd);
 $('#rTrack').addEventListener('keydown', e => { if (!(phase === 'room' || phase === 'wall' || phase === 'stop')) return; const d = ['ArrowRight', 'ArrowUp'].includes(e.key) ? 1 : ['ArrowLeft', 'ArrowDown'].includes(e.key) ? -1 : 0; if (!d) return; e.preventDefault(); e.stopPropagation(); railPulse();
   if (phase === 'stop'){ if (d > 0) next(); else prev(); } else wallGo(phase === 'wall' ? wk + d : railNow(), true); });
-$('#rPrev').onclick = $('#rPlan').onclick = () => { if (phase === 'leave') return; toGate1(); };   // also during the arrival: a visitor who came in by mistake can turn round at once (F-022)
-$('#wkBack').onclick = cancelLeave; $('#wkSkip').onclick = skipLeave;
+$('#rPrev').onclick = $('#rPlan').onclick = () => { if (phase === 'leave') return; toGate1(); };
+// F-025: Gallery V is not open yet: its rail button says so (a short note under the rail) and goes nowhere
+$('#rNext').onclick = () => { const n = $('#rNext'); n.classList.add('said'); n.querySelector('small').textContent = ui('soon'); clearTimeout(n._t); n._t = setTimeout(() => { n.classList.remove('said'); n.querySelector('small').textContent = ui('rnext'); }, 2200); };
+// F-025: the Galleries menu, as on Gallery III's page: the open rooms take the visitor there, the others say they are in preparation
+function buildDir(){ const d = $('#dir'), openIds = { people: 1, history: 1, 'gate-2': 1 }, galleryList = CFG.galleries.filter(g => !['nature', 'innovation', 'special'].includes(g.id));
+  d.innerHTML = `<h3>${esc(ui('dirT'))}</h3>` + galleryList.map(g => { const live = !!(openIds[g.id] || g.link), here = g.id === 'gate-2';
+    return `<button data-g="${g.id}" ${live ? '' : 'disabled'}><span class="sym">${symbolSVG(g.id, null, 22)}</span><span class="l">${esc(lz(g.link ? g.link.title : g.title))}</span><span class="t">${esc(lz(g.link ? g.title : g.theme))}</span><span class="s">${here ? esc(ui('here')) : live ? '→' : esc(ui('soon'))}</span></button>`; }).join('');
+  d.querySelectorAll('button[data-g]').forEach(b => b.onclick = () => { dirOn(false); const id = b.dataset.g, L = '?v=' + BUILD + '&lang=' + LANG;
+    if (id === 'history') toGate1(); else if (id === 'people'){ podKeep(); location.href = 'index.html' + L + '#from-themes'; } else { const g = CFG.galleries.find(x => x.id === id); if (g && g.link){ podKeep(); location.href = g.link.page + L; } } });
+  $('#dirBtn').innerHTML = `<span class="dsym" aria-hidden="true">${symbolSVG('gate-2', null, 16)}</span><span class="dl">${esc(ui('dirB'))}</span> ▾`; $('#dirBtn').setAttribute('aria-label', ui('dirB')); }
+function dirOn(on){ const d = $('#dir'); d.inert = !on; d.classList.toggle('on', on); $('#dirBtn').setAttribute('aria-expanded', String(on)); }
+$('#dirBtn').onclick = e => { e.stopPropagation(); dirOn(!$('#dir').classList.contains('on')); };
+addEventListener('pointerdown', e => { if ($('#dir').classList.contains('on') && !e.target.closest('#dir, #dirBtn')) dirOn(false); }, true);
+addEventListener('keydown', e => { if (e.key === 'Escape' && $('#dir').classList.contains('on')){ e.stopImmediatePropagation(); dirOn(false); $('#dirBtn').focus(); } }, true);   // also during the arrival: a visitor who came in by mistake can turn round at once (F-022)
+$('#wkBack').onclick = cancelLeave; $('#wkSkip').onclick = skipLeave; $('#wkPause').onclick = walkPause;
 
 // ---------------- frame ----------------
 const smooth = (v, want, dt, w) => v.lerp(want, 1 - Math.exp(-w * dt));
@@ -716,7 +773,7 @@ function tick(dt, draw = true){ clock += dt;
     if (playing && voiceOn && clipsFor(cur).length && travelT >= 1 && !speaking && !wantSpeak && clock - spokeAt > 1.4){ dwellT = 0; next(); }   // with the voice on, Play waits for it
   } else { cara.visible = fleet.visible = false;
     if (phase === 'arrive') arriveStep(dt);
-    else if (phase === 'leave'){ if (!SCR?.isOpen()) leaveStep(dt); if (LV) walkOn(LV.t > .6 && !LV.done && !LV.skip); }   // the walk waits while the credits are being read
+    else if (phase === 'leave'){ if (!SCR?.isOpen()) leaveStep(dt); if (LV) walkOn((LV.t > .6 || LV.W?.paused || LV.W?.push < -.05) && !LV.done && !LV.skip); }   // paused early: the bar shows, so its buttons can resume, go back or skip (Codex, #159)   // the walk waits while the credits are being read
     else if (phase === 'wall'){ const st = WS[wk], right = new THREE.Vector3(st.nIn.z, 0, -st.nIn.x);   // facing the wall (along −nIn): screen right
       // the piece is framed in the part of the screen the wall card leaves free: left of it, or above it on a phone
       const r = $('#wall').getBoundingClientRect(), side = !portrait(), cf = side ? clamp((innerWidth - r.left) / innerWidth, 0, .45) : clamp((innerHeight - r.top) / innerHeight, 0, .55);
@@ -738,11 +795,11 @@ function tick(dt, draw = true){ clock += dt;
   if (handoffNext){ const url = handoffNext; handoffNext = null; LEAVING = true; podKeep(); try { if (noPicture) sessionStorage.removeItem('tf-handoff'); else { R.render(SC, CAM); sessionStorage.setItem('tf-handoff', JSON.stringify({ img: canvas.toDataURL('image/jpeg', .72), t: Date.now() })); } } catch (e) {} noPicture = false; location.href = url; } }
 function resize(){ const W = innerWidth, H = innerHeight; R.setSize(W, H, false); CAM.aspect = W / H; CAM.fov = portrait() ? 68 : 58; CAM.updateProjectionMatrix(); }
 addEventListener('resize', () => { resize(); render(); setSheet(sheet); }); resize();
-await document.fonts.load('400 64px "Playfair Display"').catch(() => {});
+await STARTP.font;
 render(); R.shadowMap.needsUpdate = true;
 let last = performance.now();
-function frame(now){ const dt = Math.min(1 / 20, (now - last) / 1000); last = now; if (!LEAVING) tick(dt); requestAnimationFrame(frame); }
-if (Q.has('qa')) window.__j = { WALLM: WALLS, gal, DRAWN, wake, SCR, GUIDE, three: { R, SC, CAM, gal, G1 }, pickAt: (x, y) => { NDC.set(x / innerWidth * 2 - 1, -(y / innerHeight) * 2 + 1); RC.setFromCamera(NDC, CAM); const h = RC.intersectObjects(GATE.pick, false)[0]; return h ? h.object.userData.pick(h.uv) : null; }, wk: () => wk, wcollapsed: () => wcollapsed, tick: (dt = 1 / 60, n = 1) => { for (let i = 0; i < n; i++) tick(dt, i === n - 1); }, go, next, prev, setLens, begin, toList, journeys: () => DATA.journeys.map(j => j.id), wall: k => wallGo(k), wallExit, walk: () => ({ ...WK, keys: [...WK.keys] }), setWalk: (x, z, yaw, pitch = 0) => Object.assign(WK, { x, z, yaw, pitch, moved: true }), welcome, atlas: f => openAtlas(f), walls: () => WS.map(w => ({ kind: w.kind, label: w.label() })), voice: () => ({ on: voiceOn, src: au.src, paused: au.paused, t: au.currentTime, speaking, queue: vq.slice() }), state: () => ({ cur, head, lens, travelT, phase, j: JR?.J.id }) };
+function frame(now){ const dt = Math.min(1 / 20, (now - last) / 1000), f0 = DRAWN.frames; last = now; if (!LEAVING) tick(dt); GOV.frame(now, DRAWN.frames !== f0); requestAnimationFrame(frame); }
+if (Q.has('qa')) window.__j = { GOV, warm3: warmIII, leave: () => toGate1(), get LV(){ return LV; }, get phase(){ return phase; }, cam: () => [camPos.x, camPos.z], WALLM: WALLS, gal, DRAWN, wake, SCR, GUIDE, three: { R, SC, CAM, gal, G1 }, pickAt: (x, y) => { NDC.set(x / innerWidth * 2 - 1, -(y / innerHeight) * 2 + 1); RC.setFromCamera(NDC, CAM); const h = RC.intersectObjects(GATE.pick, false)[0]; return h ? h.object.userData.pick(h.uv) : null; }, wk: () => wk, wcollapsed: () => wcollapsed, tick: (dt = 1 / 60, n = 1) => { for (let i = 0; i < n; i++) tick(dt, i === n - 1); }, go, next, prev, setLens, begin, toList, journeys: () => DATA.journeys.map(j => j.id), wall: k => wallGo(k), wallExit, walk: () => ({ ...WK, keys: [...WK.keys] }), setWalk: (x, z, yaw, pitch = 0) => Object.assign(WK, { x, z, yaw, pitch, moved: true }), welcome, atlas: f => openAtlas(f), walls: () => WS.map(w => ({ kind: w.kind, label: w.label() })), voice: () => ({ on: voiceOn, src: au.src, paused: au.paused, t: au.currentTime, speaking, queue: vq.slice() }), state: () => ({ cur, head, lens, travelT, phase, j: JR?.J.id }) };
 if (MANUAL) tick(1 / 60); else requestAnimationFrame(frame);
 // Gallery III's page walks all the way to this room's first view (5 m inside, eyes a little down, the wide shot closed): nothing moves after
 // the page has changed. Before, its walk stopped in the wide shot and this page moved on for 3.2 s more (founder, 29 Nov).

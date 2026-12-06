@@ -6,7 +6,9 @@
  },
  "decisions": [
   "D-037",
-  "D-038"
+  "D-038",
+  "D-054",
+  "D-055"
  ],
  "type": {
   "name": "Outfit — \"terra\" 200, \"frika\" 500, tracking .02 em, lowercase",
@@ -147,6 +149,8 @@
   "The master symbol stands beside the name, or alone where the name cannot fit; never inside the word.",
   "Gallery symbols carry the gallery colour; the name beside them stays white or black.",
   "On dark grounds \"frika\" and the oculus may turn champagne.",
-  "Themed-room symbols are provisional (picked from the round 5 wall) until the founder chooses."
+  "Themed-room symbols are provisional (picked from the round 5 wall) until the founder chooses.",
+  "The horizon logo (D-054): the gate as a fine thread over the eight gallery colours, I to VIII in order; the only sign that mixes gallery colours. On dark: champagne thread, light, frika and sub-name. On light: the same in champagne-text, the darker gold (founder, 6 Dec 20:16). Below about 120 px wide, use the lockup without the thread.",
+  "The signature band (D-055): the eight gallery colours, I to VIII, once per page or slide (document opening, letterhead foot, application cover, slide cover, banner, partner strip, email signature, museum progress); never under or over the name. On dark grounds Galleries V and VI are lightened. Templates in assets/brand/templates (tools/brand_templates.py); the opening animation in assets/brand/motion (tools/brand_motion.py)."
  ]
 }

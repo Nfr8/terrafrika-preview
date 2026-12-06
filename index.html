@@ -1,158 +1,176 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Terrafrika · A museum of African history you can walk through</title>
-<meta name="description" content="Terrafrika: a museum of African history built for the screen, gallery by gallery, after UNESCO’s General History of Africa. Preview, December 2026.">
-<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terrafrika — a digital museum of Africa’s history (preview)</title>
+<meta name="description" content="Terrafrika: a museum of Africa’s history you walk through in the browser, built on UNESCO’s General History of Africa. Preview: Gallery IV, Africa 1100–1600.">
+<meta property="og:title" content="Terrafrika — a digital museum of Africa’s history (preview)">
+<meta property="og:description" content="Walk through the door into Gallery IV: Africa, 1100–1600.">
+<meta property="og:image" content="https://nfr8.github.io/terrafrika-preview/room-wide.webp">
 <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<meta name="robots" content="noindex">
+<!-- The threshold, second form (founder, 6 Dec 23:15: his choice, "more sophisticated and innovative", on a crystal white).
+     A pure white wall, a word of welcome and one door. The name is only ever the brand's own logo (brand.json: lockup, never redrawn); the door's rim is the brand's fine champagne thread over the band of the eight galleries (D-054, D-055). Light comes through the door and lies on a polished floor,
+     which mirrors it. Press and hold to walk: the walk has weight (it gathers speed and slows), the wall has thickness, the view
+     through the door shifts as the visitor moves their hand, a ring at the finger counts the way. Let go: the visitor steps back.
+     Past four fifths the walk finishes itself, through a breath of white light, and the page goes straight into Gallery IV: there is no page in between (founder, 6 Dec 23:38). Private proposal; the only pictures are the
+     Gallery IV still and the logo, from the landing page.
+     Public preview, 7 Dec (founder, 6 Dec 23:59, "Okay to all"): the home page of nfr8.github.io/terrafrika-preview; the walk ends in gate2.html on the same site;
+     the bar carries the plain lockup, so the eight-colour band shows once, at the sill (D-055); the door's thread in champagne-text (D-054);
+     a line names the source, the independence of the project and the AI-generated sky; the site's own fonts. -->
 <style>
-@font-face{font-family:'Outfit';font-weight:100 900;font-display:swap;src:url(fonts/outfit-latin-wght-normal.woff2) format('woff2-variations')}
-@font-face{font-family:'Outfit';font-weight:100 900;font-display:swap;src:url(fonts/outfit-latin-ext-wght-normal.woff2) format('woff2-variations');unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:'Outfit Variable';font-weight:100 900;font-display:swap;src:url(fonts/outfit-latin-wght-normal.woff2) format('woff2-variations')}
+@font-face{font-family:'Outfit Variable';font-weight:100 900;font-display:swap;src:url(fonts/outfit-latin-ext-wght-normal.woff2) format('woff2-variations');unicode-range:U+0100-024F,U+1E00-1EFF}
 @font-face{font-family:'Playfair Display';font-weight:400;font-display:swap;src:url(fonts/playfair-display-latin-400-normal.woff2) format('woff2')}
-@font-face{font-family:'Playfair Display';font-weight:400;font-style:italic;font-display:swap;src:url(fonts/playfair-display-latin-400-italic.woff2) format('woff2')}
-@font-face{font-family:'Playfair Display';font-weight:700;font-display:swap;src:url(fonts/playfair-display-latin-700-normal.woff2) format('woff2')}
-html{scroll-behavior:smooth}body{margin:0;background:#FBFAF7}
-a{color:#111111}a:hover{color:#5D574E}
-a:focus-visible{outline:2px solid #111111;outline-offset:3px}
-.dark a:focus-visible{outline-color:#D9C38E}
-@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
+<style>
+:root{--ink:#111;--stone:#5D574E;--ct:#7A6338;--g4:#B07A0C;--way:'Outfit Variable',Outfit,system-ui,sans-serif;--title:'Playfair Display',Georgia,serif;--read:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:#fff;color:var(--ink);font:16px/1.55 var(--read);overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--ct);outline-offset:4px}
+.label{font:400 11.5px/1.4 var(--way);letter-spacing:.28em;text-transform:uppercase}
+.bar{position:fixed;inset:0 0 auto 0;z-index:9;display:flex;justify-content:space-between;align-items:center;padding:10px max(3vw,12px);transition:opacity .6s}
+.bar img{height:26px;display:block}
+.bar button{padding:10px;min-height:44px;color:var(--stone)}
+.bar button[aria-pressed=true]{color:var(--ink);box-shadow:inset 0 -2px var(--ct)}
+#stage{position:fixed;inset:0;overflow:hidden;touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:#fff}
+#room{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;visibility:hidden}
+#view{position:absolute;inset:0;width:100%;height:100%}
+#welcome{position:absolute;left:50%;top:11vh;transform:translateX(-50%);width:min(760px,92vw);text-align:center;pointer-events:none}
+#welcome h1{font:400 clamp(32px,4.6vw,58px)/1.08 var(--title);margin:0 0 12px}
+#welcome .label{color:var(--ct);display:block;text-wrap:balance}
+#note{position:absolute;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);margin:0;white-space:nowrap;font-size:11.5px;line-height:1.5;color:var(--stone);text-align:center;pointer-events:none}
+#words{position:absolute;left:50%;bottom:6vh;transform:translateX(-50%);width:min(720px,90vw);text-align:center;pointer-events:none}
+#words p{margin:0;color:var(--stone)}
+#words i{display:inline-block;vertical-align:-1px;margin-right:12px;width:12px;height:12px;border-radius:50%;border:1.5px solid var(--ct);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.9);opacity:.25}}
+#walk{pointer-events:auto;display:block;margin:10px auto 0;padding:12px 4px;min-height:44px;font:500 14px var(--way);color:var(--stone);border-bottom:1px solid currentColor}
+#arrive{position:absolute;inset:auto 0 0 0;padding:10vh 24px 4vh;text-align:center;opacity:0;visibility:hidden;transition:opacity 1s .5s,visibility 0s .5s;
+  background:linear-gradient(to top,rgba(255,255,255,.98) 0,rgba(255,255,255,.95) 66%,rgba(255,255,255,0))}
+body.in #arrive{opacity:1;visibility:visible}
+body.in #stage{cursor:default}
+#arrive h2{font:400 clamp(34px,5.4vw,68px)/1.05 var(--title);margin:10px 0}
+#arrive p{margin:0 auto;max-width:540px;color:var(--stone)}
+.go{display:inline-flex;margin-top:18px;font:500 18px var(--way);text-decoration:none;color:inherit;padding:12px 0;border-bottom:2px solid var(--g4)}
+#again{display:block;margin:8px auto 0;font:400 13px var(--way);color:var(--stone);min-height:44px}
+#arrive .credit{font-size:11.5px}
+@media (max-width:860px){#note{white-space:normal;width:92vw;text-wrap:balance}#words{bottom:calc(6vh + 48px)}}
+@media (max-width:600px){#words{bottom:calc(4vh + 72px)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<main>
-<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif; color: #111111; background: #FBFAF7">
-
-<header style="max-width: 1240px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px">
-<a href="#top" aria-label="Terrafrika, home" style="display: flex; margin-right: auto"><img src="assets/brand/lockup.svg" alt="Terrafrika" style="height: 26px; display: block"></a>
-<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 6px 26px; font-family: Outfit, sans-serif; font-size: 15px">
-<a href="#museum" style="text-decoration: none; padding: 12px 0">The museum</a>
-<a href="#galleries" style="text-decoration: none; padding: 12px 0">Galleries</a>
-<a href="#crossing" style="text-decoration: none; padding: 12px 0">The Crossing</a>
-<a href="#rules" style="text-decoration: none; padding: 12px 0">How we tell history</a>
-</nav>
-<div style="display: flex; align-items: center; gap: 10px; font-family: Outfit, sans-serif; font-size: 14px">
-<a href="gate2.html" style="text-decoration: none; background: #111111; color: #FFFFFF; padding: 13px 22px; border-radius: 999px; font-weight: 500">Enter Gallery IV</a>
-</div>
-</header>
-
-<section id="top" style="max-width: 1240px; margin: 0 auto; padding: 40px 32px 72px; display: flex; flex-wrap: wrap; align-items: center; gap: 40px 64px">
-<div style="flex: 1 1 460px; min-width: 0">
-<div style="font-family: Outfit, sans-serif; font-size: 13px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: #7A6338">Unveiling Africa</div>
-<h1 style="font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: clamp(42px, 5.4vw, 72px); line-height: 1.05; margin: 18px 0 22px; letter-spacing: -.01em">A museum of African history you can walk through</h1>
-<p style="font-size: 19px; line-height: 1.6; margin: 0 0 32px; max-width: 34em; color: #2B2925">Enter a white pavilion, then walk through eight galleries that follow UNESCO’s <i>General History of Africa</i>, from the continent’s earliest history to Africa since 1935. Every card says what we know, how we know it, and on which page.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px; font-family: Outfit, sans-serif; font-size: 16px; font-weight: 500">
-<a href="gate2.html" style="text-decoration: none; background: #111111; color: #FFFFFF; padding: 15px 28px; border-radius: 999px">Enter Gallery IV</a>
-<a href="#rules" style="text-decoration: none; border: 1px solid #111111; padding: 14px 27px; border-radius: 999px">How we tell history</a>
-</div>
-</div>
-<figure style="flex: 1 1 420px; margin: 0; min-width: 0">
-<img src="img/relief.jpg" alt="The continent of Africa as a white relief: land in warm white, mountains in soft grey" style="width: 100%; display: block; border-radius: 14px">
-<figcaption style="font-family: Outfit, sans-serif; font-size: 13px; color: #5D574E; margin-top: 10px">The continent as the museum shows it before any line is drawn. Relief: Natural Earth (public domain).</figcaption>
-</figure>
-</section>
-
-<div aria-hidden="true" style="display: flex; height: 8px">
-<div style="flex: 1; background: #B8661F"></div><div style="flex: 1; background: #2F6FA8"></div><div style="flex: 1; background: #127C68"></div><div style="flex: 1; background: #B07A0C"></div>
-<div style="flex: 1; background: #2B3A7A"></div><div style="flex: 1; background: #A8235E"></div><div style="flex: 1; background: #D0543A"></div><div style="flex: 1; background: #0F6B77"></div>
-</div>
-
-<section id="museum" class="dark" style="background: #111111; color: #FFFFFF">
-<div style="max-width: 1240px; margin: 0 auto; padding: 88px 32px; display: flex; flex-wrap: wrap; gap: 48px 72px; align-items: flex-end">
-<blockquote style="flex: 1 1 520px; margin: 0; min-width: 0">
-<p style="font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: clamp(26px, 2.8vw, 36px); line-height: 1.35; margin: 0 0 22px">“Imagine a student in Cotonou stopping at a portrait in our gallery. She asks, ‘How do you know this about his life?’ We owe her an answer she can follow.”</p>
-<footer style="font-family: Outfit, sans-serif; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: #D9C38E">The T.org Manifesto</footer>
-</blockquote>
-<div style="flex: 1 1 380px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 28px; min-width: 0">
-<div style="border-top: 1px solid #FFFFFF; padding-top: 14px"><div style="font-family: Outfit, sans-serif; font-weight: 200; font-size: 60px; line-height: 1">8</div><div style="font-size: 15px; line-height: 1.45; color: #D6D2C9; margin-top: 10px">history galleries, one for each volume of the <i>General History of Africa</i></div></div>
-<div style="border-top: 1px solid #FFFFFF; padding-top: 14px"><div style="font-family: Outfit, sans-serif; font-weight: 200; font-size: 60px; line-height: 1">4</div><div style="font-size: 15px; line-height: 1.45; color: #D6D2C9; margin-top: 10px">rooms in the themed wing, to see Africa in other ways</div></div>
-<div style="border-top: 1px solid #FFFFFF; padding-top: 14px"><div style="font-family: Outfit, sans-serif; font-weight: 200; font-size: 60px; line-height: 1">13</div><div style="font-size: 15px; line-height: 1.45; color: #D6D2C9; margin-top: 10px">rooms on the route, each with its own colour and symbol</div></div>
-<div style="border-top: 1px solid #FFFFFF; padding-top: 14px"><div style="font-family: Outfit, sans-serif; font-weight: 200; font-size: 60px; line-height: 1">2</div><div style="font-size: 15px; line-height: 1.45; color: #D6D2C9; margin-top: 10px">languages, English and French</div></div>
-</div>
-</div>
-</section>
-
-<section id="galleries" style="max-width: 1240px; margin: 0 auto; padding: 96px 32px 80px">
-<div style="font-family: Outfit, sans-serif; font-size: 13px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: #7A6338">The route</div>
-<h2 style="font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.1; margin: 14px 0 16px">One pavilion, eight galleries, a wing of themed rooms</h2>
-<p style="font-size: 18px; line-height: 1.6; margin: 0 0 40px; max-width: 44em; color: #2B2925">Each room has its own colour and its own symbol, drawn from the three shapes of the building: the gate, the oculus and the horizon. The colour tells you where you are.</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px">
-<div style="display: flex; gap: 16px; align-items: center; background: #FFFFFF; border: 1px solid #E4E0D8; border-radius: 14px; padding: 16px"><img src="assets/brand/galleries/people.svg" alt="" style="width: 56px; height: 56px; flex: none; display: block"><span style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 17px">Main Pavilion</span><span style="font-size: 14px; color: #5D574E">Welcome and orientation</span><span style="font-family: Outfit, sans-serif; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #5D574E; margin-top: 2px; font-weight: 400">Not in this preview</span></span></div>
-<div style="display: flex; gap: 16px; align-items: center; background: #FFFFFF; border: 1px solid #E4E0D8; border-radius: 14px; padding: 16px"><img src="assets/brand/galleries/gallery-1.svg" alt="" style="width: 56px; height: 56px; flex: none; display: block"><span style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 17px">Gallery I</span><span style="font-size: 14px; color: #5D574E">Africa’s initial history</span><span style="font-family: Outfit, sans-serif; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #5D574E; margin-top: 2px; font-weight: 400">Not in this preview</span></span></div>
-<div style="display: flex; gap: 16px; align-items: center; background: #FFFFFF; border: 1px solid #E4E0D8; border-radius: 14px; padding: 16px"><img src="assets/brand/galleries/gallery-2.svg" alt="" style="width: 56px; height: 56px; flex: none; display: block"><span style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 17px">Gallery II</span><span style="font-size: 14px; color: #5D574E">Ancient civilisations of Africa</span><span style="font-family: Outfit, sans-serif; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #5D574E; margin-top: 2px; font-weight: 400">In preparation</span></span></div>
-<div style="display: flex; gap: 16px; align-items: center; background: #FFFFFF; border: 1px solid #E4E0D8; border-radius: 14px; padding: 16px"><img src="assets/brand/galleries/history.svg" alt="" style="width: 56px; height: 56px; flex: none; display: block"><span style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 17px">Gallery III</span><span style="font-size: 14px; color: #5D574E">Africa, 600–1100</span><span style="font-family: Outfit, sans-serif; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #5D574E; margin-top: 2px; font-weight: 400">Not in this preview</span></span></div>
-<a href="gate2.html" style="display: flex; gap: 16px; align-items: center; text-decoration: none; background: #FFFFFF; border: 2px solid #111111; border-radius: 14px; padding: 15px"><img src="assets/brand/galleries/gate-2.svg" alt="" style="width: 56px; height: 56px; flex: none; display: block"><span style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 17px">Gallery IV</span><span style="font-size: 14px; color: #5D574E">Africa, 1100–1600</span><span style="font-family: Outfit, sans-serif; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #111111; margin-top: 2px; font-weight: 600">Open · enter the gallery</span></span></a>
-<div style="display: flex; gap: 16px; align-items: center; background: #FFFFFF; border: 1px solid #E4E0D8; border-radius: 14px; padding: 16px"><img src="assets/brand/galleries/gallery-5.svg" alt="" style="width: 56px; height: 56px; flex: none; display: block"><span style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 17px">Gallery V</span><span style="font-size: 14px; color: #5D574E">Africa, 1500–1800</span><span style="font-family: Outfit, sans-serif; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #5D574E; margin-top: 2px; font-weight: 400">Planned</span></span></div>
-<div style="display: flex; gap: 16px; align-items: center; background: #FFFFFF; border: 1px solid #E4E0D8; border-radius: 14px; padding: 16px"><img src="assets/brand/galleries/gallery-6.svg" alt="" style="width: 56px; height: 56px; flex: none; display: block"><span style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 17px">Gallery VI</span><span style="font-size: 14px; color: #5D574E">Africa, 1800–1880</span><span style="font-family: Outfit, sans-serif; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #5D574E; margin-top: 2px; font-weight: 400">Planned</span></span></div>
-<div style="display: flex; gap: 16px; align-items: center; background: #FFFFFF; border: 1px solid #E4E0D8; border-radius: 14px; padding: 16px"><img src="assets/brand/galleries/gallery-7.svg" alt="" style="width: 56px; height: 56px; flex: none; display: block"><span style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 17px">Gallery VII</span><span style="font-size: 14px; color: #5D574E">Africa, 1880–1935</span><span style="font-family: Outfit, sans-serif; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #5D574E; margin-top: 2px; font-weight: 400">Planned</span></span></div>
-<div style="display: flex; gap: 16px; align-items: center; background: #FFFFFF; border: 1px solid #E4E0D8; border-radius: 14px; padding: 16px"><img src="assets/brand/galleries/gallery-8.svg" alt="" style="width: 56px; height: 56px; flex: none; display: block"><span style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 17px">Gallery VIII</span><span style="font-size: 14px; color: #5D574E">Africa since 1935</span><span style="font-family: Outfit, sans-serif; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #5D574E; margin-top: 2px; font-weight: 400">Planned</span></span></div>
-<div style="display: flex; gap: 16px; align-items: center; background: #FFFFFF; border: 1px solid #E4E0D8; border-radius: 14px; padding: 16px"><img src="assets/brand/galleries/themes.svg" alt="" style="width: 56px; height: 56px; flex: none; display: block"><span style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 17px">Themed experiences</span><span style="font-size: 14px; color: #5D574E">Africa, to scale · The Crossing</span><span style="font-family: Outfit, sans-serif; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #5D574E; margin-top: 2px; font-weight: 400">In development</span></span></div>
-<div style="display: flex; gap: 16px; align-items: center; background: #FFFFFF; border: 1px solid #E4E0D8; border-radius: 14px; padding: 16px"><img src="assets/brand/galleries/nature.svg" alt="" style="width: 56px; height: 56px; flex: none; display: block"><span style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 17px">Nature and Landscapes</span><span style="font-size: 14px; color: #5D574E">Themed room</span><span style="font-family: Outfit, sans-serif; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #5D574E; margin-top: 2px; font-weight: 400">Planned</span></span></div>
-<div style="display: flex; gap: 16px; align-items: center; background: #FFFFFF; border: 1px solid #E4E0D8; border-radius: 14px; padding: 16px"><img src="assets/brand/galleries/innovation.svg" alt="" style="width: 56px; height: 56px; flex: none; display: block"><span style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 17px">Innovation and Contemporary Africa</span><span style="font-size: 14px; color: #5D574E">Themed room</span><span style="font-family: Outfit, sans-serif; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #5D574E; margin-top: 2px; font-weight: 400">Planned</span></span></div>
-<div style="display: flex; gap: 16px; align-items: center; background: #FFFFFF; border: 1px solid #E4E0D8; border-radius: 14px; padding: 16px"><img src="assets/brand/galleries/special.svg" alt="" style="width: 56px; height: 56px; flex: none; display: block"><span style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><span style="font-family: Outfit, sans-serif; font-weight: 600; font-size: 17px">Special Exhibitions</span><span style="font-size: 14px; color: #5D574E">Themed room</span><span style="font-family: Outfit, sans-serif; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #5D574E; margin-top: 2px; font-weight: 400">Planned</span></span></div>
-</div>
-<p style="font-family: Outfit, sans-serif; font-size: 13px; color: #5D574E; margin: 20px 0 0">Preview, December 2026: Gallery IV is open; the other rooms are in preparation. Gallery IV can also be visited in French from its menu.</p>
-</section>
-
-<section id="crossing" style="background: #ECEAE4">
-<div style="max-width: 1240px; margin: 0 auto; padding: 96px 32px; display: flex; flex-wrap: wrap; gap: 48px 64px; align-items: center">
-<div style="flex: 1 1 420px; min-width: 0">
-<div style="display: flex; align-items: center; gap: 12px"><img src="assets/brand/galleries/themes.svg" alt="" style="width: 36px; height: 36px"><span style="font-family: Outfit, sans-serif; font-size: 13px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: #5D574E">Themed experiences · in development</span></div>
-<h2 style="font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.1; margin: 18px 0 8px">The Crossing</h2>
-<p style="font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 22px; color: #5D574E; margin: 0 0 20px">How Africa’s borders were made</p>
-<p style="font-size: 18px; line-height: 1.6; margin: 0 0 18px; color: #2B2925">The continent stands upright on the wall of a white hall; the sea is the wall itself. Today’s borders lift off and the clock goes back to 1415. Entry points appear where the <i>General History</i> dates them, seen from the African shore. The powers’ colours spread, then harden into empires, and the room closes on today’s map, every state with its date of independence.</p>
-<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 28px 0">
-<div style="border-top: 1px solid #111111; padding-top: 10px"><div style="font-family: Outfit, sans-serif; font-weight: 200; font-size: 40px">22</div><div style="font-size: 13px; color: #5D574E">dated maps</div></div>
-<div style="border-top: 1px solid #111111; padding-top: 10px"><div style="font-family: Outfit, sans-serif; font-weight: 200; font-size: 40px">60</div><div style="font-size: 13px; color: #5D574E">key events</div></div>
-<div style="border-top: 1px solid #111111; padding-top: 10px"><div style="font-family: Outfit, sans-serif; font-weight: 200; font-size: 40px">422</div><div style="font-size: 13px; color: #5D574E">entry points</div></div>
-<div style="border-top: 1px solid #111111; padding-top: 10px"><div style="font-family: Outfit, sans-serif; font-weight: 200; font-size: 40px">21</div><div style="font-size: 13px; color: #5D574E">steps</div></div>
-</div>
-
-</div>
-<figure style="flex: 1 1 460px; margin: 0; min-width: 0">
-<img src="img/clean-1914.jpg" alt="Africa in 1914: each empire drawn with a band inside its border; Ethiopia and Liberia in the African colour" style="width: 100%; display: block; border-radius: 14px">
-<figcaption style="font-family: Outfit, sans-serif; font-size: 13px; color: #5D574E; margin-top: 10px">1914, from the room’s development build. Map data: Cliopatria (Seshat), CC BY 4.0; Natural Earth.</figcaption>
-</figure>
-</div>
-</section>
-
-<section id="rules" style="max-width: 1240px; margin: 0 auto; padding: 96px 32px 88px">
-<div style="font-family: Outfit, sans-serif; font-size: 13px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: #7A6338">How we tell history</div>
-<h2 style="font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.1; margin: 14px 0 44px">Six rules every room keeps</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 40px 48px">
-<div style="border-top: 1px solid #111111; padding-top: 14px"><div style="font-family: Outfit, sans-serif; font-weight: 200; font-size: 30px; color: #7A6338">01</div><h3 style="font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: 24px; margin: 8px 0 8px">Every statement has a page</h3><p style="font-size: 16px; line-height: 1.6; margin: 0; color: #3F3A33">Facts are paraphrased from the <i>General History of Africa</i>, with volume, chapter and page, and checked against the books.</p></div>
-<div style="border-top: 1px solid #111111; padding-top: 14px"><div style="font-family: Outfit, sans-serif; font-weight: 200; font-size: 30px; color: #7A6338">02</div><h3 style="font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: 24px; margin: 8px 0 8px">Recorded, argued, reconstructed</h3><p style="font-size: 16px; line-height: 1.6; margin: 0; color: #3F3A33">What is recorded, what historians argue and what we reconstruct are kept apart, on the card and in our words.</p></div>
-<div style="border-top: 1px solid #111111; padding-top: 14px"><div style="font-family: Outfit, sans-serif; font-weight: 200; font-size: 30px; color: #7A6338">03</div><h3 style="font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: 24px; margin: 8px 0 8px">The African side on every card</h3><p style="font-size: 16px; line-height: 1.6; margin: 0; color: #3F3A33">Each arrival, treaty or battle names the African states and people involved, not only those who came from elsewhere.</p></div>
-<div style="border-top: 1px solid #111111; padding-top: 14px"><div style="font-family: Outfit, sans-serif; font-weight: 200; font-size: 30px; color: #7A6338">04</div><h3 style="font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: 24px; margin: 8px 0 8px">No invented likeness</h3><p style="font-size: 16px; line-height: 1.6; margin: 0; color: #3F3A33">No generated face as a portrait, no generated image as a record. Without an authentic image, the portrait is written.</p></div>
-<div style="border-top: 1px solid #111111; padding-top: 14px"><div style="font-family: Outfit, sans-serif; font-weight: 200; font-size: 30px; color: #7A6338">05</div><h3 style="font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: 24px; margin: 8px 0 8px">Pictures we may show</h3><p style="font-size: 16px; line-height: 1.6; margin: 0; color: #3F3A33">An image hangs only if it is openly licensed or permitted, and entered in the Rights Register with its credit.</p></div>
-<div style="border-top: 1px solid #111111; padding-top: 14px"><div style="font-family: Outfit, sans-serif; font-weight: 200; font-size: 30px; color: #7A6338">06</div><h3 style="font-family: 'Playfair Display', Georgia, serif; font-weight: 400; font-size: 24px; margin: 8px 0 8px">Open to everyone</h3><p style="font-size: 16px; line-height: 1.6; margin: 0; color: #3F3A33">Readable contrast, large targets, a still mode without motion, a plain reading version, and both languages.</p></div>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 20px 40px; margin-top: 56px; padding-top: 28px; border-top: 1px solid #E4E0D8; font-family: Outfit, sans-serif; font-size: 15px">
-<span style="display: flex; align-items: center; gap: 12px"><svg width="34" height="34" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="#111111" stroke-width="1.4"/><path d="M7 9.5h12M7 13h12M7 16.5h8" stroke="#111111" stroke-width="1.6"/></svg><span><b style="font-weight: 600">Written source</b></span></span>
-<span style="display: flex; align-items: center; gap: 12px"><svg width="34" height="34" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="#111111" stroke-width="1.4"/><circle cx="13" cy="13" r="5" fill="none" stroke="#111111" stroke-width="1.8"/></svg><span><b style="font-weight: 600">Tradition</b></span></span>
-<span style="display: flex; align-items: center; gap: 12px"><svg width="34" height="34" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="#111111" stroke-width="1.4"/><path d="M8.5 18V12a4.5 4.5 0 0 1 9 0v6M6.5 18h13" fill="none" stroke="#111111" stroke-width="1.6"/></svg><span><b style="font-weight: 600">Archaeology</b></span></span>
-<span style="display: flex; align-items: center; gap: 12px"><svg width="34" height="34" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="#111111" stroke-width="1.4"/><circle cx="13" cy="13" r="5.5" fill="none" stroke="#111111" stroke-width="1.6"/><path d="M13 7.5a5.5 5.5 0 0 1 0 11z" fill="#111111"/></svg><span><b style="font-weight: 600">Debated</b></span></span>
-<span style="color: #5D574E; align-self: center">Evidence is shown, not decorated: told apart by shape and by word.</span>
-</div>
-</section>
-
-<footer class="dark" style="background: #111111; color: #FFFFFF">
-<div style="max-width: 1240px; margin: 0 auto; padding: 72px 32px 40px; display: flex; flex-wrap: wrap; gap: 40px 64px; align-items: flex-start">
-<div style="flex: 1 1 320px"><img src="assets/brand/wordmark-on-dark.svg" alt="terrafrika — Unveiling Africa" style="width: 280px; display: block"></div>
-<div style="flex: 2 1 480px; font-size: 14px; line-height: 1.65; color: #D6D2C9">
-<p style="margin: 0 0 12px">Sources: UNESCO, <i>General History of Africa</i>, vols I–VIII, paraphrased, with the page on every card. Map data: Cliopatria, Seshat Global History Databank (CC BY 4.0); Natural Earth (public domain). Pictures in Gallery IV: public domain or Creative Commons, credited in the gallery (“?”). The voices in Gallery IV are synthetic (Kokoro) and say so. The sky, the landscape around the building and the paintings in the corridors are AI-generated illustrations, not historical records. Type: Playfair Display and Outfit (SIL Open Font Licence).</p>
-<p style="margin: 0; color: #D9C38E; font-family: Outfit, sans-serif; font-size: 13px; letter-spacing: .06em">Preview, December 2026. A work in progress: the museum opens gallery by gallery.</p>
-</div>
-</div>
-<div aria-hidden="true" style="display: flex; height: 6px">
-<div style="flex: 1; background: #B8661F"></div><div style="flex: 1; background: #2F6FA8"></div><div style="flex: 1; background: #127C68"></div><div style="flex: 1; background: #B07A0C"></div>
-<div style="flex: 1; background: #2B3A7A"></div><div style="flex: 1; background: #A8235E"></div><div style="flex: 1; background: #D0543A"></div><div style="flex: 1; background: #0F6B77"></div>
-</div>
-</footer>
-</div>
-
+<header class="bar"><img src="door-logo.svg" alt="Terrafrika">
+  <nav class="label" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="fr">FR</button></nav></header>
+<main id="stage">
+  <picture><source media="(max-aspect-ratio:1/1)" srcset="room-tall.webp"><img id="room" src="room-wide.webp" alt=""></picture>
+  <canvas id="view" role="img"></canvas>
+  <div id="welcome"><h1 data-t="wel"></h1><span class="label" data-t="welS"></span></div>
+  <div id="words"><p><i aria-hidden="true"></i><span data-t="hint"></span></p><button type="button" id="walk" data-t="walk"></button></div>
+  <p id="note" data-t="note"></p>
+  <div id="arrive">
+    <a class="go" id="go" href="gate2.html"><span data-t="go"></span></a>
+    <button type="button" id="again" data-t="again"></button>
+  </div>
 </main>
+<script>
+(() => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], RM = matchMedia('(prefers-reduced-motion: reduce)').matches, body = document.body;
+  const BAND = ['#B8661F', '#2F6FA8', '#127C68', '#B07A0C', '#2B3A7A', '#A8235E', '#D0543A', '#0F6B77'];   // the eight galleries, in the order of the volumes
+  const T = {
+    // the whole title in the title face; the brand's name is the logo in the bar (founder, 6 Dec 23:47)
+    wel: {en: 'Welcome to Terrafrika', fr: 'Bienvenue à Terrafrika'}, welS: {en: 'A digital museum of Africa’s history', fr: 'Un musée numérique de l’histoire de l’Afrique'},
+    hint: {en: 'Press and hold to enter. Let go to step back.', fr: 'Appuyez et maintenez pour entrer. Relâchez pour reculer.'},
+    walk: {en: 'Walk in for me', fr: 'Avancer pour moi'},
+    alt: {en: 'A white wall with one arched door, a word of welcome above it; through the door, Gallery IV: a round white room open to the sky, a map of Africa set in the floor.',
+          fr: 'Un mur blanc et une porte en arche, un mot de bienvenue au-dessus ; par la porte, la Galerie IV : une salle ronde et blanche ouverte sur le ciel, une carte de l’Afrique incrustée dans le sol.'},
+    ak: {en: 'Gallery IV', fr: 'Galerie IV'}, ah: {en: 'Africa, 1100–1600', fr: 'Afrique, 1100–1600'},
+    ap: {en: 'Five centuries of African kingdoms, cities and roads.', fr: 'Cinq siècles de royaumes, de cités et de routes africaines.'},
+    title: {en: 'Terrafrika — a digital museum of Africa’s history (preview)', fr: 'Terrafrika — un musée numérique de l’histoire de l’Afrique (aperçu)'},
+    note: {en: 'Preview, December 2026. An independent project built on UNESCO’s General History of Africa, vol. IV. The sky seen through the ceiling is an AI-generated illustration.',
+           fr: 'Aperçu, décembre 2026. Un projet indépendant fondé sur l’Histoire générale de l’Afrique de l’UNESCO, vol. IV. Le ciel vu par l’ouverture du plafond est une illustration générée par IA.'},
+    go: {en: 'Enter Gallery IV', fr: 'Entrer dans la Galerie IV'}, again: {en: 'Walk in again', fr: 'Entrer à nouveau'},
+    credit: {en: 'Gallery IV as built, rendered in the browser. The sky in the ceiling opening is a concept image. A proposal, private preview.',
+             fr: 'La Galerie IV telle qu’elle est construite, rendue dans le navigateur. Le ciel de l’ouverture du plafond est une image de concept. Une proposition, aperçu privé.'}
+  };
+  let lang = (new URLSearchParams(location.search).get('lang') || navigator.language || 'en').toLowerCase().startsWith('fr') ? 'fr' : 'en';
+  function setLang(l) { lang = l; document.documentElement.lang = l; document.title = T.title[l]; $$('[data-t]').forEach(e => { e.textContent = T[e.dataset.t][l]; });
+    $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === l))); cv.setAttribute('aria-label', T.alt[l]);
+    $('#go').href = 'gate2.html?lang=' + l; place(); }
+
+  const cv = $('#view'), c = cv.getContext('2d'), img = $('#room');
+  let W = 0, H = 0, w = 0, v = 0, hold = false, auto = false, last = 0, px = 0, py = 0, sx = 0, sy = 0, finger = null, running = false;
+  const wel = $('#welcome'); let ie = RM ? 1 : 0, t0 = 0;
+  const place = () => { const a0 = Math.min(W, H) * .21; wel.style.top = Math.max(64, H * .6 - a0 * 1.45 - wel.offsetHeight - a0 * .24) + 'px'; };
+  function size() { const r = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * r; cv.height = H * r; c.setTransform(r, 0, 0, r, 0, 0); place(); }
+  const arch = (x0, b, r, y1) => { c.beginPath(); c.moveTo(x0 - r, b); c.lineTo(x0 - r, y1); c.arc(x0, y1, r, Math.PI, 0); c.lineTo(x0 + r, b); c.closePath(); };
+  function room(s, ox, oy) { if (!img.naturalWidth) return; const k = Math.max(W / img.naturalWidth, H / img.naturalHeight) * s, dw = img.naturalWidth * k, dh = img.naturalHeight * k;
+    c.drawImage(img, (W - dw) / 2 + ox, (H - dh) * .45 + oy, dw, dh); }
+  function draw() {
+    const e = w * w * (3 - 2 * w), far = 1 - e, a0 = Math.min(W, H) * .21, a = a0 * Math.pow(Math.hypot(W, H) * 2.6 / a0, e), r = a / 2;
+    const bob = RM ? 0 : Math.sin(w * 52) * 2.4 * Math.min(1, Math.abs(v) * 5) * far;                      // the step of someone walking
+    const x0 = W / 2 - sx * a * .035, b = H * .6 + (a - a0) * .55 + bob - sy * a * .012, y1 = b - a * 1.45 + r, t = a * .055;
+    c.globalAlpha = 1; c.fillStyle = '#fff'; c.fillRect(0, 0, W, H);
+    // where the wall meets the floor, and the light that comes through the door and lies on it
+    let g = c.createLinearGradient(0, b, 0, b + a * .1); g.addColorStop(0, 'rgba(20,20,40,.07)'); g.addColorStop(1, 'rgba(20,20,40,0)'); c.fillStyle = g; c.fillRect(0, b, W, a * .1);
+    g = c.createLinearGradient(0, b, 0, b + a * 1.5); g.addColorStop(0, 'rgba(255,236,190,.75)'); g.addColorStop(1, 'rgba(255,236,190,0)'); c.fillStyle = g;
+    c.beginPath(); c.moveTo(x0 - r, b); c.lineTo(x0 + r, b); c.lineTo(x0 + r * 2.5 + sx * a * .3, b + a * 1.5); c.lineTo(x0 - r * 2.5 + sx * a * .3, b + a * 1.5); c.closePath(); c.fill();
+    // the floor is polished: it mirrors the door
+    c.save(); c.beginPath(); c.rect(0, b, W, H - b + 1); c.clip(); c.translate(0, 2 * b); c.scale(1, -1); arch(x0, b, r, y1); c.clip(); c.globalAlpha = .3;
+    c.translate(0, 2 * b - 2 * b); room(1 + .2 * far, sx * 26 * far, sy * 14 * far); c.restore();
+    g = c.createLinearGradient(0, b, 0, b + a * .95); g.addColorStop(0, 'rgba(255,255,255,.35)'); g.addColorStop(1, '#fff'); c.fillStyle = g; c.fillRect(0, b, W, Math.max(0, H - b));
+    // a glow on the wall around the door, then the door itself: the gallery beyond, set back by the thickness of the wall
+    c.save(); c.shadowColor = 'rgba(255,214,140,.55)'; c.shadowBlur = a * .28; c.fillStyle = '#fff'; arch(x0, b, r, y1); c.fill(); c.restore();
+    c.save(); arch(x0, b, r, y1); c.clip(); room(1 + .2 * far, sx * 26 * far, sy * 14 * far);
+    g = c.createLinearGradient(x0 - r, 0, x0 + r, 0); g.addColorStop(0, sx > 0 ? '#F4F4F7' : '#E6E6EC'); g.addColorStop(1, sx > 0 ? '#E6E6EC' : '#F4F4F7');
+    c.strokeStyle = g; c.lineWidth = 2 * t * (1 + Math.abs(sx) * .25); arch(x0 + sx * t * .5, b + t, r, y1); c.stroke(); c.restore();
+    c.strokeStyle = '#7A6338'; c.lineWidth = Math.max(1.4, a * .008); arch(x0, b, r, y1); c.stroke();   // champagne-text: the brand's gold on light grounds (D-054, amended)
+    // the band of the eight galleries is the sill of the door; the fourth, the one that is open, is lit
+    const bw = 2 * r * 1.615, sw = bw / 8, sh = Math.max(3, a * .022);
+    BAND.forEach((col, i) => { c.globalAlpha = i === 3 ? 1 : .55; c.fillStyle = col; c.fillRect(x0 - bw / 2 + i * sw, b - sh / 2, sw - Math.max(1, a * .006), sh); }); c.globalAlpha = 1;
+    // a ring at the finger counts the way
+    if (finger && hold && !auto && w < 1) { c.lineWidth = 1.5; c.strokeStyle = 'rgba(17,17,17,.14)'; c.beginPath(); c.arc(finger[0], finger[1], 30, 0, 7); c.stroke();
+      c.strokeStyle = '#111'; c.beginPath(); c.arc(finger[0], finger[1], 30, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.min(1, w / .8)); c.stroke(); }
+    // crossing: a breath of white light
+    const fl = RM ? 0 : Math.min(1, Math.max(0, (e - .8) / .12)) * (1 - Math.min(1, Math.max(0, (e - .93) / .07)));
+    if (fl > 0) { c.globalAlpha = fl * .9; c.fillStyle = '#fff'; c.fillRect(0, 0, W, H); c.globalAlpha = 1; }
+    if (ie < 1) { c.globalAlpha = 1 - ie; c.fillStyle = '#fff'; c.fillRect(0, 0, W, H); c.globalAlpha = 1; }
+    wel.style.opacity = Math.max(0, 1 - w * 5) * ie; wel.style.transform = `translateX(-50%) translateY(${(-w * 90 + (1 - ie) * 14).toFixed(1)}px)`;
+    $('#words').style.opacity = $('#note').style.opacity = Math.max(0, 1 - w * 5) * ie; document.querySelector('.bar').style.opacity = w > .5 && w < 1 ? 0 : 1;
+  }
+  function step(ts) {
+    const dt = last ? Math.min(.05, (ts - last) / 1000) : 0; last = ts; if (!t0) t0 = ts; if (!RM) { const q = Math.min(1, (ts - t0) / 1500); ie = q * q * (3 - 2 * q); }
+    const want = hold || auto ? 1 / 3 : -1 / 1.3; v += (want - v) * Math.min(1, dt * (RM ? 60 : 4.5)); w += v * dt * (RM && (hold || auto) ? 40 : 1);
+    if (w <= 0) { w = 0; if (v < 0) v = 0; } if (w > .8) auto = true; if (w >= 1) w = 1;
+    sx += (px - sx) * Math.min(1, dt * 6); sy += (py - sy) * Math.min(1, dt * 6);
+    draw();
+    if (w >= 1) { running = false; arrived(); return; }
+    requestAnimationFrame(step);
+  }
+  // the walk ends inside Gallery IV itself: the page goes there. Where a browser will not let a framed preview leave (or with ?nojump), one link is offered instead
+  const NOJUMP = new URLSearchParams(location.search).has('nojump');
+  function arrived() { if (navigator.vibrate) navigator.vibrate(18); if (!NOJUMP) { try { location.assign($('#go').href); } catch (err) {} } setTimeout(() => body.classList.add('in'), NOJUMP ? 0 : 1800); }
+  addEventListener('pageshow', ev => { if (ev.persisted) start(); });
+  function start() { body.classList.remove('in'); w = 0; v = 0; hold = auto = false; last = 0; finger = null; t0 = 0; if (!RM) ie = 0; if (!running) { running = true; requestAnimationFrame(step); } }
+  const stage = $('#stage');
+  stage.addEventListener('pointerdown', e => { if (e.target.closest('button,a') || body.classList.contains('in')) return; hold = true; finger = [e.clientX, e.clientY]; });
+  stage.addEventListener('pointermove', e => { px = e.clientX / W * 2 - 1; py = e.clientY / H * 2 - 1; if (hold) finger = [e.clientX, e.clientY]; });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(n => stage.addEventListener(n, () => { hold = false; }));
+  stage.addEventListener('contextmenu', e => e.preventDefault());
+  $('#walk').addEventListener('click', () => { auto = true; });
+  addEventListener('keydown', e => { if (e.code === 'Space' && !e.target.closest('button,a') && !body.classList.contains('in')) { hold = true; finger = null; e.preventDefault(); } });
+  addEventListener('keyup', e => { if (e.code === 'Space') hold = false; });
+  $('#again').addEventListener('click', start);
+  $$('[data-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+  addEventListener('resize', () => { size(); if (!running) draw(); });
+  setLang(lang); size();
+  const go = () => { start(); }; if (img.complete && img.naturalWidth) go(); else { img.addEventListener('load', go); img.addEventListener('error', go); }
+  window.__thr = {state: () => ({w, v, hold, auto, in: body.classList.contains('in')})};
+})();
+</script>
 </body>
 </html>
