@@ -4,8 +4,8 @@
 // Images are shown only when a rights-cleared file is listed for a plate; otherwise the wall carries its name.
 import * as THREE from 'three';
 
-import { GALLERY, symbolSVG } from './brand.js?v=202612061649';
-import { pic, picFallback } from './gallery.js?v=202612061649';
+import { GALLERY, symbolSVG } from './brand.js?v=202612132240';
+import { pic, picFallback } from './gallery.js?v=202612132240';
 
 // F-032 phase 4: the walls speak with the brand's voices — Outfit for kickers and places, Playfair for titles, the room's colour
 // where the old gold was (its dark shade for text), the atlas board on a deep shade of the room's colour. The room is the page's

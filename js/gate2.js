@@ -1,30 +1,41 @@
-// Gate 2 — Africa, 1100–1600 · "Journeys of the age" (D-020). Its own page, reached through Gate 1's far passage.
+// Gallery IV — Africa, 1100–1600 · "Journeys of the age" (D-020). Its own page, reached through Gallery III's far passage.
 // The room is the museum's own module (gallery.js); the period map is inlaid in the terrazzo. Each journey draws a line
 // of points between the places the book names, in order; points of light stand for the travellers (no figures); the
 // camera rises and follows while the walls dissolve; the evidence lens dims every beat that does not rest on the chosen
 // kind of evidence. Journeys are data (gates/gate-02-gha-iv/journeys.json); this file is the engine.
 import * as THREE from 'three';
-import { buildGallery, pic, DPR_TOP, cardFallbacks, daylitMaterial, muralMaterial, wallStrip, pictureCredits, roomGuide } from './gallery.js?v=202612061649';
-import { loadGate, buildGate, sharpen } from './gate.js?v=202612061649';
-import { createAtlas } from './atlas.js?v=202612061649';
-import { planMarkup, planView, planMeIn, planMeOn } from './plan.js?v=202612061649';
-import { loadCues, playClip } from './cues.js?v=202612061649';
-import { warm, cacheFor, startIII } from './warm.js?v=202612061649';
-import { walkCtl, walkToggle, walkRate, walkWheel, walkHold, walkDown, walkMove, walkUp, walkPauseUI } from './walkctl.js?v=202612061649';
-import { symbolSVG } from './brand.js?v=202612061649';
-import { mountPlayer } from './player.js?v=202612061649';
-import { governor } from './governor.js?v=202612061649';
+import { warmGPU, buildGallery, SKY_TINT, pic, DPR_TOP, cardFallbacks, daylitMaterial, muralMaterial, wallStrip, pictureCredits, roomGuide } from './gallery.js?v=202612132240';
+import { loadGate, buildGate, sharpen } from './gate.js?v=202612132240';
+import { createAtlas } from './atlas.js?v=202612132240';
+import { planMarkup, planView, planMeIn, planMeOn } from './plan.js?v=202612132240';
+import { loadCues, playClip } from './cues.js?v=202612132240';
+import { warm, cacheFor, startIII } from './warm.js?v=202612132240';
+import { walkCtl, walkToggle, walkRate, walkWheel, walkHold, walkDown, walkMove, walkUp, walkPauseUI } from './walkctl.js?v=202612132240';
+import { symbolSVG } from './brand.js?v=202612132240';
+import { mountPlayer } from './player.js?v=202612132240';
+import { governor } from './governor.js?v=202612132240';
+import { eraLight, floorDates } from './era.js?v=202612132240';
+import { corridorPanels } from './corridors.js?v=202612132240';
 
 const $ = s => document.querySelector(s), Q = new URLSearchParams(location.search);
-const BUILD = '202612061649';   // tools/stamp_build.py: the same build on both pages
+const BUILD = '202612132240';   // tools/stamp_build.py: the same build on both pages
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x)), lerp = (a, b, t) => a + (b - a) * t, ease = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches || Q.has('reduced'), MANUAL = Q.has('manual');
+// D-087, step 1 of the continuous museum (founder, 13 Dec 2026): Gallery III's page builds this room in advance, hidden inside itself
+// (embed), and shows it at the end of the walk, with no page to load. Hidden, this page draws once a second (so its pictures reach the
+// graphics card) and greets no one; shown, it runs as ever. Its walk back tells Gallery III's page instead of opening it, and its links
+// open in the museum's page (_parent, not _top: that page may itself sit in a frame, as in a preview). A walk back that is called off
+// tells that page too (tf-iv-stay), which gives Gallery IV its address back. Opened on its own, nothing changes.
+const EMBED = Q.has('embed') && window.parent !== window; let HIDDEN = EMBED, hiddenDraw = 0, readySent = false;
+const toParent = m => { try { window.parent.postMessage(m, location.origin); } catch (e) {} };
+const goTop = url => { if (EMBED) window.parent.location.href = url; else location.href = url; };   // the museum's page, which may itself sit in a frame
+if (EMBED){ const bt = document.createElement('base'); bt.target = '_parent'; document.head.appendChild(bt); }
 let awake = 3;   // seconds of drawing still owed (F-026, see drawIfNeeded); declared here because pictures can arrive before the loop is set up
 const SMALL = Math.min(innerWidth, innerHeight) < 700 && Math.max(innerWidth, innerHeight) < 1100;   // F-009: a phone is small in both directions. A laptop browser window that is merely short (the founder's MacBook in the preview, 6 Dec: about 1290 × 610) is not a phone (js/gallery.js)
 let LANG = (Q.get('lang') || navigator.language || 'en').slice(0, 2) === 'fr' ? 'fr' : 'en';
 const UI = {
   en: { kick: 'Gallery IV · Africa, 1100–1600', room: 'Journeys of the age', lede: 'Between about 1100 and 1600, African kingdoms, empires and cities organised trade, faith and learning across the continent, and were linked to each other and to the world. Choose a journey: it is drawn on the floor beneath you.',
-    walkBack: '← Go back', walkSkip: 'Skip the walk →', walkHint: 'Scroll to hurry or to turn back · tap to pause', begin: 'Begin', next: 'Next', prev: 'Back', play: 'Play', pause: 'Pause', playW: 'Journey', playA: 'Play the journey: the stops follow one another by themselves', pauseA: 'Pause the journey', lens: 'Evidence lens', all: 'All', again: 'Start again', list: 'All journeys', back1: 'Gallery III', brand: 'Portraits of Africa', langL: 'Language',
+    walkBack: '← Go back', walkFree: 'Walk freely', walkSkip: 'Skip the walk →', walkHint: 'Scroll to hurry or to turn back · tap to pause', begin: 'Begin', next: 'Next', prev: 'Back', play: 'Play', pause: 'Pause', playW: 'Journey', playA: 'Play the journey: the stops follow one another by themselves', pauseA: 'Pause the journey', lens: 'Evidence lens', all: 'All', again: 'Start again', list: 'All journeys', back1: 'Gallery III', brand: 'Portraits of Africa', langL: 'Language',
     none: 'No beat in this journey rests on archaeology.', none_: k => `No beat in this journey rests on: ${k.toLowerCase()}.`, of: (n, N, k) => `${n} of ${N} beats rest on ${k.toLowerCase()}`, allN: N => `${N} beats · choose a kind of evidence to see what each part of the story rests on`,
     reduced: 'Reduced motion: the camera stays still and each stop appears in turn.', more: 'Read the story ▾', less: 'Hide the story ▴', listen: 'Listen', vnote: 'Read by a synthetic voice (Kokoro, af_heart), from the text of this stop.', vroom: 'Each journey can be heard, read by a synthetic voice.', shown: 'Shown', srcPage: 'source', close: 'Close', enlarge: 'Enlarge the image', step: (k, N) => `Stop ${k} of ${N}`, src: 'Source', stops: n => `${n} stops`,
     canvas: 'Gallery IV: a map of Africa inlaid in the floor; a journey is drawn across it, stop by stop',
@@ -42,7 +53,7 @@ const UI = {
       ['✥', 'Moving', 'The pad at the bottom left walks; drag the view to look around. The bar at the bottom shows the plan of the museum and every stop of the room: touch or slide it to go there. Swipe sideways to move along the walls or a journey. On a keyboard: the arrow keys.'],
       ['⌂', 'Coming back', 'At any time, the Gallery IV button at the top brings you back to the room.']], wlGo: 'Enter the room', wlCr: 'Picture credits' },
   fr: { kick: 'Galerie IV · Afrique, 1100–1600', room: 'Voyages d’une époque', lede: 'Entre 1100 et 1600 environ, royaumes, empires et cités d’Afrique organisaient commerce, foi et savoir à travers le continent, reliés entre eux et au monde. Choisissez un voyage : il se dessine sur le sol, sous vos pieds.',
-    walkBack: '← Revenir', walkSkip: 'Passer la marche →', walkHint: 'Défilez pour presser le pas ou revenir · touchez pour une pause', begin: 'Commencer', next: 'Suivant', prev: 'Retour', play: 'Lecture', pause: 'Pause', playW: 'Parcours', playA: 'Lire le parcours : les étapes se suivent seules', pauseA: 'Mettre le parcours en pause', lens: 'Loupe des sources', all: 'Tout', again: 'Recommencer', list: 'Tous les voyages', back1: 'Galerie III', brand: 'Portraits d’Afrique', langL: 'Langue',
+    walkBack: '← Revenir', walkFree: 'Marcher librement', walkSkip: 'Passer la marche →', walkHint: 'Défilez pour presser le pas ou revenir · touchez pour une pause', begin: 'Commencer', next: 'Suivant', prev: 'Retour', play: 'Lecture', pause: 'Pause', playW: 'Parcours', playA: 'Lire le parcours : les étapes se suivent seules', pauseA: 'Mettre le parcours en pause', lens: 'Loupe des sources', all: 'Tout', again: 'Recommencer', list: 'Tous les voyages', back1: 'Galerie III', brand: 'Portraits d’Afrique', langL: 'Langue',
     none: 'Aucune étape de ce voyage ne repose sur l’archéologie.', none_: k => `Aucune étape de ce voyage ne repose sur : ${k.toLowerCase()}.`, of: (n, N, k) => `${n} étapes sur ${N} reposent sur : ${k.toLowerCase()}`, allN: N => `${N} étapes · choisissez un type de source pour voir sur quoi repose chaque partie du récit`,
     reduced: 'Mouvement réduit : la caméra reste immobile et chaque étape apparaît à son tour.', more: 'Lire le récit ▾', less: 'Masquer le récit ▴', listen: 'Écouter', vnote: 'Lu par une voix de synthèse (Kokoro, ff_siwis), d’après le texte de cette étape.', vroom: 'Chaque voyage peut s’écouter, lu par une voix de synthèse.', shown: 'On voit', srcPage: 'source', close: 'Fermer', enlarge: 'Agrandir l’image', step: (k, N) => `Étape ${k} sur ${N}`, src: 'Source', stops: n => `${n} étapes`,
     canvas: 'Galerie IV : une carte de l’Afrique incrustée dans le sol ; un voyage s’y dessine, étape par étape',
@@ -80,8 +91,8 @@ await STARTP.cues;   // journeys and wall notes, joined (js/cues.js)
 const NOTES = await STARTP.notes;
 const hasNote = (lang, key) => !!(NOTES && NOTES.durations[lang] && NOTES.durations[lang][key]);
 const IMGS = await STARTP.imgs.then(d => (d && d.images) || {});
-// the room: the entrance arch faces Gate 1 and opens on the passage that leads back to it
-const ROOM = { id: 'gate-2', module: CFG.galleries.find(g => g.id === 'gate-2').module };   // config/museum.json: Gate 1's page builds the same room at the end of corridor 2
+// the room: the entrance arch faces Gallery III and opens on the passage that leads back to it
+const ROOM = { id: 'gate-2', module: CFG.galleries.find(g => g.id === 'gate-2').module };   // config/museum.json: Gallery III's page builds the same room at the end of corridor 2
 
 // ---------------- renderer, sky, room ----------------
 const canvas = $('#gl'), R = new THREE.WebGLRenderer({ canvas, antialias: true });
@@ -100,8 +111,16 @@ SC.add(new THREE.Mesh(new THREE.SphereGeometry(600, 64, 32), new THREE.ShaderMat
   fragmentShader: `varying vec3 vDir; uniform sampler2D tSky; uniform sampler2D tPano; uniform float uOff; uniform float uTop; uniform float uSpan;
     void main(){ vec3 d = normalize(vDir); float el = degrees(asin(clamp(d.y, -1., 1.)));
       float a = atan(d.z, d.x) / 6.2831853 + uOff, u1 = fract(a), u2 = fract(a + .5) - .5, v = clamp((uTop - el) / uSpan, 0., 1.), u = fwidth(u1) <= fwidth(u2) + 1e-6 ? u1 : u2;
+      vec3 pano = texture2D(tPano, vec2(u, 1. - v)).rgb; float e = min(fract(u), 1. - fract(u)); pano = mix(pano, texture2D(tPano, vec2(-u, 1. - v)).rgb, .5 * (1. - smoothstep(0., .06, e))); float r = clamp(1. - el / 90., 0., 1.); vec2 h = length(d.xz) > 1e-4 ? normalize(d.xz) : vec2(0.);
+      gl_FragColor = vec4(mix(pano, texture2D(tSky, vec2(.5) + .5 * r * h).rgb, smoothstep(uTop - 44., uTop - 12., el)), 1.); }` })));
+// the sky lid over the oculi (gallery.js lid; founder, 13 Dec 2026): the panorama's trees only within a few degrees of the horizon
+const LIDS = [];
+const lidMat = new THREE.ShaderMaterial({ side: THREE.DoubleSide, uniforms: { tSky: { value: skyTex }, tPano: { value: panoTex }, uOff: { value: -((E.seamAzimuthDeg ?? 0) * Math.PI / 180) / (2 * Math.PI) }, uTop: { value: E.topDeg ?? 64.7 }, uSpan: { value: E.spanDeg ?? 120 } }, vertexShader: 'varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
+  fragmentShader: `varying vec3 vW; uniform sampler2D tSky; uniform sampler2D tPano; uniform float uOff; uniform float uTop; uniform float uSpan;
+    void main(){ vec3 d = normalize(vW - cameraPosition); float el = degrees(asin(clamp(d.y, -1., 1.)));
+      float a = atan(d.z, d.x) / 6.2831853 + uOff, u1 = fract(a), u2 = fract(a + .5) - .5, v = clamp((uTop - el) / uSpan, 0., 1.), u = fwidth(u1) <= fwidth(u2) + 1e-6 ? u1 : u2;
       vec3 pano = texture2D(tPano, vec2(u, 1. - v)).rgb; float r = clamp(1. - el / 90., 0., 1.); vec2 h = length(d.xz) > 1e-4 ? normalize(d.xz) : vec2(0.);
-      gl_FragColor = vec4(mix(pano, texture2D(tSky, vec2(.5) + .5 * r * h).rgb, smoothstep(uTop - 7., uTop - 1., el)), 1.); }` })));
+      gl_FragColor = vec4(mix(pano, texture2D(tSky, vec2(.5) + .5 * r * h).rgb, smoothstep(2., 12., el)), 1.); }` });
 const gal = buildGallery(ROOM, L), DAP = { sunDir, strength: .62 };
 const shellMat = daylitMaterial({ color: 0xf7f6f3, roughness: .93 }, skyGain, DAP);
 const floorMat = daylitMaterial({ color: 0xf6f5f2, roughness: .4 }, skyGain, DAP, { terrazzo: true });
@@ -109,13 +128,13 @@ const add = (geo, mat, cast = true, recv = true) => { const o = new THREE.Mesh(g
 // the walls and roof dissolve as the camera rises above them (the room opens to the sky), and return when it comes down
 const coveMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.06, 1.05, 1.03) }), endMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.35, 1.36, 1.38) }), SHELL = [];
 shellMat.transparent = coveMat.transparent = true;
-SHELL.push(add(gal.inner, shellMat), add(gal.outer, shellMat, true, false), add(gal.rim, shellMat)); gal.reveals.forEach(g => SHELL.push(add(g, shellMat)));
+SHELL.push(add(gal.inner, shellMat), add(gal.outer, shellMat, true, false), add(gal.rim, shellMat), LIDS[0] = add(gal.lid, lidMat, false, false)); gal.reveals.forEach(g => SHELL.push(add(g, shellMat)));
 gal.coveGeo.forEach(g => SHELL.push(add(g, coveMat, false, false)));
-gal.passages.forEach(p => { SHELL.push(add(p.vault, shellMat)); });   // no white end wall: Gate 1's flight fades at mid-corridor and this page starts there
+gal.passages.forEach(p => { SHELL.push(add(p.vault, shellMat)); });   // no white end wall: Gallery III's flight fades at mid-corridor and this page starts there
 const corridorFloor = gal.passages.map(p => p.floor);   // laid after the floor material exists (below)
-function shellFade(y){ const o = 1 - ease((y - 2.6) / 2.2); if (G1 && G1.strip){ G1.strip.mat.opacity = o; G1.strip.mesh.visible = o > .01; } shellMat.opacity = coveMat.opacity = o; shellMat.depthWrite = coveMat.depthWrite = o > .98; SHELL.forEach(m => m.visible = o > .01); WALLS.forEach(m => { m.material.opacity = m.userData.op0 * o; m.visible = o > .01; }); }
+function shellFade(y){ const o = 1 - ease((y - 2.6) / 2.2); LIDS.forEach(m => { if (m) m.visible = o > .5; }); if (G1 && G1.strip){ G1.strip.mat.opacity = o; G1.strip.mesh.visible = o > .01; } shellMat.opacity = coveMat.opacity = o; shellMat.depthWrite = coveMat.depthWrite = o > .98; SHELL.forEach(m => m.visible = o > .01); WALLS.forEach(m => { m.material.opacity = m.userData.op0 * o; m.visible = o > .01; }); }
 add(gal.floor, floorMat, false, true);
-// Gate 1's building at the far end of the corridor: the corridor opens on to the gate one came from, not on to the landscape.
+// Gallery III's building at the far end of the corridor: the corridor opens on to the gate one came from, not on to the landscape.
 // Architecture only (its exhibition lives on index.html); it dissolves with this room's shell when the camera rises.
 const G1 = (() => { const g1 = CFG.galleries.find(g => g.id === 'history'); if (!g1) return null; const A2 = gal.arches.find(a => a.to === 'history');
   const gal1 = buildGallery({ ...g1, secondary: true }, L), A1 = gal1.arches.find(a => a.to === 'gate-2'); if (!A1 || !A2) return null;
@@ -123,10 +142,10 @@ const G1 = (() => { const g1 = CFG.galleries.find(g => g.id === 'history'); if (
   const grp = new THREE.Group(); grp.rotation.y = Math.atan2(-no.x, -no.z) - Math.atan2(n1.x, n1.z); const w1r = w1.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), grp.rotation.y);
   grp.position.set(endP.x - w1r.x, 0.003, endP.z - w1r.z); SC.add(grp);
   const add1 = (geo, mat, cast = false, recv = true) => { const o = new THREE.Mesh(geo, mat); o.castShadow = cast; o.receiveShadow = recv; grp.add(o); return o; };
-  SHELL.push(add1(gal1.inner, shellMat), add1(gal1.outer, shellMat), add1(gal1.rim, shellMat)); gal1.reveals.forEach(x => SHELL.push(add1(x, shellMat))); gal1.coveGeo.forEach(x => SHELL.push(add1(x, coveMat, false, false)));
+  SHELL.push(add1(gal1.inner, shellMat), add1(gal1.outer, shellMat), add1(gal1.rim, shellMat), LIDS[1] = add1(gal1.lid, lidMat)); gal1.reveals.forEach(x => SHELL.push(add1(x, shellMat))); gal1.coveGeo.forEach(x => SHELL.push(add1(x, coveMat, false, false)));
   SHELL.push(add1(gal1.floor, floorMat, false, true), add1(gal1.sill(A1), floorMat, false, true));
   const strip = CFG.wallStrips ? wallStrip(gal1.m, CFG.wallStrips, 'history', LANG) : null; if (strip){ strip.mesh = add1(strip.geo, strip.mat, false, false); strip.mesh.renderOrder = 2; }   // F-025: its walls, as a picture, until its own page takes over
-  return { grp, gal: gal1, strip }; })();   // with the threshold where the corridor meets Gate 1's curved wall
+  return { grp, gal: gal1, strip }; })();   // with the threshold where the corridor meets Gallery III's curved wall
 // Beyond Gallery III's far arch: Galleries II and I, as architecture only, each hung on the room before it. Without them the arch opened on
 // the trees, and the two rooms appeared only when Gallery III's own page took over (founder, 29 Nov). No paintings in their corridors and
 // no signs: at 30 m and more they are a few pixels, and the paintings alone weigh 1.4 MB.
@@ -153,22 +172,31 @@ const GUIDE = roomGuide({ texts: { en: guideT('en'), fr: guideT('fr') }, lang: L
 const cardOpen = () => GUIDE.isOpen() || !!SCR?.isOpen();   // while a card is open the keys belong to it
 if (SCR) addEventListener('keydown', e => { if (SCR.isOpen()) e.stopImmediatePropagation(); }, true);   // while the list is open the keys belong to it (Escape closes it and does nothing else)
 corridorFloor.forEach(g => add(g, floorMat, false, true)); gal.passages.forEach(p => add(p.lines, new THREE.MeshBasicMaterial({ color: 0xa8854f }), false, false));
-gal.passages.forEach(p => Object.entries(p.murals).forEach(([k, g]) => SHELL.push(add(g, muralMaterial(p.arch.murals[k]), false, false))));
+// the corridor's panels (D-084, js/corridors.js): a map that moves with the visitor and the words of a source; once paintings
+const CORR = corridorPanels(CFG, { lang: LANG, dirty: () => wake(1) });
+// D-085: the panel the walk back is stopped at (or passing), and opening a panel close up (the walk waits while it is open)
+let CORR_ST = null, lensNow = 0, lensWas = false; const readPanel = P => CORR.read(P, () => wake(1));
+gal.passages.forEach(p => Object.keys(p.murals).forEach(k => SHELL.push(CORR.register(add(p.murals[k], p.arch.panels ? CORR.material({ G: CFG.galleries.find(g => g.id === 'gate-2'), gal, grp: null }, p, k) : muralMaterial(p.arch.murals[k]), false, false)))));
 // Gallery V's entrance (founder, 5 Dec: "Add an entrance for gallery 5 in gallery 4 as it is missing"): the far arch opens on a short
 // passage that ends in light, as Galleries I and II did before their rooms were built. A sign in it says which gallery this will be.
 // No exhibit, no picture: only the gallery's name, its period and "In preparation" (the closed-room signs of the index page).
 const G5 = (() => { const p = gal.passages.find(x => x.arch.to === 'gallery-5'), g5 = CFG.galleries.find(g => g.id === 'gallery-5'); if (!p || !g5) return null;
   SHELL.push(add(p.end, endMat, false, false)); const c = document.createElement('canvas'); c.width = 1024; c.height = 352; const g = c.getContext('2d'), tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
   const draw = () => { const l = LANG; g.fillStyle = '#f7f3ec'; g.fillRect(0, 0, 1024, 352); g.strokeStyle = '#b08d57'; g.lineWidth = 3; g.strokeRect(14, 14, 996, 324); g.textAlign = 'center';
-    g.fillStyle = '#9c7743'; g.font = '500 40px -apple-system, Segoe UI, Helvetica, Arial, sans-serif'; g.fillText(lz(g5.title).toUpperCase(), 512, 92, 940);
+    g.fillStyle = '#9c7743'; g.font = '500 40px Outfit, -apple-system, Segoe UI, Helvetica, Arial, sans-serif'; g.fillText(lz(g5.title).toUpperCase(), 512, 92, 940);
     g.fillStyle = '#2b2219'; g.font = '400 86px "Playfair Display", Georgia, serif'; g.fillText(lz(g5.theme), 512, 208, 940);
     g.fillStyle = '#6a5c4c'; g.font = 'italic 400 42px "Playfair Display", Georgia, serif'; g.fillText(l === 'fr' ? 'En préparation' : 'In preparation', 512, 286); tex.needsUpdate = true; wake(); };
   draw(); const no = gal.wallNormalOut(p.arch.t), W = 3.4, m = new THREE.Mesh(new THREE.PlaneGeometry(W, W * 352 / 1024), new THREE.MeshBasicMaterial({ map: tex, transparent: true }));
-  m.position.copy(gal.pt(p.arch.t, 1, 0)).addScaledVector(no, (p.arch.length || 7.5) - .6).setY(2.05); m.lookAt(m.position.clone().sub(no)); SC.add(m); SHELL.push(m); return { draw, lang: LANG }; })();   // the corridor's paintings (same corridor as Gate 1's far passage: the walls continue)
+  m.position.copy(gal.pt(p.arch.t, 1, 0)).addScaledVector(no, (p.arch.length || 7.5) - .6).setY(2.05); m.lookAt(m.position.clone().sub(no)); SC.add(m); SHELL.push(m); return { draw, lang: LANG }; })();   // the corridor's paintings (same corridor as Gallery III's far passage: the walls continue)
 const sun = new THREE.DirectionalLight(new THREE.Color(...L.sunColor), L.sunIntensity); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
 Object.assign(sun.shadow.camera, { left: -30, right: 30, top: 30, bottom: -30, near: 20, far: 130 }); sun.position.copy(sunDir).multiplyScalar(60); sun.shadow.bias = -.0004; sun.shadow.normalBias = .03; SC.add(sun, sun.target);
+// the museum's time (founder, 12 Dec 2026; js/era.js): dates in the floor of this room and of Gallery III's building, and the light that follows history
+const G4C = CFG.galleries.find(g => g.id === 'gate-2'), G3C = CFG.galleries.find(g => g.id === 'history');
+const DATES = [floorDates(CFG, G4C, gal, LANG)]; DATES[0].meshes.forEach(m => SC.add(m));
+if (G1 && G3C){ const d = floorDates(CFG, G3C, G1.gal, LANG); d.meshes.forEach(m => { G1.grp.add(m); SHELL.push(m); }); DATES.push(d); }
+const ERA = eraLight(CFG, [{ G: G4C, gal, grp: null }, G1 && G3C ? { G: G3C, gal: G1.gal, grp: G1.grp } : null], { tint: SKY_TINT, skyGain, sun, query: Q });
 
-// ---------------- the walls: Gate 1's exhibition engine (gate.js) with this gate's plates, written portraits and atlas ----------------
+// ---------------- the walls: Gallery III's exhibition engine (gate.js) with this gate's plates, written portraits and atlas ----------------
 // They hang on the inner wall, so they dissolve with the shell when the camera rises over a journey.
 const WD = await STARTP.wd;   // this gallery's podcast is read from its own folder: no file to look for here (it was a 404 at every load)
 const WT = {
@@ -186,7 +214,7 @@ const WLEFT = ['Niani', 'Majorca', 'Tinmallal', 'Sierra Leone coast', 'Benin Cit
 const WALLS = [], addW = (geo, mat) => { const o = add(geo, mat, false, false); mat.transparent = true; o.userData.op0 = mat.opacity; WALLS.push(o); return o; };
 const wallTint = geo => { const sk = gal.daylight(geo.centre.clone().addScaledVector(geo.nIn, .05), geo.nIn, new THREE.Vector3()), lum = (sk.x + sk.y + sk.z) / 3; return clamp(.55 + lum * skyGain.value * .21, .8, 1.0); };
 const shadowTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), im = g.createImageData(128, 128);
-  for (let y = 0; y < 128; y++) for (let x = 0; x < 128; x++){ const dx = Math.max(0, Math.abs(x - 63.5) - 48) / 16, dy = Math.max(0, Math.abs(y - 63.5) - 48) / 16, d = Math.min(1, Math.hypot(dx, dy)); im.data[(y * 128 + x) * 4 + 3] = 255 * (1 - d) ** 2; }
+  for (let y = 0; y < 128; y++) for (let x = 0; x < 128; x++){ const dx = Math.max(0, Math.abs(x - 63.5) - 48) / 16, dy = Math.max(0, Math.abs(y - 63.5) - 48) / 16, d = Math.min(1, Math.hypot(dx, dy)), v = 255 * (1 - d) ** 2, k = (y * 128 + x) * 4; im.data[k] = im.data[k + 1] = im.data[k + 2] = v; im.data[k + 3] = 255; }   // alphaMap reads the green channel: written in alpha only, the contact shadows never showed (founder, 8 Dec 2026; as council #205)
   g.putImageData(im, 0, 0); return new THREE.CanvasTexture(c); })();
 const focusFor = (w, base) => { const asp = innerWidth / innerHeight, vf = (SMALL && innerHeight > innerWidth ? 68 : 58) - 3, hf = 2 * Math.atan(Math.tan(vf * Math.PI / 360) * asp), need = (w / 2) / Math.tan(hf / 2) * (asp < 1 ? 1.08 : 1.0); return Math.max(base, Math.min(need, 11.5)); };
 const ATLAS_IMG = 'assets/gates/gate-01/atlas.jpg';   // the same relief and extent (20°W–60°E, 36°S–40°N) serve both gates
@@ -337,7 +365,7 @@ function begin(id){ endArrival(); if (phase === 'wall'){ wk = -1; document.body.
   document.body.classList.add('on'); cards(true); shellUI(); go(JR.STOPS.findIndex((s, i) => matches(i))); $('#next').focus({ preventScroll: true }); }
 function toList(){ stripShow(false); stopVoice(); playing = false; cur = -1; phase = 'room'; WK.moved = false; setSheet(false); shellUI(); document.body.classList.remove('on'); cards(false); dropJourney(); render(); $('#dockJ')?.focus({ preventScroll: true }); }
 function restart(){ head = 0; cur = -1; JR.dots.count = JR.dotsU.count = 0; JR.MARKERS.forEach(m => { m.o.visible = false; if (m.lab) m.lab.visible = false; }); go(JR.STOPS.findIndex((s, i) => matches(i))); }
-// back to Gate 1: walk out through the corridor (a look at the paintings, left then right), into Gate 1's room (built here),
+// back to Gallery III: walk out through the corridor (a look at the paintings, left then right), into Gallery III's room (built here),
 // a look up at its ceiling and down to its walls; then index.html opens under a picture of that view and carries on from it
 // arriving: (a walk out of the corridor when one comes straight to this page) in the corridors' wide shot, which then closes
 // back to the normal view inside the room (founder: a wide shot, not a 360° turn)
@@ -350,24 +378,30 @@ function arriveStep(dt){ ARR.t += dt; const W = ARR.walk ? 3.4 : 0, S = 3.2, t =
   if (v >= 1){ fovNow = null; Object.assign(WK, { x: 0, z, yaw: 0, pitch: -.1 }); phase = 'room'; arrived(); syncInert(); } }
 let LV = null;
 const warmIII = () => { const X = CFG.galleries.find(g => g.id === 'history')?.exhibit; return warm('index.html?v=' + BUILD + '&lang=' + LANG, X ? startIII(X) : []); };
-function toGate1(){ if (phase === 'leave') return; endArrival(); stopVoice(); playing = false; const url = 'index.html?v=' + BUILD + '&lang=' + LANG + '#from-gate-2';   // F-025: the language always goes with the visitor
+function toGate1(){ if (phase === 'leave' || PREVIEW) return; endArrival(); stopVoice(); playing = false; const url = 'index.html?v=' + BUILD + '&lang=' + LANG + '#from-gate-2';   // F-025: the language always goes with the visitor
   warmIII();   // F-025: Gallery III's page and its data are fetched during the walk back
  
-  if (!G1){ podKeep(); location.href = url; return; }   // F-018: with reduced motion the walk is kept too, gently (no widening of the view)
+  if (!G1){ podKeep(); if (EMBED){ LEAVING = true; toParent({ type: 'tf-iv-return', url, lang: LANG }); return; } location.href = url; return; }   // F-018: with reduced motion the walk is kept too, gently (no widening of the view)
   stripShow(false); dropJourney(); cur = -1; wk = -1; document.body.classList.remove('on', 'walls'); welcome(false); setSheet(false); phase = 'leave'; document.body.classList.add('arriving'); syncInert();
   // Where Gallery III's page comes to rest (it left this when the visitor walked here; same window size only): the walk then ends there, at
   // rest, with the wide shot closed, and nothing moves after the page has changed. Without it, the walk ends in the wide shot as before.
   let RET = null; try { const r = JSON.parse(sessionStorage.getItem('tf-return') || 'null'); if (r && r.w === innerWidth && r.h === innerHeight && [r.x, r.z, r.yaw, r.pitch, r.fov].every(Number.isFinite))
     RET = { pos: new THREE.Vector3(r.x, 0, r.z).applyAxisAngle(new THREE.Vector3(0, 1, 0), G1.grp.rotation.y).add(G1.grp.position).setY(1.62), yaw: r.yaw + G1.grp.rotation.y, pitch: r.pitch, fov: r.fov }; } catch (e) {}
   // The second point is always ahead of the visitor. From the entrance, at z 13.7, it lay behind, and the walk began with a hook.
-  const V = z => new THREE.Vector3(0, 1.62, z), pts = [camPos.clone().setY(1.62), ...(camPos.z < 14 ? [V(Math.min(14.8, camPos.z + 1))] : []), V(15.5), V(18.5), V(23), V(27), V(29.5), V(32.5)]; if (RET){ if (RET.pos.z < 33.5) pts.pop(); pts.push(RET.pos); }
+  // D-088: begun from inside the corridor, the walk keeps only the points still ahead of the visitor
+  const V = z => new THREE.Vector3(0, 1.62, z), pts = [camPos.clone().setY(1.62), ...(camPos.z < 14 ? [V(Math.min(14.8, camPos.z + 1))] : []), ...[15.5, 18.5, 23, 27, 29.5, 32.5].filter(z => z > camPos.z + 1).map(V)];
+  if (pts.length < 2) pts.push(V(Math.max(32.5, camPos.z + 1.5))); if (RET){ if (pts.length > 2 && pts[pts.length - 1].z < RET.pos.z) pts.pop(); pts.push(RET.pos); }
   const C = new THREE.CatmullRomCurve3(pts); C.arcLengthDivisions = 2400; const len = C.getLength();   // a fine table of lengths: with the default 200 the pace jumped by 1 m/s for a frame at each point of the path
   let sweepAt = 0; { let bd = 1e9; for (let i = 0; i <= 400; i++){ const q = C.getPointAt(i / 400); if (Math.abs(q.z - 21.5) < bd){ bd = Math.abs(q.z - 21.5); sweepAt = i / 400; } } }
-  const f0 = CAM.getWorldDirection(new THREE.Vector3()), H = 0, T1 = Math.max(2, sweepAt * len / 1.6), T2 = Math.max(3.5, (1 - sweepAt) * len / 1.6);
+  // D-085: the walk stops abreast of the corridor's panels and turns to each (js/corridors.js); with reduced motion it does not, and the
+  // panels are offered to read close up all along the corridor
+  const ST = CORR.stopOn({ at: d => C.getPointAt(Math.min(1, d / len)), len }), look = !!ST && !REDUCED && ST.d >= 1 && ST.d <= len - 1.5; if (look) sweepAt = ST.d / len;
+  const f0 = CAM.getWorldDirection(new THREE.Vector3()), H = look ? ST.H : 0, T1 = Math.max(2, sweepAt * len / 1.6), T2 = Math.max(3.5, (1 - sweepAt) * len / 1.6);
   // F-023: the first turn takes the time its angle needs (at most the glide's own 55 degrees a second; before, a half turn in 1.2 s), and the walk waits for most of it
   const y0 = Math.atan2(-f0.x, -f0.z), tg0 = C.getTangentAt(.02), dY = Math.abs(((Math.atan2(-tg0.x, -tg0.z) - y0 + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI), TT = Math.max(1.2, dY * 1.5 / TURN), W0 = Math.max(0, TT - 1.2) * .6;
-  LV = { C, t: 0, H, T1, T2, T: W0 + T1 + H + T2, W0, TT, sweepAt, y0, p0: Math.atan2(f0.y, Math.hypot(f0.x, f0.z)), url: RET ? url + '-settled' : url, RET, done: false, W: walkCtl() }; pauseUI(); }
-function leaveStep(dt){ const F = LV; if (!F) return; const vR = F.done || F.skip ? 1 : walkRate(F.W, dt, walkHold(k => WK.keys.has(k) || WK.keys.has({ arrowup: 'ArrowUp', arrowdown: 'ArrowDown' }[k]))); F.t += dt * vR;   // F-022: the visitor sets the pace, and can walk it back
+  LV = { C, t: 0, H, T1, T2, T: W0 + T1 + H + T2, W0, TT, sweepAt, y0, p0: Math.atan2(f0.y, Math.hypot(f0.x, f0.z)), url: RET ? url + '-settled' : url, RET, done: false, W: walkCtl(), st: ST, look, len }; pauseUI(); }
+// D-088: the pad turned takes the lead
+function leaveStep(dt){ const F = LV; if (!F) return; if (Math.abs(WK.turn) > .3 && walkHere()) return; const vR = F.done || F.skip ? 1 : walkRate(F.W, dt, walkHold(k => WK.keys.has(k) || WK.keys.has({ arrowup: 'ArrowUp', arrowdown: 'ArrowDown' }[k]))); F.t += dt * vR;   // F-022: the visitor sets the pace, and can walk it back
   if (F.t <= 0 && vR < 0){ walkedBack(); return; } if (F.T - F.t < 2.5 && !F.done && vR > 0) soundOut(2.4); const t = Math.max(0, F.t - F.W0), e = x => x * x * (3 - 2 * x);
   const u = t < F.T1 ? F.sweepAt * e(t / F.T1) : t < F.T1 + F.H ? F.sweepAt : F.sweepAt + (1 - F.sweepAt) * e(clamp((t - F.T1 - F.H) / F.T2, 0, 1));
   const p = F.C.getPointAt(clamp(u, 0, 1)), tg = F.C.getTangentAt(clamp(u, 0, .999));
@@ -375,22 +409,33 @@ function leaveStep(dt){ const F = LV; if (!F) return; const vR = F.done || F.ski
   const b = clamp((t - F.T1 + .6) / .9, 0, 1) * (1 - clamp((t - F.T1 - F.H + .6) / .9, 0, 1)); void b; fovNow = REDUCED ? NORMAL() : NORMAL() + (WIDE() - NORMAL()) * ease(clamp(t / 1.6, 0, 1));   // the wide shot of the corridors (F-018: none with reduced motion)
   const v = clamp((t - F.T1 - F.H) / F.T2, 0, 1), R = F.RET, kE = ease(clamp((v - .6) / .4, 0, 1)); pitch += ((R ? R.pitch : 0) - pitch) * kE;
   if (R){ yaw += (((R.yaw - yaw + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI) * kE; fovNow += (R.fov - fovNow) * ease(clamp((v - .7) / .3, 0, 1)); }   // turning to the view Gallery III's page rests in, the wide shot closing
-  wantPos.copy(p); wantLook.set(p.x - Math.sin(yaw) * Math.cos(pitch) * 5, p.y + Math.sin(pitch) * 5, p.z - Math.cos(yaw) * Math.cos(pitch) * 5);
+  let at = p; lensNow = 0;
+  if (F.st){ const d = clamp(u, 0, 1) * F.len, tau = F.look ? t - F.T1 : (d < F.st.d ? -1 : F.st.H); CORR_ST = F.st; if (CORR.drive(F.st, d, tau, F.look)) wake(1);
+    if (F.look && tau > 0 && tau < F.H){ const o = CORR.pose(F.st, tau, F.C.getPointAt(F.sweepAt).setY(p.y), { yaw, pitch, fov: fovNow ?? NORMAL() }, innerWidth / innerHeight); at = o.pos; yaw = o.yaw; pitch = o.pitch; fovNow = o.fov; lensNow = o.shift; CORR.prompt(o.look ? [o.look] : [], readPanel); }
+    else CORR.prompt(!F.look && d >= F.st.dA && d <= F.st.dB ? F.st.looks.map(l => l.P) : [], readPanel); }
+  wantPos.copy(at); wantLook.set(at.x - Math.sin(yaw) * Math.cos(pitch) * 5, at.y + Math.sin(pitch) * 5, at.z - Math.cos(yaw) * Math.cos(pitch) * 5);
   if (F.t >= F.T && !F.done){ F.done = true; walkOn(false); if (!R) wantLook.set(p.x, p.y, p.z + 5); handoffNext = F.url; } }
 // F-022: during the walk out the visitor can go back into the room or skip to the arrival in Gallery III
 let walkShown = false; function walkOn(on){ if (on === walkShown) return; walkShown = on; $('#walkbar').classList.toggle('on', on); }
+// D-088: during the guided walk, "Walk freely" (or turning with the keys, the pad or the trackpad) stops it where the visitor stands, in the
+// room or the corridor, facing the way they look; from there they walk on themselves. Beyond the corridor, in Gallery III, the guided walk goes on.
+function walkHere(){ const at = phase === 'leave' && LV && !LV.done && !LV.skip ? toWalk(camPos.x, camPos.z) : null; if (!at) return false;
+  if (EMBED) toParent({ type: 'tf-iv-stay' }); LV = null; fovNow = null; walkOn(false); soundBack(); document.body.classList.remove('arriving');
+  const d = camLook.clone().sub(camPos); Object.assign(WK, { x: at.x, z: at.z, yaw: Math.atan2(-d.x, -d.z), pitch: clamp(Math.atan2(d.y, Math.hypot(d.x, d.z)), -.75, .35), moved: true, wf: 0, wt: 0 });
+  phase = 'room'; setSheet(false); shellUI(); render(); syncInert(); greeted = true; G1?.strip?.load(); return true; }
 // skipping: a short fade to paper, then Gallery III's page, which opens from paper on the arrival (no hand-over picture: it would cut in under the fade)
 let noPicture = false;
 function skipLeave(){ if (phase !== 'leave' || !LV || LV.done || LV.skip) return; const F = LV; F.skip = true; walkOn(false); soundOut(.22); const w = $('#whiteout'); w.style.background = ''; w.classList.add('quick', 'on');
   setTimeout(() => { if (LV === F && !F.done){ noPicture = true; F.t = F.T; } }, 250); }
 // walked back to where the walk out began: the view is the one the visitor left, so the room simply resumes (F-022)
-function walkedBack(){ const F = LV; LV = null; fovNow = null; walkOn(false); soundBack(); document.body.classList.remove('arriving');
+function walkedBack(){ if (EMBED) toParent({ type: 'tf-iv-stay' }); const F = LV; LV = null; fovNow = null; walkOn(false); soundBack(); document.body.classList.remove('arriving');
   Object.assign(WK, { x: F.C.getPointAt(0).x, z: F.C.getPointAt(0).z, yaw: F.y0, pitch: F.p0, moved: false }); phase = 'room'; setSheet(false); shellUI(); render(); syncInert(); if (!greeted) arrived(); }
 const pauseUI = () => walkPauseUI(LV && LV.W, { pause: '❚❚', go: '▶' });
 function walkPause(){ if (phase !== 'leave' || !LV || LV.done || LV.skip) return; walkToggle(LV.W); pauseUI(); $('#wkPause').setAttribute('aria-label', LV.W.paused ? (LANG === 'fr' ? 'Reprendre la marche' : 'Continue the walk') : (LANG === 'fr' ? 'Mettre la marche en pause' : 'Pause the walk')); }
-function cancelLeave(){ if (phase !== 'leave' || !LV || LV.done || LV.skip) return; LV = null; fovNow = null; walkOn(false); soundBack(); document.body.classList.remove('arriving');
-  const inside = camPos.z <= 11 && inRoom(camPos.x, camPos.z);   // still in the room: turn round on the spot. Already in the corridor: a short fade back to the room's door
-  Object.assign(WK, { x: inside ? camPos.x : 0, z: inside ? camPos.z : 11, yaw: 0, pitch: -.1, moved: false }); phase = 'room'; if (!inside) dipTo(); setSheet(false); shellUI(); render(); syncInert(); if (!greeted) arrived(); }   // a visitor who turned back during the arrival still gets the welcome
+function cancelLeave(){ if (phase !== 'leave' || !LV || LV.done || LV.skip) return; if (EMBED) toParent({ type: 'tf-iv-stay' }); LV = null; fovNow = null; walkOn(false); soundBack(); document.body.classList.remove('arriving');
+  // turned round on the spot, in the room or (D-088) in the corridor, which is now walked freely too; beyond it, a short fade back to its far end
+  const inside = inWalk(camPos.x, camPos.z), back = CO.clone().addScaledVector(CN, CL - .5);
+  Object.assign(WK, { x: inside ? camPos.x : back.x, z: inside ? camPos.z : back.z, yaw: 0, pitch: -.1, moved: false }); phase = 'room'; if (!inside) dipTo(); setSheet(false); shellUI(); render(); syncInert(); if (!greeted) arrived(); }   // a visitor who turned back during the arrival still gets the welcome
 let handoffNext = null, LEAVING = false;   // once the next page is on its way nothing more is drawn
 
 // ---------------- interface ----------------
@@ -473,7 +518,7 @@ function syncInert(){ if (bgSaved) return; const room = phase === 'room';
 function cards(){ syncInert(); }
 function render(){ document.documentElement.lang = LANG; if (G5 && G5.lang !== LANG){ G5.lang = LANG; G5.draw(); } buildDir(); document.title = LANG === 'fr' ? 'Galerie IV · Afrique, 1100–1600 — Terrafrika' : 'Gallery IV · Africa, 1100–1600 — Terrafrika';   // F-028
   canvas.setAttribute('aria-label', ui('canvas'));
-  $('#kick').textContent = ui('kick'); $('#jt').textContent = ui('room'); $('#ji').textContent = ui('lede'); $('#back1').textContent = ui('back1'); $('#back1').setAttribute('aria-label', LANG === 'fr' ? 'Retour à la Galerie III' : 'Back to Gallery III'); document.querySelector('#top .langs').setAttribute('aria-label', ui('langL')); $('#wkBack').textContent = ui('walkBack'); $('#wkSkip').textContent = ui('walkSkip'); $('#wkHint').textContent = ui('walkHint');
+  $('#kick').textContent = ui('kick'); $('#jt').textContent = ui('room'); $('#ji').textContent = ui('lede'); $('#back1').textContent = ui('back1'); $('#back1').setAttribute('aria-label', LANG === 'fr' ? 'Retour à la Galerie III' : 'Back to Gallery III'); document.querySelector('#top .langs').setAttribute('aria-label', ui('langL')); $('#wkBack').textContent = ui('walkBack'); $('#wkSkip').textContent = ui('walkSkip'); $('#wkHint').textContent = ui('walkHint'); $('#wkFree').textContent = ui('walkFree');
   $('#list').innerHTML = DATA.journeys.map(j => `<li><button data-j="${esc(j.id)}"><span class="t">${esc(lz(j.title))}</span><span class="d">${esc(lz(j.dates))} · ${esc(ui('stops')(j.stops.length))}</span><span class="g">${esc(ui('begin'))} →</span></button></li>`).join('');
   document.querySelectorAll('#list button').forEach(b => b.onclick = () => begin(b.dataset.j));
   $('#brandHome').setAttribute('aria-label', LANG === 'fr' ? 'Terrafrika — revenir au jardin' : 'Terrafrika — back to the garden');   // F-032 phase 5: the logo leads to the garden
@@ -500,13 +545,15 @@ $('#prev').onclick = prev; $('#toList').onclick = toList; $('#back1').onclick = 
 $('#play').onclick = () => { playing = !playing; dwellT = 0; uiPlay(); };
 // F-025: the same language switch as on Gallery III's page (EN | FR; on a narrow screen only the other language shows)
 const langUI = () => document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === LANG)));
-const setLang = l => { LANG = l; langUI(); G1?.strip?.setRow(LANG); SCR?.setLang(LANG);
+const setLang = l => { LANG = l; DATES.forEach(d => d.relabel(LANG)); CORR.relabel(LANG); langUI(); G1?.strip?.setRow(LANG); SCR?.setLang(LANG);
   if (JR) JR.MARKERS.forEach(m => { if (m.lab){ const st0 = JR.STOPS[m.ks[0]], { t, w } = labelCanvas(lz(st0.label || st0.place)); m.lab.material.map.dispose(); m.lab.material.map = t; m.lab.userData.base.set(.0046 * w, .0046 * 104, 1); } }); GATE.setLang(LANG); ATLAS.setLang(LANG); render(); if (voiceOn) speak(); };
 document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { if (b.dataset.lang === LANG) return; const had = document.activeElement === b; setLang(b.dataset.lang);
   if (had && getComputedStyle(b).display === 'none') document.querySelector(`[data-lang]:not([data-lang="${LANG}"])`)?.focus({ preventScroll: true }); });   // the pressed button hides on a narrow screen: the focus goes to the one that remains
 langUI();
 addEventListener('keydown', e => { if (!$('#lightbox').hidden){ if (e.key === 'Escape') $('#lbClose').click(); return; }   // nothing else moves while a picture is enlarged
   if (phase === 'leave'){ if (['ArrowUp', 'ArrowDown', 'w', 'W', 's', 'S'].includes(e.key)){ e.preventDefault(); WK.keys.add(e.key.length === 1 ? e.key.toLowerCase() : e.key); return; }   // F-022: the arrows hurry the walk or walk it back
+    // D-088: turning takes the lead from the guided walk
+    if (['ArrowLeft', 'ArrowRight', 'a', 'A', 'd', 'D'].includes(e.key) && walkHere()){ e.preventDefault(); WK.keys.add(e.key.length === 1 ? e.key.toLowerCase() : e.key); return; }
     if (!e.repeat && LV && (LV.t > .6 || LV.W?.paused)){   // a walk paused in its first moments still answers the keys (Codex, #159)
       if (e.key === 'Escape') cancelLeave(); else if (e.key === ' ' && !(e.target.closest && e.target.closest('button, a'))){ e.preventDefault(); walkPause(); } else if (e.key === 'Enter' && !(e.target.closest && e.target.closest('button, a'))){ e.preventDefault(); skipLeave(); } } return; }   // during the walk out: Escape goes back, Space pauses, Enter skips
   if (ATLAS.isOpen()) return; if (!$('#pod').hidden){ if (e.key === 'Escape') closePod(); return; } if (cardOpen()) return;
@@ -538,17 +585,42 @@ setSheet(sheet);
 // The walker stays inside the room (an ellipse 1.2 m in from the wall) or in the mouth of the passage.
 const WK = { x: ENTRY.pos.x, z: ENTRY.pos.z, yaw: 0, pitch: Math.atan2(ENTRY.look.y - 1.62, ENTRY.pos.z - ENTRY.look.z), fwd: 0, turn: 0, wf: 0, wt: 0, moved: false, keys: new Set() };
 const inRoom = (x, z) => (x / (ROOM.module.a - 1.2)) ** 2 + (z / (ROOM.module.b - 1.2)) ** 2 <= 1 || (Math.abs(x) < 2.6 && z > 10 && z < 16);
-function walkStep(dt){ if (phase !== 'room'){ WK.wf = WK.wt = 0; return; } const k = WK.keys, dec = Math.exp(-2.5 * dt); WK.wf = Math.abs(WK.wf) < .02 ? 0 : WK.wf * dec; WK.wt = Math.abs(WK.wt) < .02 ? 0 : WK.wt * dec;   // the wheel's push dies away in about a second
+// D-088 (founder, 13 Dec 2026: "think like someone who is inside a museum and just wants to walk in the corridor, take his/her time there
+// to read ... and pursue his/her walk"): the corridor to Gallery III is walked like the room, with the same pad, keys, wheel and drag; past
+// its far end, in Gallery III, Gallery III's page takes over from the same place and the walk goes on. The guided walk stays (Back to Gallery III).
+const CA = gal.arches.find(a => a.role === 'passage' && a.to === 'history'), CO = gal.pt(CA.t, 1, 0), CN = gal.wallNormalOut(CA.t), CL = CA.length || 15, CW = CA.hw - 1.2;
+// D-091: on the public preview only the door and Gallery IV are published (its gate2.html carries <meta name="tf-preview">): the corridor is
+// walked to its panels and ends 2 m before Gallery III, and no walk leads to a page that is not published
+const PREVIEW = !!document.querySelector('meta[name="tf-preview"]');
+const corrS = (x, z) => (x - CO.x) * CN.x + (z - CO.z) * CN.z, inCorr = (x, z) => { const s = corrS(x, z); return s >= -1 && s <= (PREVIEW ? CL - 2 : CL + 1.2) && Math.abs((x - CO.x) * -CN.z + (z - CO.z) * CN.x) <= CW; };
+const inWalk = (x, z) => inRoom(x, z) || inCorr(x, z);
+// a guided view can stand further out than the walk does (stepped back from a panel on a phone): taking the lead brings it in across the corridor (Codex on #262)
+function toWalk(x, z){ if (inWalk(x, z)) return { x, z }; const s = corrS(x, z), lat = (x - CO.x) * -CN.z + (z - CO.z) * CN.x; if (s < -1 || s > CL + 1.2 || Math.abs(lat) > CA.hw + .5) return null;
+  const k = Math.sign(lat) * CW - lat; return { x: x - CN.z * k, z: z + CN.x * k }; }
+const shPad = v => { const a = Math.abs(v); return a < .12 ? 0 : Math.sign(v) * ((a - .12) / .88) ** 1.35; };
+// the arrows and letters held, the pad's raw position and the wheel's push go with the visitor from one page to the other
+const heldKeys = () => [...WK.keys].filter(k => /^(Arrow(Up|Down|Left|Right)|[wasd])$/.test(k)), padRaw = { f: 0, t: 0, own: false };
+function walkInto3(){ if (LEAVING) return; if (!G1){ toGate1(); return; }
+  G1.grp.updateMatrixWorld(true); const q = G1.grp.worldToLocal(new THREE.Vector3(WK.x, 0, WK.z)), pose = { x: q.x, z: q.z, yaw: WK.yaw - G1.grp.rotation.y, pitch: WK.pitch, fov: CAM.fov };
+  const hand = { f: padRaw.f, t: padRaw.t, wf: WK.wf, wt: WK.wt, keys: heldKeys() }, url = 'index.html?v=' + BUILD + '&lang=' + LANG + '#from-gate-2-walk';
+  podKeep(); soundOut(.6); stopVoice(); playing = false; walkOn(false); LEAVING = true; CORR.prompt([]);
+  if (EMBED){ toParent({ type: 'tf-iv-return', url, lang: LANG, pose, hand }); return; }
+  try { sessionStorage.setItem('tf-pose', JSON.stringify({ ...pose, at: Date.now() })); } catch (e) {} location.href = url; }
+// D-088: no step while a corridor panel is open to read (Codex on #262)
+function walkStep(dt){ if (phase !== 'room' || CORR.reading){ WK.wf = WK.wt = 0; return; } const k = WK.keys, dec = Math.exp(-2.5 * dt); WK.wf = Math.abs(WK.wf) < .02 ? 0 : WK.wf * dec; WK.wt = Math.abs(WK.wt) < .02 ? 0 : WK.wt * dec;   // the wheel's push dies away in about a second
   const f = clamp(WK.fwd + WK.wf + (k.has('ArrowUp') || k.has('w') ? 1 : 0) - (k.has('ArrowDown') || k.has('s') ? 1 : 0), -1, 1), t = clamp(WK.turn + WK.wt + (k.has('ArrowRight') || k.has('d') ? 1 : 0) - (k.has('ArrowLeft') || k.has('a') ? 1 : 0), -1, 1);
   if (!f && !t) return; WK.moved = true; WK.yaw -= t * 2.0 * (1 - .45 * Math.abs(f)) * dt;
   const nx = WK.x - Math.sin(WK.yaw) * f * 3.4 * dt, nz = WK.z - Math.cos(WK.yaw) * f * 3.4 * dt;
-  if (inRoom(nx, nz)){ WK.x = nx; WK.z = nz; } else if (inRoom(nx, WK.z)) WK.x = nx; else if (inRoom(WK.x, nz)) WK.z = nz; }
+  if (inWalk(nx, nz)){ WK.x = nx; WK.z = nz; } else if (inWalk(nx, WK.z)) WK.x = nx; else if (inWalk(WK.x, nz)) WK.z = nz;
+  if (f && corrS(WK.x, WK.z) > CL + .8) walkInto3(); }   // forwards or backing in (Codex on #262)
 { const pad = $('#pad'), knob = pad.querySelector('i'); let id = null;
   const move = e => { const r = pad.getBoundingClientRect(), R0 = r.width / 2; let dx = e.clientX - r.left - R0, dy = e.clientY - r.top - R0; const d = Math.hypot(dx, dy), m = R0 * .7;
-    if (d > m){ dx *= m / d; dy *= m / d; } knob.style.transform = `translate(${dx}px,${dy}px)`; const sh = v => { const a = Math.abs(v); return a < .12 ? 0 : Math.sign(v) * ((a - .12) / .88) ** 1.35; }; WK.fwd = sh(-dy / m); WK.turn = sh(dx / m); };
-  pad.addEventListener('pointerdown', e => { id = e.pointerId; pad.setPointerCapture(id); move(e); e.preventDefault(); });
+    if (d > m){ dx *= m / d; dy *= m / d; } knob.style.transform = `translate(${dx}px,${dy}px)`; padRaw.f = -dy / m; padRaw.t = dx / m; WK.fwd = shPad(padRaw.f); WK.turn = shPad(padRaw.t);
+    // D-088: once the visitor has walked on into Gallery III, the finger still on this pad keeps walking there
+    if (EMBED && HIDDEN) toParent({ type: 'tf-iv-pad', f: padRaw.f, t: padRaw.t }); };
+  pad.addEventListener('pointerdown', e => { id = e.pointerId; padRaw.own = true; pad.setPointerCapture(id); move(e); e.preventDefault(); });
   pad.addEventListener('pointermove', e => { if (e.pointerId === id) move(e); });
-  const end = e => { if (e.pointerId !== id) return; id = null; knob.style.transform = ''; WK.fwd = WK.turn = 0; };
+  const end = e => { if (e.pointerId !== id) return; id = null; padRaw.own = false; knob.style.transform = ''; padRaw.f = padRaw.t = 0; WK.fwd = WK.turn = 0; if (EMBED && HIDDEN) toParent({ type: 'tf-iv-pad', f: 0, t: 0 }); };
   pad.addEventListener('pointerup', end); pad.addEventListener('pointercancel', end); }
 addEventListener('keydown', e => { if (phase !== 'room' || !$('#lightbox').hidden || !$('#pod').hidden || ATLAS.isOpen() || cardOpen() || /INPUT|TEXTAREA/.test(document.activeElement?.tagName || '')) return;
   const k = e.key.length === 1 ? e.key.toLowerCase() : e.key; if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'w', 'a', 's', 'd'].includes(k)){ WK.keys.add(k); if (k.startsWith('Arrow')) e.preventDefault(); } });
@@ -619,17 +691,19 @@ addEventListener('pointerup', () => { lookFrom = null; });
 // forward and back, and sideways to turn. On a journey or at the walls one gesture goes to the next or the previous stop or piece, like a swipe;
 // a gesture counts once, and the next one starts after a fifth of a second of quiet (a trackpad goes on sending its coasting).
 let whAcc = 0, whLock = false, whLast = 0;
-canvas.addEventListener('wheel', e => { e.preventDefault(); if (phase === 'leave'){ if (LV && !LV.done && !LV.skip && !e.ctrlKey) walkWheel(LV.W, e.deltaY * (e.deltaMode === 1 ? 16 : 1)); return; }   // F-022: scrolling hurries the walk out or walks it back
+canvas.addEventListener('wheel', e => { e.preventDefault(); if (phase === 'leave'){ if (Math.abs(e.deltaX) > 24 && Math.abs(e.deltaX) > 1.5 * Math.abs(e.deltaY) && !e.ctrlKey && walkHere()) return;   // D-088: a sideways swipe takes the lead
+    if (LV && !LV.done && !LV.skip && !e.ctrlKey) walkWheel(LV.W, e.deltaY * (e.deltaMode === 1 ? 16 : 1)); return; }   // F-022: scrolling hurries the walk out or walks it back
   if (e.ctrlKey || phase === 'arrive' || document.body.classList.contains('welcome')) return;
   const u = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1, dx = clamp(e.deltaX * u, -240, 240), dy = clamp(e.deltaY * u, -240, 240), side = Math.abs(dx) > Math.abs(dy);
   if (phase === 'room'){ if (side) WK.wt = clamp(WK.wt + dx / 400, -.6, .6); else WK.wf = clamp(WK.wf + dy / 200, -1, 1); return; }
   const now = performance.now(); if (now - whLast > 220){ whAcc = 0; whLock = false; } whLast = now; if (whLock) return; whAcc += side ? dx : dy;
   if (Math.abs(whAcc) > 50){ const fwd = whAcc > 0; whLock = true; whAcc = 0; if (phase === 'wall') wallGo(wk + (fwd ? 1 : -1), true); else if (fwd) next(); else prev(); } }, { passive: false });
-canvas.addEventListener('pointerup', e => { if (phase === 'leave'){ if (LV && LV.W && walkUp(LV.W)) walkPause(); return; }
+canvas.addEventListener('pointerup', e => { if (phase === 'leave'){ if (LV && LV.W && walkUp(LV.W)){ const cp = CORR.hit(e, CAM, canvas); if (cp) readPanel(cp); else walkPause(); } return; }   // D-085: a tap on a corridor panel opens it
   if (downAt && (phase === 'wall' || phase === 'stop')){ const dx = e.clientX - downAt[0], dy = e.clientY - downAt[1];   // a quick sideways swipe: next or previous piece / stop
     if (Math.abs(dx) > 45 && Math.abs(dx) > 1.5 * Math.abs(dy)){ downAt = null; if (phase === 'wall') wallGo(wk + (dx < 0 ? 1 : -1)); else if (dx < 0) next(); else prev(); return; } }
   if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 8 || !(phase === 'room' || phase === 'wall')) return; downAt = null;
-  NDC.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); RC.setFromCamera(NDC, CAM); const hit = RC.intersectObjects(GATE.pick, false)[0]; if (!hit || hit.distance > 30) return;
+  NDC.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); RC.setFromCamera(NDC, CAM); const hit = RC.intersectObjects(GATE.pick, false)[0];
+  if (!hit || hit.distance > 30){ const cp = CORR.hit(e, CAM, canvas); if (cp) readPanel(cp); return; }   // D-085: from the room too, a tap on a corridor panel opens it (Codex on #258)
   const r = hit.object.userData.pick(hit.uv); if (typeof r === 'number' && r >= 0) wallShow(r);
   else if (r && typeof r === 'object'){ if (r.plate) wallShow(plateK(r.plate));   // a number on the wall map: that plate, with its text open
     else if (phase === 'wall' && wk === r.map) openAtlas(); else wallGo(r.map); } });
@@ -691,17 +765,17 @@ $('#rPrev').onclick = $('#rPlan').onclick = () => { if (phase === 'leave') retur
 // F-025: Gallery V is not open yet: its rail button says so (a short note under the rail) and goes nowhere
 $('#rNext').onclick = () => { const n = $('#rNext'); n.classList.add('said'); n.querySelector('small').textContent = ui('soon'); clearTimeout(n._t); n._t = setTimeout(() => { n.classList.remove('said'); n.querySelector('small').textContent = ui('rnext'); }, 2200); };
 // F-025: the Galleries menu, as on Gallery III's page: the open rooms take the visitor there, the others say they are in preparation
-function buildDir(){ const d = $('#dir'), openIds = { people: 1, history: 1, 'gate-2': 1 }, galleryList = CFG.galleries.filter(g => !['nature', 'innovation', 'special'].includes(g.id));
+function buildDir(){ const d = $('#dir'), openIds = { people: 1, history: 1, 'gate-2': 1 }, galleryList = CFG.galleries;   // D-058 (founder, 7 Dec): Exhibitions II–IV listed here too, as in the Main Pavilion's menu
   d.innerHTML = `<h3>${esc(ui('dirT'))}</h3>` + galleryList.map(g => { const live = !!(openIds[g.id] || g.link), here = g.id === 'gate-2';
-    return `<button data-g="${g.id}" ${live ? '' : 'disabled'}><span class="sym">${symbolSVG(g.id, null, 22)}</span><span class="l">${esc(lz(g.link ? g.link.title : g.title))}</span><span class="t">${esc(lz(g.link ? g.title : g.theme))}</span><span class="s">${here ? esc(ui('here')) : live ? '→' : esc(ui('soon'))}</span></button>`; }).join('');
+    return `<button data-g="${g.id}" ${live ? '' : 'disabled'}><span class="sym">${symbolSVG(g.symbol || g.id, null, 22)}</span><span class="l">${esc(lz(g.link ? g.link.kind : g.title))}</span><span class="t">${esc(lz(g.link ? g.link.title : g.theme))}</span><span class="s">${here ? esc(ui('here')) : live ? '→' : esc(ui('soon'))}</span></button>`; }).join('');
   d.querySelectorAll('button[data-g]').forEach(b => b.onclick = () => { dirOn(false); const id = b.dataset.g, L = '?v=' + BUILD + '&lang=' + LANG;
-    if (id === 'history') toGate1(); else if (id === 'people'){ podKeep(); location.href = 'index.html' + L + '#from-themes'; } else { const g = CFG.galleries.find(x => x.id === id); if (g && g.link){ podKeep(); location.href = g.link.page + L; } } });
+    if (id === 'history') toGate1(); else if (id === 'people'){ podKeep(); goTop('index.html' + L + '#from-themes'); } else { const g = CFG.galleries.find(x => x.id === id); if (g && g.link){ podKeep(); goTop(g.link.page + L); } } });
   $('#dirBtn').innerHTML = `<span class="dsym" aria-hidden="true">${symbolSVG('gate-2', null, 16)}</span><span class="dl">${esc(ui('dirB'))}</span> ▾`; $('#dirBtn').setAttribute('aria-label', ui('dirB')); }
 function dirOn(on){ const d = $('#dir'); d.inert = !on; d.classList.toggle('on', on); $('#dirBtn').setAttribute('aria-expanded', String(on)); }
 $('#dirBtn').onclick = e => { e.stopPropagation(); dirOn(!$('#dir').classList.contains('on')); };
 addEventListener('pointerdown', e => { if ($('#dir').classList.contains('on') && !e.target.closest('#dir, #dirBtn')) dirOn(false); }, true);
 addEventListener('keydown', e => { if (e.key === 'Escape' && $('#dir').classList.contains('on')){ e.stopImmediatePropagation(); dirOn(false); $('#dirBtn').focus(); } }, true);   // also during the arrival: a visitor who came in by mistake can turn round at once (F-022)
-$('#wkBack').onclick = cancelLeave; $('#wkSkip').onclick = skipLeave; $('#wkPause').onclick = walkPause;
+$('#wkBack').onclick = cancelLeave; $('#wkSkip').onclick = skipLeave; $('#wkPause').onclick = walkPause; $('#wkFree').onclick = () => { walkHere(); canvas.focus({ preventScroll: true }); };
 
 // ---------------- frame ----------------
 const smooth = (v, want, dt, w) => v.lerp(want, 1 - Math.exp(-w * dt));
@@ -739,7 +813,7 @@ function drawIfNeeded(dt){ awake -= dt; DRAWN.ticks++;
   const motion = phase === 'arrive' || phase === 'leave' || hold || snap || pcBusy || (phase === 'stop' && travelT < 1);
   const lights = phase === 'stop' && !REDUCED && ((cara.visible && cara.material.opacity > 0) || fleet.visible);
   if (!((MANUAL && !Q.has('lazy')) || moved || motion || awake > 0 || (lights && clock - lastDraw > 1 / 31) || clock - lastDraw >= 1)) return;
-  R.render(SC, CAM); lastDraw = clock; DRAWN.frames++; pcBusy = false; _lp.copy(CAM.position); _lq.copy(CAM.quaternion); _lf = CAM.fov; _lo = shellMat.opacity; }
+  ERA.update(CAM.position); CORR.update(CAM.position); R.render(SC, CAM); lastDraw = clock; DRAWN.frames++; pcBusy = false; _lp.copy(CAM.position); _lq.copy(CAM.quaternion); _lf = CAM.fov; _lo = shellMat.opacity; }
 function tick(dt, draw = true){ clock += dt;
   if (phase === 'stop' && JR && cur >= 0){ const st = JR.STOPS[cur];
     // F-023: a stop at the same place as the one before does not wait 1.6 s for a journey of no length
@@ -772,8 +846,11 @@ function tick(dt, draw = true){ clock += dt;
     if (playing && travelT >= 1 && (dwellT += dt) > (voiceOn && clipsFor(cur).length ? 1e9 : Math.max(7, lz(st.text).split(' ').length / 3.1))){ dwellT = 0; next(); }
     if (playing && voiceOn && clipsFor(cur).length && travelT >= 1 && !speaking && !wantSpeak && clock - spokeAt > 1.4){ dwellT = 0; next(); }   // with the voice on, Play waits for it
   } else { cara.visible = fleet.visible = false;
+    if ((!LV || LV.done) && CORR_ST){ CORR.release(CORR_ST); CORR.prompt([]); CORR_ST = null; lensNow = 0; }   // D-085: the walk back has ended
+    // D-088: walking freely in the corridor, the panels in front of the visitor are offered to read close up
+    if (!LV) CORR.prompt(phase === 'room' && !HIDDEN && !LEAVING ? CORR.near(CAM) : [], readPanel);
     if (phase === 'arrive') arriveStep(dt);
-    else if (phase === 'leave'){ if (!SCR?.isOpen()) leaveStep(dt); if (LV) walkOn((LV.t > .6 || LV.W?.paused || LV.W?.push < -.05) && !LV.done && !LV.skip); }   // paused early: the bar shows, so its buttons can resume, go back or skip (Codex, #159)   // the walk waits while the credits are being read
+    else if (phase === 'leave'){ if (!SCR?.isOpen() && !CORR.reading) leaveStep(dt); if (LV) walkOn((LV.t > .6 || LV.W?.paused || LV.W?.push < -.05) && !LV.done && !LV.skip); }   // paused early: the bar shows, so its buttons can resume, go back or skip (Codex, #159)   // the walk waits while the credits are being read
     else if (phase === 'wall'){ const st = WS[wk], right = new THREE.Vector3(st.nIn.z, 0, -st.nIn.x);   // facing the wall (along −nIn): screen right
       // the piece is framed in the part of the screen the wall card leaves free: left of it, or above it on a phone
       const r = $('#wall').getBoundingClientRect(), side = !portrait(), cf = side ? clamp((innerWidth - r.left) / innerWidth, 0, .45) : clamp((innerHeight - r.top) / innerHeight, 0, .55);
@@ -789,26 +866,60 @@ function tick(dt, draw = true){ clock += dt;
   else if (walking){ _d.copy(wantPos).sub(camPos); const L = _d.length(), st = Math.min(L * (1 - Math.exp(-16 * dt)), 8 * dt); if (L > 1e-6) camPos.addScaledVector(_d, st / L); camVel.copy(_d).multiplyScalar(st / Math.max(L, 1e-6) / Math.max(dt, 1e-4)); smooth(camLook, wantLook, dt, 18); lookVel.set(0, 0, 0); }
   // top speed: 5 m/s at eye height (the walks peak at 4.9), more when high above the map, where the same pace looks slow
   else { const om = phase === 'room' ? 3.2 : phase === 'wall' ? 4 : 4.4; spring(camPos, camVel, wantPos, dt, om, clamp(5 + (camPos.y - 1.62) * .4, 5, 10), ACC); spring(camLook, lookVel, wantLook, dt, om * 1.2, 1e9, 1e9, 1e9); }
-  { const f = fovNow ?? NORMAL(); if (Math.abs(CAM.fov - f) > 1e-3){ CAM.fov = f; CAM.updateProjectionMatrix(); } }
+  { const f = fovNow ?? NORMAL(); if (Math.abs(CAM.fov - f) > 1e-3 || lensNow || lensWas){ CAM.fov = f; CORR.lens(CAM, lensNow); lensWas = !!lensNow; } }   // D-086: the lens shift of a stop
   CAM.position.copy(camPos); aim(dt, eased); railUpdate(); shellFade(JR && JR.open && phase === 'stop' ? 99 : camPos.y);
   if (draw) drawIfNeeded(dt);
+  if (handoffNext && EMBED){ const url = handoffNext; handoffNext = null; LEAVING = true; toParent({ type: 'tf-iv-return', url, lang: LANG }); return; }   // D-087: Gallery III's page takes over
   if (handoffNext){ const url = handoffNext; handoffNext = null; LEAVING = true; podKeep(); try { if (noPicture) sessionStorage.removeItem('tf-handoff'); else { R.render(SC, CAM); sessionStorage.setItem('tf-handoff', JSON.stringify({ img: canvas.toDataURL('image/jpeg', .72), t: Date.now() })); } } catch (e) {} noPicture = false; location.href = url; } }
 function resize(){ const W = innerWidth, H = innerHeight; R.setSize(W, H, false); CAM.aspect = W / H; CAM.fov = portrait() ? 68 : 58; CAM.updateProjectionMatrix(); }
 addEventListener('resize', () => { resize(); render(); setSheet(sheet); }); resize();
 await STARTP.font;
 render(); R.shadowMap.needsUpdate = true;
 let last = performance.now();
-function frame(now){ const dt = Math.min(1 / 20, (now - last) / 1000), f0 = DRAWN.frames; last = now; if (!LEAVING) tick(dt); GOV.frame(now, DRAWN.frames !== f0); requestAnimationFrame(frame); }
-if (Q.has('qa')) window.__j = { GOV, warm3: warmIII, leave: () => toGate1(), get LV(){ return LV; }, get phase(){ return phase; }, cam: () => [camPos.x, camPos.z], WALLM: WALLS, gal, DRAWN, wake, SCR, GUIDE, three: { R, SC, CAM, gal, G1 }, pickAt: (x, y) => { NDC.set(x / innerWidth * 2 - 1, -(y / innerHeight) * 2 + 1); RC.setFromCamera(NDC, CAM); const h = RC.intersectObjects(GATE.pick, false)[0]; return h ? h.object.userData.pick(h.uv) : null; }, wk: () => wk, wcollapsed: () => wcollapsed, tick: (dt = 1 / 60, n = 1) => { for (let i = 0; i < n; i++) tick(dt, i === n - 1); }, go, next, prev, setLens, begin, toList, journeys: () => DATA.journeys.map(j => j.id), wall: k => wallGo(k), wallExit, walk: () => ({ ...WK, keys: [...WK.keys] }), setWalk: (x, z, yaw, pitch = 0) => Object.assign(WK, { x, z, yaw, pitch, moved: true }), welcome, atlas: f => openAtlas(f), walls: () => WS.map(w => ({ kind: w.kind, label: w.label() })), voice: () => ({ on: voiceOn, src: au.src, paused: au.paused, t: au.currentTime, speaking, queue: vq.slice() }), state: () => ({ cur, head, lens, travelT, phase, j: JR?.J.id }) };
+function frame(now){ const dt = Math.min(1 / 20, (now - last) / 1000), f0 = DRAWN.frames; last = now;
+  // D-087: waiting, hidden: the room's own step, once a second, which draws the scene (so shaders compile and pictures reach the graphics
+  // card) and redraws when a picture arrives; ready is told after the first drawing of the scene (Codex on #260)
+  // D-088: once ready it draws nothing more while hidden: this frame shares Gallery III's thread, and a drawing a second held Gallery III up each time
+  // D-089: once ready it also sends every picture to the graphics card, then again in idle time when the late pictures have arrived
+  if (HIDDEN){ if (!readySent && now - hiddenDraw > 1000){ hiddenDraw = now; tick(1 / 60); if (DRAWN.frames > 0){ readySent = true; warmGPU(R, SC, CAM); toParent({ type: 'tf-iv-ready' }); setTimeout(() => (window.requestIdleCallback || (f => f()))(() => warmGPU(R, SC, CAM), { timeout: 4000 }), 6000); } } requestAnimationFrame(frame); return; }
+  if (!LEAVING) tick(dt); GOV.frame(now, DRAWN.frames !== f0); requestAnimationFrame(frame); }
+if (Q.has('qa')) window.__j = { CORR, GOV, warm3: warmIII, leave: () => toGate1(), get LV(){ return LV; }, get phase(){ return phase; }, cam: () => [camPos.x, camPos.z], WALLM: WALLS, ERA, gal, DRAWN, wake, SCR, GUIDE, three: { R, SC, CAM, gal, G1 }, pickAt: (x, y) => { NDC.set(x / innerWidth * 2 - 1, -(y / innerHeight) * 2 + 1); RC.setFromCamera(NDC, CAM); const h = RC.intersectObjects(GATE.pick, false)[0]; return h ? h.object.userData.pick(h.uv) : null; }, wk: () => wk, wcollapsed: () => wcollapsed, tick: (dt = 1 / 60, n = 1) => { for (let i = 0; i < n; i++) tick(dt, i === n - 1); }, go, next, prev, setLens, begin, toList, journeys: () => DATA.journeys.map(j => j.id), wall: k => wallGo(k), wallExit, walk: () => ({ ...WK, keys: [...WK.keys] }), setWalk: (x, z, yaw, pitch = 0) => Object.assign(WK, { x, z, yaw, pitch, moved: true }), welcome, atlas: f => openAtlas(f), walls: () => WS.map(w => ({ kind: w.kind, label: w.label() })), voice: () => ({ on: voiceOn, src: au.src, paused: au.paused, t: au.currentTime, speaking, queue: vq.slice() }), state: () => ({ cur, head, lens, travelT, phase, j: JR?.J.id }) };
 if (MANUAL) tick(1 / 60); else requestAnimationFrame(frame);
 // Gallery III's page walks all the way to this room's first view (5 m inside, eyes a little down, the wide shot closed): nothing moves after
 // the page has changed. Before, its walk stopped in the wide shot and this page moved on for 3.2 s more (founder, 29 Nov).
 if (location.hash === '#from-gate-1' && !REDUCED){ Object.assign(WK, { x: 0, z: 9, yaw: 0, pitch: -.1 }); camPos.set(0, 1.62, 9); camLook.set(0, 1.62 + Math.tan(-.1) * 5, 4); fovNow = null; aimSet = false; phase = 'room'; }
+// D-088: walked in from the corridor on Gallery III's page, the visitor goes on from exactly where they were, walking, with no welcome card
+// in the way (the "?" button opens it); the pad, keys and wheel they were using carry on
+function walkedIn(p, h = {}){ if (![p.x, p.z, p.yaw, p.pitch].every(Number.isFinite)) { arrived(); return; } endArrival();
+  Object.assign(WK, { x: p.x, z: p.z, yaw: p.yaw, pitch: clamp(p.pitch, -.75, .35), moved: true, wf: +h.wf || 0, wt: +h.wt || 0 }); WK.keys.clear(); (h.keys || []).forEach(k => WK.keys.add(k));
+  if (!padRaw.own){ WK.fwd = shPad(+h.f || 0); WK.turn = shPad(+h.t || 0); }
+  camPos.set(p.x, 1.62, p.z); camLook.set(p.x - Math.sin(p.yaw) * Math.cos(p.pitch) * 5, 1.62 + Math.sin(p.pitch) * 5, p.z - Math.cos(p.yaw) * Math.cos(p.pitch) * 5); camVel.set(0, 0, 0); lookVel.set(0, 0, 0);
+  aimSet = false; fovNow = null; phase = 'room'; greeted = true; G1?.strip?.load(); document.body.classList.remove('arriving'); setSheet(false); shellUI(); syncInert(); }
+if (location.hash === '#from-gate-1-walk'){ let p = null; try { p = JSON.parse(sessionStorage.getItem('tf-pose') || 'null'); sessionStorage.removeItem('tf-pose'); } catch (e) {} if (p && Date.now() - p.at < 30000) walkedIn(p); }
 if (location.hash) history.replaceState(null, '', location.pathname + location.search);
-if (phase === 'arrive') document.body.classList.add('arriving'); else arrived();
+if (phase === 'arrive') document.body.classList.add('arriving'); else if (!EMBED && !greeted) arrived();
+// D-087: shown by Gallery III's page at the end of its walk (the language follows the visitor); Back in the browser walks back to it
+if (EMBED){ addEventListener('message', e => { if (e.origin !== location.origin || e.source !== window.parent) return; const d = e.data || {};
+    if (d.type === 'tf-iv-show'){ HIDDEN = false; if (d.lang && d.lang !== LANG) setLang(d.lang); last = performance.now(); if (d.pose) walkedIn(d.pose, d.hand); else arrived(); wake(2); canvas.focus(); }
+    else if (d.type === 'tf-iv-pad' && !HIDDEN && !padRaw.own){ WK.fwd = shPad(+d.f || 0); WK.turn = shPad(+d.t || 0); }
+    else if (d.type === 'tf-iv-back' && !HIDDEN && phase !== 'leave'){ closeModals(); toGate1(); }
+    else if (d.type === 'tf-iv-reset') embedReset(); });
+  // after the walk back, hidden again: the room returns to its first view, ready for the next visit, without being built again (a new
+  // page built in the background held up Gallery III for a moment; founder, 13 Dec 2026: "a waiting time")
+  // Back in the browser, or the reset after the visit, closes whatever is open (atlas, podcast, enlarged picture, cards) and gives each part back its own state
+  function closeModals(){ CORR?.closeRead?.(); if (ATLAS.isOpen()) ATLAS.close(); $('#pod').hidden = true; if (!$('#lightbox').hidden){ $('#lightbox').hidden = true; lbBack = null; }
+    welcome(false); document.querySelectorAll('dialog[open]').forEach(dl => dl.close()); bgInert(false); }
+  function embedReset(){ HIDDEN = true; LEAVING = false; handoffNext = null; LV = null; fovNow = null; stopVoice(); playing = false; cur = -1; wk = -1; dropJourney(); walkOn(false); closeModals();
+    // the departure overlay and the finished audio fade of the last visit are cleared, so the next visit opens on the room and fades out again
+    dipN++; hold = false; { const w = $('#whiteout'); w.classList.remove('on', 'quick'); w.style.background = ''; }
+    if (sndRamp){ const R = sndRamp; sndRamp = null; clearInterval(R.id); R.list.forEach((a, i) => { a.pause(); try { a.volume = R.v0[i]; } catch (e) {} }); }
+    document.body.classList.remove('on', 'walls', 'arriving'); welcome(false); Object.assign(WK, { x: 0, z: 9, yaw: 0, pitch: -.1, moved: false, wf: 0, wt: 0 }); WK.keys?.clear?.();
+    // nothing is drawn now (the reset comes as Gallery III takes over, on the same thread); the scene was drawn before, so ready is told at once
+    camPos.set(0, 1.62, 9); camLook.set(0, 1.62 + Math.tan(-.1) * 5, 4); aimSet = false; phase = 'room'; WK.fwd = WK.turn = 0; setSheet(false); shellUI(); syncInert(); readySent = true; toParent({ type: 'tf-iv-ready' }); }
+  if (MANUAL){ tick(1 / 60); readySent = true; toParent({ type: 'tf-iv-ready' }); } }   // stepped by hand (QA): ready once drawn
 requestAnimationFrame(() => { $('#whiteout').classList.remove('on'); document.body.classList.remove('booting'); });   // nothing of the interface shows before the first frame
 // back or forward from the browser's history: a page kept in memory comes back as it was left, so lift the fade
-// back from Gate 1 through the browser's history: the visitor comes back to the room, whatever they were doing when they left
+// back from Gallery III through the browser's history: the visitor comes back to the room, whatever they were doing when they left
 addEventListener('pageshow', e => { if (!e.persisted) return; LEAVING = false; fovNow = null; $('#whiteout').classList.remove('on', 'quick'); walkOn(false); if (phase !== 'leave') return;
   stopVoice(); playing = false; cur = -1; wk = -1; LV = null; handoffNext = null; dropJourney(); document.body.classList.remove('on', 'walls', 'arriving');
   phase = 'room'; setSheet(false); shellUI(); render(); syncInert(); });

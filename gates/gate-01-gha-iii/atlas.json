@@ -1,0 +1,803 @@
+{
+ "title": {
+  "en": "A connected continent",
+  "fr": "Un continent relié"
+ },
+ "subtitle": {
+  "en": "Africa and its neighbours, 600–1100",
+  "fr": "L’Afrique et ses voisins, 600–1100"
+ },
+ "note": {
+  "en": "Names as used in the UNESCO volume, in English transliteration without diacritics. Positions and extents are approximate: the borders of this period are not known precisely, so regions are named, not outlined. Region names sit where they can be read, not on an exact point.",
+  "fr": "Noms tels qu’employés dans le volume de l’UNESCO, translittérés sans signes diacritiques. Positions et étendues approximatives : les frontières de l’époque ne sont pas connues avec précision ; les régions sont nommées, non tracées. Les noms des régions sont placés là où ils se lisent, non sur un point exact."
+ },
+ "credit": "Map: Terrafrika, on Natural Earth relief and land (public domain) and NASA Earth Observatory Blue Marble colour. Rivers and routes simplified.",
+ "regions": [
+  {
+   "name": "Sahara",
+   "ll": [
+    9,
+    23.5
+   ],
+   "size": 3,
+   "sub": {
+    "en": "crossed by camel caravans",
+    "fr": "traversé par les caravanes"
+   }
+  },
+  {
+   "name": "Bilad al-Sudan",
+   "ll": [
+    0.8,
+    11.6
+   ],
+   "size": 2,
+   "sub": {
+    "en": "the ‘Sudan’ of the Arab writers",
+    "fr": "le « Soudan » des auteurs arabes"
+   }
+  },
+  {
+   "name": "Ghana",
+   "ll": [
+    -7.6,
+    15.0
+   ],
+   "size": 1.4,
+   "sub": {
+    "en": "kingdom of the Soninke",
+    "fr": "royaume des Soninké"
+   }
+  },
+  {
+   "name": "Takrur",
+   "ll": [
+    -14.2,
+    19.8
+   ],
+   "size": 1.1,
+   "fr": "Tekrour"
+  },
+  {
+   "name": "Gao",
+   "ll": [
+    1.6,
+    18.2
+   ],
+   "size": 1.1
+  },
+  {
+   "name": "Kanem",
+   "ll": [
+    16.8,
+    15.6
+   ],
+   "size": 1.3
+  },
+  {
+   "name": "Maghrib",
+   "ll": [
+    -1.4,
+    29.8
+   ],
+   "size": 1.5,
+   "fr": "Maghreb"
+  },
+  {
+   "name": "Ifriqiya",
+   "ll": [
+    12.8,
+    32.2
+   ],
+   "size": 1.3
+  },
+  {
+   "name": "al-Andalus",
+   "ll": [
+    -4.6,
+    38.6
+   ],
+   "size": 1.3
+  },
+  {
+   "name": "Egypt",
+   "ll": [
+    26.8,
+    26.4
+   ],
+   "size": 1.6,
+   "sub": {
+    "en": "Arab conquest 639–642 · Fatimids from 969",
+    "fr": "conquête arabe 639–642 · Fatimides dès 969"
+   },
+   "fr": "Égypte"
+  },
+  {
+   "name": "Nubia",
+   "ll": [
+    30.4,
+    16.0
+   ],
+   "size": 1.3,
+   "sub": {
+    "en": "Christian Makuria and Alwa",
+    "fr": "Makuria et Alwa chrétiennes"
+   },
+   "fr": "Nubie"
+  },
+  {
+   "name": "Aksum",
+   "ll": [
+    41.4,
+    17.4
+   ],
+   "size": 1.3,
+   "sub": {
+    "en": "Christian kingdom of the highlands",
+    "fr": "royaume chrétien des hauts plateaux"
+   },
+   "fr": "Aksoum"
+  },
+  {
+   "name": "Arabia",
+   "ll": [
+    45.0,
+    23.5
+   ],
+   "size": 1.5,
+   "fr": "Arabie"
+  },
+  {
+   "name": "Iraq",
+   "ll": [
+    44.0,
+    33.6
+   ],
+   "size": 1.1,
+   "fr": "Irak"
+  },
+  {
+   "name": "Land of the Zanj",
+   "fr": "Pays des Zanj",
+   "ll": [
+    45.6,
+    -1.2
+   ],
+   "size": 1.2,
+   "sub": {
+    "en": "the coast later called Swahili",
+    "fr": "la côte plus tard dite swahilie"
+   }
+  },
+  {
+   "name": "Madagascar",
+   "ll": [
+    46.8,
+    -21.5
+   ],
+   "size": 1.1
+  },
+  {
+   "name": "Bantu-speaking peoples",
+   "fr": "Peuples de langues bantoues",
+   "ll": [
+    21.5,
+    -15.0
+   ],
+   "size": 1.3,
+   "sub": {
+    "en": "farmers and iron-workers south of the equator",
+    "fr": "agriculteurs et métallurgistes au sud de l’équateur"
+   }
+  }
+ ],
+ "seas": [
+  {
+   "name": "Mediterranean Sea",
+   "fr": "Mer Méditerranée",
+   "ll": [
+    19.5,
+    35.2
+   ]
+  },
+  {
+   "name": "Atlantic Ocean",
+   "fr": "Océan Atlantique",
+   "ll": [
+    -13.5,
+    1.0
+   ]
+  },
+  {
+   "name": "Indian Ocean",
+   "fr": "Océan Indien",
+   "ll": [
+    53.0,
+    -8.0
+   ]
+  },
+  {
+   "name": "Red Sea",
+   "fr": "Mer Rouge",
+   "ll": [
+    38.0,
+    20.6
+   ],
+   "rot": 58
+  }
+ ],
+ "rivers": [
+  {
+   "name": "Nile",
+   "pts": [
+    [
+     31.2,
+     31.4
+    ],
+    [
+     31.2,
+     30.0
+    ],
+    [
+     31.0,
+     27.5
+    ],
+    [
+     32.9,
+     24.1
+    ],
+    [
+     31.35,
+     21.8
+    ],
+    [
+     30.5,
+     19.2
+    ],
+    [
+     32.2,
+     18.5
+    ],
+    [
+     33.33,
+     19.5
+    ],
+    [
+     33.98,
+     17.7
+    ],
+    [
+     32.53,
+     15.6
+    ],
+    [
+     32.66,
+     13.2
+    ],
+    [
+     31.65,
+     9.5
+    ],
+    [
+     30.7,
+     6.5
+    ],
+    [
+     31.6,
+     4.85
+    ],
+    [
+     32.3,
+     2.0
+    ],
+    [
+     33.1,
+     0.4
+    ]
+   ]
+  },
+  {
+   "name": "Blue Nile",
+   "pts": [
+    [
+     32.53,
+     15.6
+    ],
+    [
+     33.63,
+     13.55
+    ],
+    [
+     34.6,
+     11.2
+    ],
+    [
+     35.5,
+     10.5
+    ],
+    [
+     37.3,
+     12.0
+    ]
+   ]
+  },
+  {
+   "name": "Niger",
+   "pts": [
+    [
+     -10.7,
+     9.1
+    ],
+    [
+     -9.2,
+     11.6
+    ],
+    [
+     -8.0,
+     12.65
+    ],
+    [
+     -6.27,
+     13.43
+    ],
+    [
+     -4.2,
+     14.5
+    ],
+    [
+     -3.0,
+     16.6
+    ],
+    [
+     -1.0,
+     16.9
+    ],
+    [
+     0.05,
+     16.27
+    ],
+    [
+     1.5,
+     14.6
+    ],
+    [
+     2.1,
+     13.5
+    ],
+    [
+     3.5,
+     11.8
+    ],
+    [
+     4.6,
+     9.6
+    ],
+    [
+     6.74,
+     7.8
+    ],
+    [
+     6.2,
+     5.3
+    ],
+    [
+     6.0,
+     4.4
+    ]
+   ]
+  },
+  {
+   "name": "Benue",
+   "pts": [
+    [
+     6.74,
+     7.8
+    ],
+    [
+     9.5,
+     8.4
+    ],
+    [
+     12.4,
+     9.3
+    ]
+   ]
+  },
+  {
+   "name": "Senegal",
+   "pts": [
+    [
+     -10.8,
+     13.6
+    ],
+    [
+     -11.44,
+     14.45
+    ],
+    [
+     -12.46,
+     14.9
+    ],
+    [
+     -13.5,
+     15.8
+    ],
+    [
+     -14.96,
+     16.65
+    ],
+    [
+     -16.5,
+     16.0
+    ]
+   ]
+  },
+  {
+   "name": "Congo",
+   "pts": [
+    [
+     26.4,
+     -8.6
+    ],
+    [
+     25.9,
+     -2.95
+    ],
+    [
+     25.2,
+     0.5
+    ],
+    [
+     22.0,
+     1.5
+    ],
+    [
+     18.26,
+     0.05
+    ],
+    [
+     16.6,
+     -2.5
+    ],
+    [
+     15.3,
+     -4.3
+    ],
+    [
+     12.3,
+     -6.0
+    ]
+   ]
+  },
+  {
+   "name": "Zambezi",
+   "pts": [
+    [
+     24.0,
+     -11.4
+    ],
+    [
+     23.1,
+     -15.3
+    ],
+    [
+     25.85,
+     -17.92
+    ],
+    [
+     28.8,
+     -16.5
+    ],
+    [
+     30.5,
+     -15.6
+    ],
+    [
+     33.6,
+     -16.15
+    ],
+    [
+     35.4,
+     -17.6
+    ],
+    [
+     36.3,
+     -18.8
+    ]
+   ]
+  },
+  {
+   "name": "Limpopo",
+   "pts": [
+    [
+     26.5,
+     -24.6
+    ],
+    [
+     28.0,
+     -23.0
+    ],
+    [
+     29.4,
+     -22.2
+    ],
+    [
+     31.3,
+     -22.4
+    ],
+    [
+     32.6,
+     -24.0
+    ],
+    [
+     33.6,
+     -25.2
+    ]
+   ]
+  }
+ ],
+ "lakes": [
+  {
+   "ll": [
+    14.4,
+    13.1
+   ],
+   "rx": 1.0,
+   "ry": 0.7
+  },
+  {
+   "ll": [
+    33.0,
+    -1.0
+   ],
+   "rx": 1.3,
+   "ry": 1.2
+  },
+  {
+   "ll": [
+    29.6,
+    -6.4
+   ],
+   "rx": 0.35,
+   "ry": 2.6,
+   "rot": -18
+  },
+  {
+   "ll": [
+    34.6,
+    -12.0
+   ],
+   "rx": 0.3,
+   "ry": 2.3,
+   "rot": 8
+  }
+ ],
+ "routes": [
+  [
+   [
+    -4.3,
+    31.3
+   ],
+   [
+    -6.5,
+    25
+   ],
+   [
+    -9.5,
+    19.5
+   ],
+   [
+    -10.4,
+    17.4
+   ],
+   [
+    -7.9,
+    15.3
+   ]
+  ],
+  [
+   [
+    10.1,
+    35.7
+   ],
+   [
+    5.3,
+    31.9
+   ],
+   [
+    1.4,
+    23
+   ],
+   [
+    0.0,
+    16.3
+   ]
+  ],
+  [
+   [
+    31.2,
+    30.0
+   ],
+   [
+    32.9,
+    24.1
+   ],
+   [
+    31.6,
+    22.2
+   ],
+   [
+    30.7,
+    18.2
+   ]
+  ],
+  [
+   [
+    43.0,
+    11.6
+   ],
+   [
+    45.0,
+    2.0
+   ],
+   [
+    40.9,
+    -2.3
+   ],
+   [
+    39.5,
+    -8.9
+   ],
+   [
+    44.5,
+    -12.2
+   ]
+  ],
+  [
+   [
+    31.2,
+    30.0
+   ],
+   [
+    10.1,
+    35.7
+   ],
+   [
+    -4.97,
+    34.06
+   ]
+  ],
+  [
+   [
+    39.8,
+    21.4
+   ],
+   [
+    38.7,
+    14.1
+   ]
+  ],
+  [
+   [
+    47.8,
+    30.5
+   ],
+   [
+    52.0,
+    25.5
+   ],
+   [
+    56.5,
+    20.0
+   ],
+   [
+    55.0,
+    12.0
+   ],
+   [
+    45.0,
+    2.0
+   ]
+  ]
+ ],
+ "people": [
+  {
+   "id": "kusayla",
+   "ll": [
+    5.73,
+    34.85
+   ],
+   "place": "Biskra"
+  },
+  {
+   "id": "kahina",
+   "ll": [
+    6.6,
+    35.35
+   ],
+   "place": "Aurès",
+   "off": [
+    0,
+    -26
+   ]
+  },
+  {
+   "id": "tariq",
+   "ll": [
+    -5.35,
+    36.14
+   ],
+   "place": "Jabal Tariq (Gibraltar)",
+   "placeFr": "Djebel Tariq (Gibraltar)"
+  },
+  {
+   "id": "kafur",
+   "ll": [
+    31.23,
+    30.0
+   ],
+   "place": "Fustat",
+   "off": [
+    30,
+    22
+   ],
+   "placeFr": "Fostat"
+  },
+  {
+   "id": "ali-zanj",
+   "ll": [
+    47.8,
+    30.5
+   ],
+   "place": "Basra",
+   "placeFr": "Bassora"
+  },
+  {
+   "id": "axum-queen",
+   "ll": [
+    38.72,
+    14.13
+   ],
+   "place": "Aksum, which she attacked",
+   "off": [
+    -30,
+    26
+   ],
+   "placeFr": "Aksoum, qu’elle attaqua"
+  },
+  {
+   "id": "yusuf",
+   "ll": [
+    -8.0,
+    31.63
+   ],
+   "place": "Marrakesh",
+   "placeFr": "Marrakech"
+  },
+  {
+   "id": "hummay",
+   "ll": [
+    15.0,
+    13.9
+   ],
+   "place": "Kanem",
+   "off": [
+    0,
+    26
+   ]
+  },
+  {
+   "id": "war-dyibi",
+   "ll": [
+    -14.5,
+    16.4
+   ],
+   "place": "Takrur",
+   "off": [
+    -6,
+    24
+   ],
+   "placeFr": "Tekrour"
+  }
+ ]
+}

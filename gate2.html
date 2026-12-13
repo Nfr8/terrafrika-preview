@@ -9,7 +9,7 @@
 <style>
 @font-face{font-family:'Playfair Display';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/playfair-display-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'Playfair Display';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/playfair-display-latin-400-italic.woff2) format('woff2')}
-:root{--easeO:cubic-bezier(.16,1,.3,1);--serif:'Playfair Display',Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;--ink:#1d1b18;--ink2:#5d574e;--paper:rgba(251,250,247,.94);--gold:#b08d57;--sky:#3f7fc9;
+:root{--easeO:cubic-bezier(.16,1,.3,1);--serif:'Playfair Display',Georgia,serif;--sans:'Outfit',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;--ink:#1d1b18;--ink2:#5d574e;--paper:rgba(251,250,247,.94);--gold:#b08d57;--sky:#3f7fc9;
   --written:#efe4cd;--tradition:#e48a68;--archaeology:#93c47d;--debated:#c9c3b8}
 *{box-sizing:border-box;margin:0}
 html,body{height:100%;overflow:hidden;background:#efede8;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
@@ -338,7 +338,10 @@ body.on .strip{bottom:auto;top:max(150px,calc(env(safe-area-inset-top) + 144px))
 @media (max-width:720px){#lensBox{top:calc(max(12px,env(safe-area-inset-top)) + 54px)}}
 </style>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
-<link rel="stylesheet" href="css/brand.css?v=202612061649">
+<link rel="stylesheet" href="css/brand.css?v=202612132240">
+<meta name="tf-preview" content="door and Gallery IV only (D-057, D-091)">
+<style>/* public preview (D-049, updated 7 Dec): only the entrance and Gallery IV are published, so the ways to Gallery III and the
+   Galleries menu are hidden, and the plan in the rail no longer walks out */#back1,#rPrev,#dirBtn,#dir{display:none!important}#rPlan{pointer-events:none}</style>
 </head>
 <body class="booting sheetOff g4">
 <div id="whiteout" class="on"></div>
@@ -346,8 +349,6 @@ body.on .strip{bottom:auto;top:max(150px,calc(env(safe-area-inset-top) + 144px))
 (function(){ try { var h = JSON.parse(sessionStorage.getItem('tf-handoff') || 'null'); sessionStorage.removeItem('tf-handoff');
   if (h && Date.now() - h.t < 30000 && /#from-gate-[12]/.test(location.hash)){ var w = document.getElementById('whiteout'); w.style.background = '#fbfaf7 url(' + h.img + ') center/cover no-repeat'; w.classList.add('on'); } } catch (e) {} })();</script>
 <canvas id="gl" aria-label="Gallery IV floor map: a journey drawn across Africa, stop by stop"></canvas>
-<style>/* public preview (D-049, updated 7 Dec): only the entrance and Gallery IV are published, so the ways to Gallery III and the
-   Galleries menu are hidden, and the plan in the rail no longer walks out */#back1,#rPrev,#dirBtn,#dir{display:none!important}#rPlan{pointer-events:none}</style>
 <header id="top"><a class="brand" id="brandHome" href="index.html" aria-label="Terrafrika — back to the garden"><span class="logo"></span></a><a id="back1" href="index.html#from-gate-2" aria-label="Back to Gallery III">Gallery III</a><button id="dirBtn" aria-expanded="false" aria-controls="dir"></button><button id="homeBtn" hidden></button><span class="sp"></span><button id="helpBtn" aria-label="?">?</button><div class="langs" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="fr" aria-pressed="false">FR</button></div></header>
 <div id="cap" aria-live="polite"><div class="nm"></div><div class="rl"></div></div>
 <section id="pod" class="card" role="dialog" aria-modal="true" aria-labelledby="podT" hidden>
@@ -393,9 +394,9 @@ body.on .strip{bottom:auto;top:max(150px,calc(env(safe-area-inset-top) + 144px))
 </section>
 <div class="atlas" id="atlas" role="dialog" aria-modal="true" aria-labelledby="atT" hidden></div>
 <div id="credit"></div>
-<div class="walkbar" id="walkbar"><button id="wkBack"></button><button id="wkPause" aria-pressed="false" aria-label="Pause the walk">❚❚</button><button id="wkSkip"></button><div class="wkhint" id="wkHint"></div></div>
+<div class="walkbar" id="walkbar"><button id="wkBack"></button><button id="wkPause" aria-pressed="false" aria-label="Pause the walk">❚❚</button><button id="wkFree"></button><button id="wkSkip"></button><div class="wkhint" id="wkHint"></div></div>
 <div id="lightbox" role="dialog" aria-modal="true" hidden><figure><img alt=""><figcaption></figcaption></figure><button id="lbClose" aria-label="Close"></button></div>
 
-<script type="module" src="js/gate2.js?v=202612061649"></script>
+<script type="module" src="js/gate2.js?v=202612132240"></script>
 </body>
 </html>

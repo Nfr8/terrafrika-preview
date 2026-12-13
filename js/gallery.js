@@ -123,6 +123,12 @@ export function buildGallery(G, light){
     reveals.push(roundStrip(edge, false)); archEdges.push({ arch:A, edge }); }
   const rimEdge = rows.map((r, i) => { const v = r[NR], c = cols[i]; return { P:v.P, O:v.O, N:v.N, R: new THREE.Vector3(-Math.cos(c.t) / a, 0, -Math.sin(c.t) / b).normalize() }; });
   const rim = roundStrip(rimEdge, true);
+  // the sky lid: a horizontal disc just above the oculus, drawn by the page with a sky that holds no trees, so that an oculus seen from
+  // afar, at a low angle, shows sky and not the panorama's canopy cut by the opening (founder, 13 Dec 2026)
+  const lid = (() => { const yTop = Math.max(...rimEdge.map(e => Math.max(e.P.y, e.O.y))) + .03, pos = [0, yTop, 0], idx = [], n = rimEdge.length;
+    rimEdge.forEach(e => { const q = (Math.hypot(e.O.x, e.O.z) > Math.hypot(e.P.x, e.P.z) ? e.O : e.P).clone().multiplyScalar(1.04); pos.push(q.x, yTop, q.z); });
+    for (let i = 0; i < n; i++){ const a1 = 1 + i, b1 = 1 + (i + 1) % n; idx.push(0, b1, a1); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); return g; })();
 
   // ----- glow lines (the references' continuous light following the curves): a bright core and a soft halo -----
   // rim: a lit band on the underside of the sky opening's lip; cove: along the wall top; arches: along each opening
@@ -167,7 +173,7 @@ export function buildGallery(G, light){
     const pts = []; for (let i = 0; i <= NK; i++){ const ps = -Math.PI / 2 + Math.PI * i / NK, x = A.hw * Math.sin(ps), y = A.height * Math.cos(ps), base = base0; const side = side0; pts.push({ x, y, base, side, l0: startAt(x, y) }); }
     const g = grid((i, j, p, n, sk) => { const q = pts[i], l = q.l0 + (L - q.l0) * j / NL; p.copy(q.base).addScaledVector(q.side, q.x).addScaledVector(no, l); p.y = q.y;
       // normal towards the axis of the vault
-      n.set(0, 0, 0).addScaledVector(q.side, -q.x / A.hw).setY(-q.y / A.height).normalize(); const f = j / NL; sk.set(.55 + .9 * f, .56 + .9 * f, .58 + .92 * f); }, NK + 1, NL, false, false);
+      n.set(0, 0, 0).addScaledVector(q.side, -q.x / A.hw).setY(-q.y / A.height).normalize(); const f = j / NL; sk.set(.46 + .36 * f, .47 + .36 * f, .49 + .38 * f); }, NK + 1, NL, false, false);   // founder, 13 Dec: the corridor dazzled (its far end rose to 1.45, now .82)
     { const ix = g.index.array, ps = g.attributes.position.array, nr = g.attributes.normal.array, A0 = new THREE.Vector3().fromArray(ps, ix[0] * 3), B0 = new THREE.Vector3().fromArray(ps, ix[1] * 3), C0 = new THREE.Vector3().fromArray(ps, ix[2] * 3);
       const nn = new THREE.Vector3().crossVectors(B0.sub(A0), C0.sub(A0)); if (nn.dot(new THREE.Vector3().fromArray(nr, ix[0] * 3)) < 0) for (let i = 0; i < ix.length; i += 3){ const t2 = ix[i + 1]; ix[i + 1] = ix[i + 2]; ix[i + 2] = t2; } }
     // glowing end: the next gallery's daylight
@@ -176,7 +182,7 @@ export function buildGallery(G, light){
     eg.applyMatrix4(new THREE.Matrix4().makeRotationY(Math.PI)); eg.applyMatrix4(M); eg.translate(c.x, 0, c.z);
     // the corridor's own floor, from the wall to the glowing end, so a long corridor never shows the landscape under the visitor's feet
     const fl = grid((i, j, p, n, sk) => { const u = i / 8 * 2 - 1, l0 = lIn(u * A.hw), l = l0 + (L - l0) * j / NL; p.copy(pt(A.t, 1, 0)).addScaledVector(new THREE.Vector3(-no.z, 0, no.x), u * A.hw).addScaledVector(no, l); p.y = 0.004;
-      n.set(0, 1, 0); const f = j / NL; sk.set(.62 + .7 * f, .62 + .7 * f, .64 + .72 * f); }, 9, NL, false, false);
+      n.set(0, 1, 0); const f = j / NL; sk.set(.56 + .3 * f, .56 + .3 * f, .58 + .32 * f); }, 9, NL, false, false);
     { const ix = fl.index.array, nr = fl.attributes.normal.array, ps = fl.attributes.position.array, A0 = new THREE.Vector3().fromArray(ps, ix[0] * 3), B0 = new THREE.Vector3().fromArray(ps, ix[1] * 3), C0 = new THREE.Vector3().fromArray(ps, ix[2] * 3);
       if (new THREE.Vector3().crossVectors(B0.sub(A0), C0.sub(A0)).y < 0) for (let i = 0; i < ix.length; i += 3){ const t2 = ix[i + 1]; ix[i + 1] = ix[i + 2]; ix[i + 2] = t2; } }
     // two bronze lines inlaid along the corridor floor, as in the passage between the Main Pavilion and Gate 1: they lead the eye on
@@ -186,14 +192,17 @@ export function buildGallery(G, light){
       li.push(k, k + 2, k + 1, k, k + 3, k + 2); }
     const lines = new THREE.BufferGeometry(); lines.setAttribute('position', new THREE.Float32BufferAttribute(lp, 3)); lines.setIndex(li); lines.computeVertexNormals();
     if (lines.attributes.normal.getY(0) < 0){ for (let i = 0; i < li.length; i += 3){ const t2 = li[i + 1]; li[i + 1] = li[i + 2]; li[i + 2] = t2; } lines.setIndex(li); lines.computeVertexNormals(); }
-    // painted panels on the two side walls of the corridor (arch.murals): they follow the curve of the vault, 3:1 like the paintings
+    // panels on the two side walls of the corridor (arch.panels, js/corridors.js; once arch.murals, the paintings). A painting followed
+    // the curve of the vault, 3:1. A panel (D-086) is flat, on the chord of the curve, so that its letters stay upright seen from the
+    // side, and 2.4:1. Each geometry keeps its length and height in userData for the canvas drawn on it
     const murals = {};
-    if (A.murals) for (const sd of [1, -1]){ const len = Math.min(9, L - T - 1.2), hgt = Math.min(2.5, len / 3), y0 = .38, y1 = y0 + hgt, l0 = T + (L - T - len) / 2, NI = 12, NJ = 24, pos = [], uv = [], idx = [];
-      for (let i = 0; i <= NI; i++){ const y = y0 + (y1 - y0) * i / NI, ps = Math.acos(Math.min(1, y / A.height)), x = sd * (A.hw * Math.sin(ps) - .04);
+    if (A.murals || A.panels) for (const sd of [1, -1]){ const flat = !!A.panels, len = flat ? Math.min(8, L - T - 1.2) : Math.min(9, L - T - 1.2), hgt = flat ? Math.min(3, len / 2.4) : Math.min(2.5, len / 3), y0 = .38, y1 = y0 + hgt, l0 = T + (L - T - len) / 2, NI = 12, NJ = 24, pos = [], uv = [], idx = [];
+      const wx = y => A.hw * Math.sin(Math.acos(Math.min(1, y / A.height))) - .04;
+      for (let i = 0; i <= NI; i++){ const y = y0 + (y1 - y0) * i / NI, x = sd * (flat ? wx(y0) + (wx(y1) - wx(y0)) * i / NI : wx(y));
         for (let j = 0; j <= NJ; j++){ const f = j / NJ, q = pt(A.t, 1, 0).addScaledVector(side, x).addScaledVector(no, l0 + len * f); pos.push(q.x, y, q.z); uv.push(sd > 0 ? 1 - f : f, i / NI); } }
       for (let i = 0; i < NI; i++) for (let j = 0; j < NJ; j++){ const a0 = i * (NJ + 1) + j, b0 = a0 + 1, c0 = a0 + NJ + 1, d0 = c0 + 1; idx.push(a0, b0, d0, a0, d0, c0); }
       const mg = new THREE.BufferGeometry(); mg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); mg.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); mg.setIndex(idx);
-      murals[sd > 0 ? 'right' : 'left'] = mg; }
+      mg.userData = { len, hgt }; murals[sd > 0 ? 'right' : 'left'] = mg; }
     passages.push({ vault:g, end:eg, arch:A, floor: fl, lines, murals }); }
 
   // ----- artwork slots: evenly spaced along the free wall, never inside an arch margin -----
@@ -235,25 +244,42 @@ export function buildGallery(G, light){
     const ix = g.index.array, ps = g.attributes.position.array, A0 = new THREE.Vector3().fromArray(ps, ix[0] * 3), B0 = new THREE.Vector3().fromArray(ps, ix[1] * 3), C0 = new THREE.Vector3().fromArray(ps, ix[2] * 3);
     if (new THREE.Vector3().crossVectors(B0.sub(A0), C0.sub(A0)).y < 0) for (let i = 0; i < ix.length; i += 3){ const t2 = ix[i + 1]; ix[i + 1] = ix[i + 2]; ix[i + 2] = t2; }
     return g; }
-  return { m, lut, prof, arches, cols, inner, outer, reveals, rim, coveGeo, glows, floor, passages, slots, artworkGeometry, daylight, pt, wallNormalOut, sill, top: prof.top };
+  return { m, lut, prof, arches, cols, inner, outer, reveals, rim, lid, coveGeo, glows, floor, passages, slots, artworkGeometry, daylight, pt, wallNormalOut, sill, top: prof.top };
 }
 
 // Sky irradiance attribute -> added to the indirect light of a standard material
 // Optional dappled sunlight: the sun reaches the floor through a canopy above the sky openings. The leaf pattern is
 // fixed in the world and projected along the sun direction, so the dapples stay put and agree with the sun.
 // floorFx.terrazzo: a procedural terrazzo drawn in world space (stone chips in a warm white ground), no image files
+// the museum's light through history (js/era.js) tints the sky light of every daylit material at once; white when switched off
+// The far end of a corridor that leads into a room whose entrance is lower than the corridor (the Main Pavilion's corridors are 5.8 m
+// high, the rooms' entrances 4.4 m): a wall across the corridor's end with the room's arch cut out of it, so that the gap above the room's
+// opening no longer shows the sky (founder, 13 Dec 2026: "an empty space in the ceiling of the corridor"). In the corridor's frame:
+// gal its building, A its arch, hole the room's entrance { hw, height }. Null when the room's opening fills the corridor.
+export function corridorCap(gal, A, hole){ const L = A.length || 7.5, no = gal.wallNormalOut(A.t), hw = Math.min(hole.hw, A.hw - .02), hh = hole.height;
+  if (hh >= A.height - .02 && hole.hw >= A.hw) return null;
+  const sh = new THREE.Shape(); sh.moveTo(-A.hw - .02, 0); for (let i = 0; i <= 64; i++){ const ps = Math.PI * i / 64; sh.lineTo(-(A.hw + .02) * Math.cos(ps), (A.height + .02) * Math.sin(ps)); }
+  const h = new THREE.Path(); h.moveTo(-hw, 0); for (let i = 1; i < 64; i++){ const ps = Math.PI * i / 64; h.lineTo(-hw * Math.cos(ps), hh * Math.sin(ps)); } h.lineTo(hw, 0); sh.holes.push(h);
+  const g = new THREE.ShapeGeometry(sh, 32), c = gal.pt(A.t, 1, 0).addScaledVector(no, L - 0.03), M = new THREE.Matrix4().lookAt(new THREE.Vector3(), no.clone().negate(), new THREE.Vector3(0, 1, 0));
+  g.applyMatrix4(new THREE.Matrix4().makeRotationY(Math.PI)); g.applyMatrix4(M); g.translate(c.x, 0, c.z);
+  // lit as the vault's far end is (the daylit material reads a 'sky' attribute: the light each point receives), facing back up the corridor
+  const n = g.attributes.position.count, sk = new Float32Array(n * 3), nr = new Float32Array(n * 3), nb = no.clone().negate();
+  for (let i = 0; i < n; i++){ sk.set([.82, .83, .87], i * 3); nr.set([nb.x, 0, nb.z], i * 3); }
+  g.setAttribute('sky', new THREE.BufferAttribute(sk, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nr, 3)); return g; }
+
+export const SKY_TINT = { value: new THREE.Vector3(1, 1, 1) };
 export function daylitMaterial(params, gain, dapple, floorFx){
   const mat = new THREE.MeshStandardMaterial(params);
   mat.customProgramCacheKey = () => `daylit${dapple ? 'D' : ''}${floorFx && floorFx.terrazzo ? 'T' : ''}`;   // variants must not share one compiled program
-  mat.onBeforeCompile = sh => { sh.uniforms.uSkyGain = gain;
+  mat.onBeforeCompile = sh => { sh.uniforms.uSkyGain = gain; sh.uniforms.uSkyTint = SKY_TINT;
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 sky;\nvarying vec3 vSky;\nvarying vec3 vWP;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvSky = sky;\nvWP = (modelMatrix * vec4(transformed, 1.0)).xyz;');
     let fs = sh.fragmentShader.replace('#include <common>', `#include <common>
-varying vec3 vSky; varying vec3 vWP; uniform float uSkyGain; uniform vec3 uSunDir; uniform float uLeaf;
+varying vec3 vSky; varying vec3 vWP; uniform float uSkyGain; uniform vec3 uSkyTint; uniform vec3 uSunDir; uniform float uLeaf;
 float lh(vec2 p){ return fract(sin(dot(p, vec2(41.3, 289.1))) * 45758.5453); }
 float ln(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(lh(i), lh(i + vec2(1., 0.)), f.x), mix(lh(i + vec2(0., 1.)), lh(i + vec2(1., 1.)), f.x), f.y); }
 float leaves(vec3 w){ vec3 s = normalize(uSunDir); vec2 q = w.xz + s.xz / max(s.y, .2) * (16. - w.y);
   float n = .55 * ln(q * .42) + .28 * ln(q * 1.1 + 7.3) + .17 * ln(q * 2.7 + 3.1);
-  return mix(1. - uLeaf, 1., smoothstep(.47, .6, n)); }`).replace('#include <lights_fragment_maps>', '#include <lights_fragment_maps>\nirradiance += vSky * uSkyGain;');
+  return mix(1. - uLeaf, 1., smoothstep(.47, .6, n)); }`).replace('#include <lights_fragment_maps>', '#include <lights_fragment_maps>\nirradiance += vSky * uSkyGain * uSkyTint;');
     if (floorFx && floorFx.terrazzo){   // chips are applied after lighting, so the bright daylight on the floor does not wash them out
       fs = fs.replace('#include <color_fragment>', `#include <color_fragment>
 vec3 tzMul = vec3(1., .99, .975);
@@ -289,7 +315,7 @@ export function wallStrip(m, W, id, lang, onload){ const seg = 192, pos = [], uv
 // find in the room, and carries the credits of the pictures shown there. Gallery IV has its own card in gate2.html; this one serves the
 // galleries of the main page. texts: { en, fr } with kick, title, lead, items [[sign, head, text]], go, credits.
 const CARD_CSS = `
-.gcard{position:fixed;inset:0;margin:auto;height:fit-content;border:0;border-radius:16px;color:#111111;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;overflow:auto;box-shadow:0 18px 60px rgba(0,0,0,.2)}
+.gcard{position:fixed;inset:0;margin:auto;height:fit-content;border:0;border-radius:16px;color:#111111;font:14px/1.5 Outfit,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;overflow:auto;box-shadow:0 18px 60px rgba(0,0,0,.2)}
 .gcard::backdrop{background:rgba(17,17,17,.28)}.gcard:focus-visible,.gcard button:focus-visible,.gcard a:focus-visible{outline:2px solid #111111;outline-offset:2px}
 .gcard.guide{width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 60px);padding:22px 24px 20px;background:rgba(251,250,247,.86);backdrop-filter:blur(18px) saturate(1.15);-webkit-backdrop-filter:blur(18px) saturate(1.15)}
 .gcard .kick{font-family:Outfit,-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#49433b}.gcard h2{font:400 clamp(22px,2.8vw,32px)/1.1 'Playfair Display',Georgia,serif;margin:.25em 0 .3em}
@@ -361,7 +387,7 @@ export function muralMaterial(url, onload){ const c = document.createElement('ca
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
   const im = new Image(); im.decoding = 'async'; im.onload = () => { g.drawImage(im, 0, 0, c.width, c.height);
     const txt = 'Illustration décorative générée par IA, pas un document historique · AI-generated decorative illustration, not a historical record';
-    g.font = '500 17px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif'; const w = g.measureText(txt).width + 22;
+    g.font = '500 17px Outfit, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif'; const w = g.measureText(txt).width + 22;
     g.fillStyle = 'rgba(251,250,247,.78)'; g.fillRect(c.width - w - 14, c.height - 40, w, 28); g.fillStyle = '#4a4036'; g.fillText(txt, c.width - w - 3, c.height - 20);
     t.needsUpdate = true; onload?.(); };
   later(() => { im.src = url; }, 'near');
@@ -412,3 +438,13 @@ export function buildBackdrop(SC, { image, az, hfov = 100, horizon = .55, eye = 
         float e = smoothstep(0., .07, vUv.x) * smoothstep(1., .93, vUv.x) * smoothstep(1., .9, vUv.y);   // the sides and the top melt into the panorama
         gl_FragColor = vec4(c, e); }` });
   const m = new THREE.Mesh(g, mat); m.renderOrder = -2; m.frustumCulled = false; SC.add(m); return m; }
+
+// D-089 (founder, 13 Dec 2026: "some slight freeze in the images ... in corridor 2 ... corridor 1"): a picture or a program met for the first
+// time is sent to the graphics card at the moment it is first drawn, which can hold a frame up. This sends every texture of the scene there and
+// prepares every program, at a quiet moment chosen by the page (a texture whose picture has not arrived yet is sent at its first drawing).
+export function warmGPU(R, SC, CAM){ try { R.compile(SC, CAM); } catch (e) {} const seen = new Set();
+  SC.traverse(o => { const ms = Array.isArray(o.material) ? o.material : o.material ? [o.material] : [];
+    for (const m of ms){ for (const k of ['map', 'alphaMap', 'emissiveMap', 'normalMap', 'roughnessMap', 'metalnessMap', 'aoMap', 'envMap', 'lightMap', 'bumpMap'])
+        if (m[k] && m[k].isTexture) seen.add(m[k]);
+      if (m.uniforms) for (const u of Object.values(m.uniforms)) if (u && u.value && u.value.isTexture) seen.add(u.value); } });
+  for (const t of seen){ const im = t.image; if (!im || (im.width === 0) || (im.complete === false)) continue; try { R.initTexture(t); } catch (e) {} } return seen.size; }

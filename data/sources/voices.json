@@ -1,0 +1,44 @@
+{
+ "note": "Words written on the corridor walls (js/corridors.js), founder, 12 Dec 2026 (D-084). A source passage is the original text, word for word, with its reference; the translations are Terrafrika's own, from the original, and say so on the wall. A statement is Terrafrika's own sentence and is never shown as a quotation. Each entry records how it was checked.",
+ "voices": {
+  "ibn-battuta-mali": {
+   "kind": "source",
+   "author": "Ibn Battuta",
+   "when": {
+    "en": "a Moroccan traveller in Mali, 1352–1353",
+    "fr": "voyageur marocain au Mali, 1352–1353"
+   },
+   "lang": "ar",
+   "dir": "rtl",
+   "original": "فمن أفعالهم الحسنة قلة الظلم، فهم أبعد الناس عنه، وسلطانهم لا يسامح أحدا في شيء منه. ومنها شمول الأمن في بلادهم، فلا يخاف المسافر فيها ولا المقيم من سارق ولا غاصب.",
+   "translation": {
+    "en": "Among their good deeds, injustice is rare, for they are the people furthest from it, and their sultan forgives no one the least part of it. Another is the security that covers their land, so that neither the traveller nor the one who stays there fears thief or robber.",
+    "fr": "Parmi leurs bonnes actions, l’injustice est rare, car ce sont les gens qui s’en tiennent le plus loin, et leur sultan ne la pardonne à personne, si peu que ce soit. Une autre est la sécurité qui s’étend à tout leur pays, si bien que ni le voyageur ni celui qui y demeure n’y craint voleur ou pillard."
+   },
+   "credit": {
+    "en": "Ibn Battuta, Rihla, dictated in Fez in 1355. Arabic text after the edition of C. Defrémery and B. R. Sanguinetti, vol. IV, Paris, 1858 (public domain). Translation by Terrafrika, from the Arabic.",
+    "fr": "Ibn Battuta, Rihla, dictée à Fès en 1355. Texte arabe d’après l’édition de C. Defrémery et B. R. Sanguinetti, tome IV, Paris, 1858 (domaine public). Traduction de Terrafrika, d’après l’arabe."
+   },
+   "check": "Arabic compared with the text recognised from the Toyo Bunko copy of the 1858 edition (Digital Silk Road, vol. 4, image 0433): the passage on the good conduct of the people of Mali, points 1 and 2. Two readings of the recognised text corrected to the usual reading (وسلطانهم for وسلاطينهم, فلا يخاف for فلاحاجة). To check on the page image, with its page number, and by a historian (independent review pending). Hamzas added. Finding F-049.",
+   "context": {
+    "en": "A visitor’s account. Ibn Battuta, from Tangier, dictated his travels in Fez in 1355 to Ibn Juzayy, who wrote them down. Right after this passage he lists what he disliked in Mali. It is one outside view. The traditions of Mali itself are told elsewhere in the museum.",
+    "fr": "Le récit d’un visiteur. Ibn Battuta, né à Tanger, dicta ses voyages à Fès en 1355 à Ibn Juzayy, qui les mit par écrit. Juste après ce passage, il énumère ce qui lui déplut au Mali. C’est un regard venu du dehors. Les traditions du Mali lui-même sont racontées ailleurs dans le musée."
+   }
+  },
+  "before-writing": {
+   "kind": "statement",
+   "label": {
+    "en": "Before writing",
+    "fr": "Avant l’écriture"
+   },
+   "text": {
+    "en": "The ground keeps the archive. Bones, tools and footprints tell the oldest part of the story.",
+    "fr": "Le sol garde les archives. Des os, des outils et des empreintes racontent la part la plus ancienne de l’histoire."
+   },
+   "credit": {
+    "en": "Terrafrika",
+    "fr": "Terrafrika"
+   }
+  }
+ }
+}

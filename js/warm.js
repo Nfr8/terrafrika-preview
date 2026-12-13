@@ -4,7 +4,7 @@
 // again of the server (no-cache), so what the browser keeps is current. The next page then reads its data from the browser's
 // cache without asking again (cacheFor), but only for files warmed in this tab in the last three minutes; anything else is
 // asked of the server as before.
-import { pic } from './gallery.js?v=202612061649';   // F-026: on a phone, the phone's copy of each picture
+import { pic } from './gallery.js?v=202612132240';   // F-026: on a phone, the phone's copy of each picture
 const KEY = 'tf-warm', FRESH = 180000;
 const abs = u => new URL(u, location.href).href;
 function remember(urls){ try { const o = JSON.parse(sessionStorage.getItem(KEY) || '{}'), now = Date.now();

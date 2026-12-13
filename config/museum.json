@@ -60,7 +60,7 @@
      { "deg": 270, "width": 16.0, "height": 9.4, "role": "view", "name": "park",
        "backdrop": { "image": "assets/env/park.webp", "hfov": 100, "horizon": 0.555, "radius": 150, "note": "The park seen through the middle gate: a picture supplied by the founder (29 Nov 20:12), shown as scenery on a curved screen beyond the terrace (Rights Register A-062)." } },
      { "deg": 216, "width": 7.6, "height": 5.8, "role": "passage", "to": "gallery-1", "inscription": { "en": "General History of Africa", "fr": "Histoire générale de l’Afrique" },
-       "murals": { "left": "assets/corridors/forest-river.jpg", "right": "assets/corridors/forest-river.jpg" } },
+       "panels": { "left": { "kind": "map", "sites": "gates/gallery-1-gha-i/well-sites.json", "outline": "data/africa-map.json", "to": "gallery-1", "caption": { "en": "The gallery’s places appear one after another, from the youngest to the oldest, as you walk on.", "fr": "Les lieux de la galerie apparaissent l’un après l’autre, du plus récent au plus ancien, à mesure que l’on avance." }, "note": { "en": "Approximate positions. Coastline after Natural Earth, public domain.", "fr": "Positions approximatives. Côtes d’après Natural Earth, domaine public." } }, "right": { "kind": "voice", "voice": "before-writing", "file": "data/sources/voices.json", "to": "gallery-1" } } },
      { "deg": 324, "width": 7.6, "height": 5.8, "role": "passage", "to": "themes", "inscription": { "en": "Discover Africa in a different way", "fr": "Découvrir l’Afrique autrement" } }
     ],
     "artworkSize": [1.7, 2.25],
@@ -71,7 +71,7 @@
     "inset": 3.9,
     "eye": 1.62,
     "glideAngle": 46,
-    "approach": 16, "walkIn": 9,
+    "approach": 16, "walkIn": 9, "hub": true, "hubNote": "Founder, 7 Dec (D-058): the Main Pavilion is a hub. Scrolling walks in from the garden to the end of the way in, facing the three gates; no walk round the empty hall. The gates and the bar lead on.",
     "focusDistance": 3.2,
     "focusDistancePhone": 5.2
    },
@@ -80,10 +80,11 @@
    ]
   },
   {
-   "id": "gallery-1",
+   "id": "gallery-1", "era": {"volume": 1},
    "status": "closed",
    "title": { "en": "Gallery I", "fr": "Galerie I" },
    "theme": { "en": "Africa’s initial history", "fr": "L’histoire initiale de l’Afrique" },
+   "link": { "page": "well.html", "kind": { "en": "Gallery I", "fr": "Galerie I" }, "title": { "en": "Africa’s initial history", "fr": "L’histoire initiale de l’Afrique" } },
    "module": { "plan": "ellipse", "a": 11, "b": 8.5, "wallHeight": 3.8, "roofRise": 2.2, "oculus": 0.5, "shell": 0.5,
      "arches": [ { "deg": 90, "width": 8, "height": 4.4, "role": "entrance" }, { "deg": 270, "width": 8, "height": 4.4, "role": "passage", "to": "gallery-2", "length": 7.5 } ],
      "artworkSize": [1.7, 2.25], "artworkCentre": 1.86, "archMargin": 1.2 },
@@ -91,7 +92,7 @@
    "note": "Gallery I, after UNESCO General History of Africa vol. I (prehistory chapters). D-026: a closed room on the route, in preparation; the visitor passes through it on the way to Gallery III."
   },
   {
-   "id": "gallery-2",
+   "id": "gallery-2", "era": {"volume": 2},
    "status": "closed",
    "title": { "en": "Gallery II", "fr": "Galerie II" },
    "theme": { "en": "Ancient civilisations of Africa", "fr": "Civilisations anciennes de l’Afrique" },
@@ -102,7 +103,7 @@
    "note": "Gallery II, after UNESCO General History of Africa vol. II. D-026: a closed room on the route, in preparation."
   },
   {
-   "id": "history",
+   "id": "history", "era": {"volume": 3, "years": [600, 1100]},
    "status": "gate",
    "title": {
     "en": "Gallery III",
@@ -134,7 +135,7 @@
       "role": "passage",
       "to": "gate-2",
       "length": 15,
-      "murals": { "left": "assets/corridors/niger-city.jpg", "right": "assets/corridors/swahili-coast.jpg" }
+      "panels": { "left": { "kind": "map", "from": "history", "to": "gate-2", "atlas": ["gates/gate-01-gha-iii/atlas.json", "gates/gate-02-gha-iv/walls/atlas.json"], "outline": "data/africa-map.json", "caption": { "en": "Walk on, and the names of 600–1100 give way to those of 1100–1600.", "fr": "En avançant, les noms de 600–1100 cèdent la place à ceux de 1100–1600." }, "note": { "en": "After UNESCO’s General History of Africa, volumes III and IV. No borders are drawn, since none are known for these periods.", "fr": "D’après l’Histoire générale de l’Afrique de l’UNESCO, volumes III et IV. Aucune frontière n’est tracée, car aucune n’est connue pour ces époques." }, "about": { "en": "Bilad al-Sudan and the Land of the Zanj are the names that Arabic geographers of the time gave to these regions. The kingdoms of Kongo, Luba, Great Zimbabwe and Mapungubwe were founded by Bantu-speaking peoples. Coastlines after Natural Earth, public domain.", "fr": "Bilad al-Sudan et le pays des Zanj sont les noms que les géographes arabes de l’époque donnaient à ces régions. Les royaumes du Kongo, des Luba, du Grand Zimbabwe et de Mapungubwe furent fondés par des peuples de langues bantoues. Côtes d’après Natural Earth, domaine public." }, "seas": [{ "name": "Mediterranean Sea", "fr": "Mer Méditerranée", "ll": [18.5, 37.6] }, { "name": "Atlantic Ocean", "fr": "Océan Atlantique", "ll": [-12, 4] }, { "name": "Indian Ocean", "fr": "Océan Indien", "ll": [52, -30] }, { "name": "Red Sea", "fr": "Mer Rouge", "ll": [38.4, 20.4], "rot": 58 }] }, "right": { "kind": "voice", "voice": "ibn-battuta-mali", "file": "data/sources/voices.json", "to": "gate-2" } }
      }
     ],
     "artworkSize": [
@@ -167,11 +168,11 @@
    }
   },
   {
-   "id": "gate-2",
+   "id": "gate-2", "era": {"volume": 4, "years": [1100, 1600]},
    "status": "page",
    "page": "gate2.html",
    "module": { "plan": "ellipse", "a": 18, "b": 14, "wallHeight": 3.8, "roofRise": 2.6, "oculus": 0.52, "shell": 0.5, "terrace": [1.06, 1.15, 1.3, 1.55, 1.85],
-     "arches": [ { "deg": 90, "width": 8, "height": 4.4, "role": "passage", "to": "history", "length": 15, "murals": { "left": "assets/corridors/swahili-coast.jpg", "right": "assets/corridors/niger-city.jpg" } }, { "deg": 270, "width": 8, "height": 4.4, "role": "passage", "to": "gallery-5", "length": 7.5 } ],
+     "arches": [ { "deg": 90, "width": 8, "height": 4.4, "role": "passage", "to": "history", "length": 15, "panels": { "left": { "kind": "voice", "voice": "ibn-battuta-mali", "file": "data/sources/voices.json", "to": "gate-2" }, "right": { "kind": "map", "from": "history", "to": "gate-2", "atlas": ["gates/gate-01-gha-iii/atlas.json", "gates/gate-02-gha-iv/walls/atlas.json"], "outline": "data/africa-map.json", "caption": { "en": "Walk on, and the names of 600–1100 give way to those of 1100–1600.", "fr": "En avançant, les noms de 600–1100 cèdent la place à ceux de 1100–1600." }, "note": { "en": "After UNESCO’s General History of Africa, volumes III and IV. No borders are drawn, since none are known for these periods.", "fr": "D’après l’Histoire générale de l’Afrique de l’UNESCO, volumes III et IV. Aucune frontière n’est tracée, car aucune n’est connue pour ces époques." }, "about": { "en": "Bilad al-Sudan and the Land of the Zanj are the names that Arabic geographers of the time gave to these regions. The kingdoms of Kongo, Luba, Great Zimbabwe and Mapungubwe were founded by Bantu-speaking peoples. Coastlines after Natural Earth, public domain.", "fr": "Bilad al-Sudan et le pays des Zanj sont les noms que les géographes arabes de l’époque donnaient à ces régions. Les royaumes du Kongo, des Luba, du Grand Zimbabwe et de Mapungubwe furent fondés par des peuples de langues bantoues. Côtes d’après Natural Earth, domaine public." }, "seas": [{ "name": "Mediterranean Sea", "fr": "Mer Méditerranée", "ll": [18.5, 37.6] }, { "name": "Atlantic Ocean", "fr": "Océan Atlantique", "ll": [-12, 4] }, { "name": "Indian Ocean", "fr": "Océan Indien", "ll": [52, -30] }, { "name": "Red Sea", "fr": "Mer Rouge", "ll": [38.4, 20.4], "rot": 58 }] } } }, { "deg": 270, "width": 8, "height": 4.4, "role": "passage", "to": "gallery-5", "length": 7.5 } ],
      "artworkSize": [1.7, 2.25], "artworkCentre": 1.86, "archMargin": 1.2 },
    "floorMap": { "image": "assets/gates/gate-01/map.jpg", "size": [22, 20.9] },
    "title": {
@@ -189,28 +190,28 @@
    "note": "Gallery IV (was “Gate 2”), after UNESCO General History of Africa vol. IV. Its own page (gate2.html), reached through Gallery III's far passage: one room per page keeps phones fast. Journeys on the floor map first (D-020)."
   },
   {
-   "id": "gallery-5",
+   "id": "gallery-5", "era": {"volume": 5, "years": [1500, 1800]},
    "status": "planned",
    "title": { "en": "Gallery V", "fr": "Galerie V" },
    "theme": { "en": "Africa, 1500–1800", "fr": "Afrique, 1500–1800" },
    "note": "After UNESCO General History of Africa vol. V (D-026)."
   },
   {
-   "id": "gallery-6",
+   "id": "gallery-6", "era": {"volume": 6, "years": [1800, 1880]},
    "status": "planned",
    "title": { "en": "Gallery VI", "fr": "Galerie VI" },
    "theme": { "en": "Africa, 1800–1880", "fr": "Afrique, 1800–1880" },
    "note": "After UNESCO General History of Africa vol. VI (D-026)."
   },
   {
-   "id": "gallery-7",
+   "id": "gallery-7", "era": {"volume": 7, "years": [1880, 1935]},
    "status": "planned",
    "title": { "en": "Gallery VII", "fr": "Galerie VII" },
    "theme": { "en": "Africa, 1880–1935", "fr": "Afrique, 1880–1935" },
    "note": "After UNESCO General History of Africa vol. VII (D-026)."
   },
   {
-   "id": "gallery-8",
+   "id": "gallery-8", "era": {"volume": 8, "years": [1935, null]},
    "status": "planned",
    "title": { "en": "Gallery VIII", "fr": "Galerie VIII" },
    "theme": { "en": "Africa since 1935", "fr": "L’Afrique depuis 1935" },
@@ -219,50 +220,61 @@
   {
    "id": "themes",
    "status": "closed",
-   "title": { "en": "Themed experiences", "fr": "Expériences thématiques" },
+   "room": false,
+   "roomNote": "Founder, 7 Dec 2026: no lobby. The right corridor ends at Exhibition I's door; the next exhibitions follow through each one's back door.",
+   "title": { "en": "Exhibitions", "fr": "Expositions" },
    "theme": { "en": "Discover Africa in a different way", "fr": "Découvrir l’Afrique autrement" },
-   "link": { "page": "scale.html", "title": { "en": "Africa, to scale", "fr": "L’Afrique, à l’échelle" }, "kind": { "en": "Themed experience", "fr": "Expérience thématique" } },
+   "link": { "page": "scale.html", "title": { "en": "Africa, to scale", "fr": "L’Afrique, à l’échelle" }, "kind": { "en": "Exhibition I", "fr": "Exposition I" } },
    "module": { "plan": "ellipse", "a": 11, "b": 8.5, "wallHeight": 3.8, "roofRise": 2.2, "oculus": 0.5, "shell": 0.5,
      "arches": [ { "deg": 90, "width": 7, "height": 4.4, "role": "entrance" } ],
      "artworkSize": [1.7, 2.25], "artworkCentre": 1.86, "archMargin": 1.2 },
    "joins": { "gallery": "people", "arch": 3 },
-   "note": "Behind the Main Pavilion's right gate (founder, 29 Nov): a closed room, in preparation, until the themed rooms (nature, innovation, special exhibitions) are designed. Since 1 Dec the first themed room, Africa, to scale, has a page of its own (link): the right gate's sign and the list of rooms lead there."
+   "note": "Behind the Main Pavilion's right gate (founder, 29 Nov): a closed room, in preparation, until the themed rooms (nature, innovation, special exhibitions) are designed. Since 7 Dec (founder) the themed rooms are named as the galleries are: Exhibition I (Africa, to scale), II, III, IV; the words themed room are not used. Since 1 Dec the first themed room, Africa, to scale, has a page of its own (link): the right gate's sign and the list of rooms lead there."
+  },
+  {
+   "id": "borders",
+   "status": "planned",
+   "symbol": "themes",
+   "title": { "en": "Exhibition II", "fr": "Exposition II" },
+   "theme": { "en": "How Africa's borders were drawn", "fr": "Comment les frontières de l’Afrique ont été tracées" },
+   "link": { "page": "crossing.html", "kind": { "en": "Exhibition II", "fr": "Exposition II" }, "title": { "en": "How Africa's borders were drawn", "fr": "Comment les frontières de l’Afrique ont été tracées" } },
+   "roomModule": { "plan": "ellipse", "a": 22, "b": 17, "wallHeight": 3.8, "roofRise": 2.6, "oculus": 0.52, "shell": 0.5, "terrace": [1.06, 1.15, 1.3, 1.55, 1.85], "arches": [{ "deg": 90, "width": 8, "height": 4.4, "role": "passage", "to": "themes", "length": 15 }, { "deg": 270, "width": 8, "height": 4.4, "role": "passage", "to": "museum3d", "length": 15 }], "artworkSize": [1.7, 2.25], "artworkCentre": 1.86, "archMargin": 1.2 },
+   "roomNote": "Founder, 7 Dec 2026, 20:54 (D-067): The Crossing in a gallery room like Gallery IV: the map lying in the middle of the floor; 22:05, larger (44 x 34 m, Galleries III and IV are 36 x 28) with a 15 m white corridor at each end, as between the galleries of the General History of Africa, the portraits on the white walls. Way in from Exhibition I's back gate (+z); the far arch (-z) leads to Exhibition III, in preparation. roomModule, not module: the Pavilion does not build this room.",
+   "note": "Founder, 7 Dec 2026 (D-060): The Crossing (crossing.html) becomes Exhibition II. Founder, 7 Dec 20:41: added to the museum, to be developed here as Exhibition II; opened from the menus (and later through Exhibition I's back door)."
+  },
+  {
+   "id": "museum3d",
+   "status": "planned",
+   "symbol": "themes",
+   "title": { "en": "Exhibition III", "fr": "Exposition III" },
+   "theme": { "en": "The 3D museum", "fr": "Le musée en 3D" },
+   "note": "Founder, 7 Dec 2026 (D-060): the room of African objects in 3D (open museum collections, The Met CC0) becomes Exhibition III. In test, not linked."
+  },
+  {
+   "id": "emotions",
+   "status": "planned",
+   "symbol": "themes",
+   "title": { "en": "Exhibition IV", "fr": "Exposition IV" },
+   "theme": { "en": "Emotions, our intangible heritage", "fr": "Les émotions, notre patrimoine immatériel" },
+   "note": "Founder, 7 Dec 2026 (D-060): 'Emotions, our immaterial patrimony'. Concept to be written."
   },
   {
    "id": "nature",
    "status": "planned",
-   "title": {
-    "en": "Nature and Landscapes",
-    "fr": "Nature et paysages"
-   },
-   "theme": {
-    "en": "Themed room",
-    "fr": "Salle thématique"
-   }
+   "title": { "en": "Exhibition V", "fr": "Exposition V" },
+   "theme": { "en": "Nature and Landscapes", "fr": "Nature et paysages" }
   },
   {
    "id": "innovation",
    "status": "planned",
-   "title": {
-    "en": "Innovation and Contemporary Africa",
-    "fr": "Innovation et Afrique contemporaine"
-   },
-   "theme": {
-    "en": "Themed room",
-    "fr": "Salle thématique"
-   }
+   "title": { "en": "Exhibition VI", "fr": "Exposition VI" },
+   "theme": { "en": "Innovation and Contemporary Africa", "fr": "Innovation et Afrique contemporaine" }
   },
   {
    "id": "special",
    "status": "planned",
-   "title": {
-    "en": "Special Exhibitions",
-    "fr": "Expositions temporaires"
-   },
-   "theme": {
-    "en": "Themed room",
-    "fr": "Salle thématique"
-   }
+   "title": { "en": "Exhibition VII", "fr": "Exposition VII" },
+   "theme": { "en": "Special Exhibitions", "fr": "Expositions temporaires" }
   }
  ],
  "light": {
@@ -298,7 +310,7 @@
    0.4,
    0.4
   ],
-  "sunFromPanorama": true
+  "sunFromPanorama": true, "eraLight": true, "eraNote": "Founder, 12 Dec 2026: the light follows history (dawn in Gallery I, midday at the end of Gallery IV, evening in Gallery VIII), by place, not by clock; js/era.js. false brings back the initial daylight everywhere."
  },
  "motion": {
   "note": "Scroll-scrubbed glide. wheel/touch/mouse: metres of route per pixel of scroll or drag; omega: how tightly the camera chases the scroll target (higher = snappier); vmax m/s, amax m/s2; lead: how far the target may run ahead (m); turn limits in deg/s and deg/s2.",
@@ -326,6 +338,19 @@
    "fovRate": 9,
    "note": "Field of view in degrees around the base (58 desktop, 70 phone portrait). Reveal: entering a gallery / nearing a passage. Near: approaching a portrait. Rates cap how fast pitch (deg/s) and field of view (deg/s) may change.",
    "selected": "From the 4 x 4 x 3 test matrix (docs/refinement-02/camera-matrix-*.png): walking 58 deg / 2 deg; arriving or near a passage 66 deg / 6 deg with the gaze opening towards the room or arch; at a portrait 55 deg aimed at the canvas centre. Tilts of 6 deg or more beside the wall make the canvases lean."
+  },
+  "settle": {
+   "delay": 0.1,
+   "time": 0.85,
+   "reach": 1.4,
+   "speed": 3.0,
+   "acc": 6,
+   "turn": 150,
+   "turnAcc": 300,
+   "snapTurn": 60,
+   "snapMove": 1.6,
+   "holdTurn": 30,
+   "note": "F-003. After the last input (delay s), one settle of at most time s brings place, gaze, tilt and field of view to rest together. Letting go holds the view as the walk left it (gaze turning at most holdTurn deg); with a piece just onwards (within reach m, a move under snapMove m and a turn under snapTurn deg) it lands straight on it. Peaks: speed m/s, acc m/s2, turn deg/s, turnAcc deg/s2, unless time would be exceeded. \"settle\": false restores the old chain of springs."
   },
   "assistDelay": 0.25,
   "assistRange": 1.6,

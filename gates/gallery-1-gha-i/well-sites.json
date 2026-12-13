@@ -1,0 +1,241 @@
+{
+ "note": "The thirteen places of Gallery I (the well), with their age in years before today and an approximate position [latitude, longitude] that serves only the bearing and the corridor's map. Moved here from js/well.js on 12 Dec 2026 so that the corridor from the Main Pavilion can draw them (js/corridors.js); dates and texts as decided in D-033. The last three (Ounjougou, Tassili, Taruga) are the marks of the last 12,000 years, on the well's other scale (1 m = 2,500 years). The corridor's map names the place of each find (\"place\", for the three whose name is that of the find: Toros-Menalla, Koro Toro, Tugen Hills), council finding on D-086.",
+ "marks": [
+  {
+   "id": "toumai",
+   "age": 7000000,
+   "ll": [
+    16.25,
+    17.5
+   ],
+   "ref": "GHA IX, pp. 552–556",
+   "name": {
+    "en": "Sahelanthropus, Chad",
+    "fr": "Sahelanthropus, Tchad"
+   },
+   "note": {
+    "en": "The oldest fossil assigned to the human branch",
+    "fr": "Le plus ancien fossile rattaché à la lignée humaine"
+   },
+   "place": {
+    "en": "Toros-Menalla",
+    "fr": "Toros-Menalla"
+   }
+  },
+  {
+   "id": "orrorin",
+   "age": 6000000,
+   "ll": [
+    0.75,
+    35.87
+   ],
+   "ref": "GHA IX, pp. 463, 551, 558",
+   "name": {
+    "en": "Orrorin, Kenya",
+    "fr": "Orrorin, Kenya"
+   },
+   "note": {
+    "en": "Among the oldest fossils assigned to the human branch",
+    "fr": "Parmi les plus anciens fossiles rattachés à la lignée humaine"
+   },
+   "place": {
+    "en": "Tugen Hills",
+    "fr": "Collines Tugen"
+   }
+  },
+  {
+   "id": "laetolil",
+   "age": 3660000,
+   "ll": [
+    -3.22,
+    35.19
+   ],
+   "ref": "Masao et al., eLife, 2016",
+   "name": {
+    "en": "Laetoli, Tanzania",
+    "fr": "Laetoli, Tanzanie"
+   },
+   "note": {
+    "en": "A trail of footprints in volcanic ash",
+    "fr": "Une piste d’empreintes dans la cendre volcanique"
+   }
+  },
+  {
+   "id": "abel",
+   "age": 3500000,
+   "ll": [
+    16,
+    18.9
+   ],
+   "ref": "GHA IX, pp. 551–552",
+   "name": {
+    "en": "Abel, Chad",
+    "fr": "Abel, Tchad"
+   },
+   "note": {
+    "en": "An australopithecine 2,500 km west of the Rift",
+    "fr": "Un australopithèque à 2 500 km à l’ouest du Rift"
+   },
+   "place": {
+    "en": "Koro Toro",
+    "fr": "Koro Toro"
+   }
+  },
+  {
+   "id": "lomekwi",
+   "age": 3300000,
+   "ll": [
+    3.91,
+    35.85
+   ],
+   "ref": "GHA IX, pp. 466, 568",
+   "name": {
+    "en": "Lomekwi, Kenya",
+    "fr": "Lomekwi, Kenya"
+   },
+   "note": {
+    "en": "Stone tools dated to 3.3 million years",
+    "fr": "Des outils de pierre datés de 3,3 millions d’années"
+   }
+  },
+  {
+   "id": "hadar",
+   "age": 2360000,
+   "ll": [
+    11.1,
+    40.58
+   ],
+   "ref": "GHA IX, pp. 567, 585",
+   "name": {
+    "en": "Hadar, Ethiopia",
+    "fr": "Hadar, Éthiopie"
+   },
+   "note": {
+    "en": "Stone tools 2.36 million years old",
+    "fr": "Des outils de pierre vieux de 2,36 millions d’années"
+   }
+  },
+  {
+   "id": "olduvai",
+   "age": 1800000,
+   "ll": [
+    -2.99,
+    35.35
+   ],
+   "ref": "GHA IX, p. 567",
+   "name": {
+    "en": "Olduvai, Tanzania",
+    "fr": "Olduvai, Tanzanie"
+   },
+   "note": {
+    "en": "Stone tools of the Oldowan",
+    "fr": "Les outils de pierre de l’Oldowayen"
+   }
+  },
+  {
+   "id": "kalambo",
+   "age": 476000,
+   "atLeast": true,
+   "ll": [
+    -8.6,
+    31.24
+   ],
+   "ref": "Barham et al., Nature, 2023",
+   "name": {
+    "en": "Kalambo Falls, Zambia",
+    "fr": "Chutes de Kalambo, Zambie"
+   },
+   "note": {
+    "en": "The oldest structure of worked wood",
+    "fr": "La plus ancienne structure en bois travaillé"
+   }
+  },
+  {
+   "id": "irhoud",
+   "age": 315000,
+   "ll": [
+    31.85,
+    -8.87
+   ],
+   "ref": "GHA IX, p. 465",
+   "name": {
+    "en": "Jebel Irhoud, Morocco",
+    "fr": "Djebel Irhoud, Maroc"
+   },
+   "note": {
+    "en": "Early members of our own species",
+    "fr": "Des représentants anciens de notre espèce"
+   }
+  },
+  {
+   "id": "omo",
+   "age": 233000,
+   "atLeast": true,
+   "ll": [
+    5.4,
+    35.9
+   ],
+   "ref": "Vidal et al., Nature, 2022; GHA IX, p. 465",
+   "name": {
+    "en": "Omo valley, Ethiopia",
+    "fr": "Vallée de l’Omo, Éthiopie"
+   },
+   "note": {
+    "en": "Early remains of our own species",
+    "fr": "Restes anciens de notre espèce"
+   }
+  },
+  {
+   "id": "ounjougou",
+   "age": 11400,
+   "ll": [
+    14.6,
+    -3.2
+   ],
+   "ref": "GHA IX, p. 763",
+   "name": {
+    "en": "Ounjougou, Mali",
+    "fr": "Ounjougou, Mali"
+   },
+   "note": {
+    "en": "Pottery before 9400 BCE",
+    "fr": "Des poteries avant 9400 av. J.-C."
+   }
+  },
+  {
+   "id": "tassili",
+   "age": 8000,
+   "from": true,
+   "ll": [
+    25.5,
+    9
+   ],
+   "ref": "UNESCO World Heritage List, no. 179",
+   "name": {
+    "en": "Tassili n’Ajjer, Algeria",
+    "fr": "Tassili n’Ajjer, Algérie"
+   },
+   "note": {
+    "en": "Rock paintings and engravings",
+    "fr": "Peintures et gravures rupestres"
+   }
+  },
+  {
+   "id": "taruga",
+   "age": 2500,
+   "ll": [
+    9.1,
+    7.4
+   ],
+   "ref": "GHA IX, pp. 351, 776–777",
+   "name": {
+    "en": "Taruga, Nigeria",
+    "fr": "Taruga, Nigeria"
+   },
+   "note": {
+    "en": "Iron smelting, 5th to 3rd century BCE",
+    "fr": "Fonte du fer, Ve–IIIe siècle av. J.-C."
+   }
+  }
+ ]
+}
