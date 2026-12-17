@@ -167,14 +167,17 @@ body.in #stage{cursor:default}
     if (d.type === 'tf-iv-ready') IV.ready = true;
     // walked out of Gallery IV (to Gallery III, not in this preview): that page opens, as it did before
     else if (d.type === 'tf-iv-return' && d.url) location.assign(d.url); });
-  function ivShow() { IV.on = true; running = false; const f = IV.el; $('main').inert = true; f.classList.add('on'); f.removeAttribute('aria-hidden'); f.tabIndex = 0;
+  // everything of the door behind Gallery IV is inert while it is shown, so the keyboard cannot reach it (Codex on #296)
+  const doorInert = on => { $('main').inert = on; $('.bar').inert = on; };
+  function ivShow(push = true) { IV.on = true; running = false; const f = IV.el; doorInert(true); f.classList.add('on'); f.removeAttribute('aria-hidden'); f.tabIndex = 0;
     f.contentWindow.postMessage({ type: 'tf-iv-show', lang }, location.origin); try { f.focus(); f.contentWindow.focus(); } catch (err) {}
     // the address is Gallery IV's own, so it can be shared and reloaded; Back comes to the door again
-    try { history.pushState({ iv: 1 }, '', 'gate2.html?lang=' + lang); } catch (err) {} }
-  function ivHide() { IV.on = false; const f = IV.el; f.classList.remove('on'); f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1; $('main').inert = false;
+    // Forward to Gallery IV's entry comes back to that entry, without adding another (Codex on #296)
+    if (push) try { history.pushState({ iv: 1 }, '', 'gate2.html?lang=' + lang); } catch (err) {} }
+  function ivHide() { IV.on = false; const f = IV.el; f.classList.remove('on'); f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1; doorInert(false);
     // the room goes back to its first view, ready for the next walk through the door (it says so with tf-iv-ready)
     IV.ready = false; f.contentWindow.postMessage({ type: 'tf-iv-reset' }, location.origin); start(); }
-  addEventListener('popstate', ev => { if (IV.on && !(ev.state && ev.state.iv)) ivHide(); else if (!IV.on && ev.state && ev.state.iv) { if (IV.ready) ivShow(); else location.reload(); } });
+  addEventListener('popstate', ev => { if (IV.on && !(ev.state && ev.state.iv)) ivHide(); else if (!IV.on && ev.state && ev.state.iv) { if (IV.ready) ivShow(false); else location.reload(); } });
   function arrived() { if (navigator.vibrate) navigator.vibrate(18);
     if (IV.ready && !IV.on) { ivShow(); return; }
     if (!NOJUMP) { try { location.assign($('#go').href); } catch (err) {} } setTimeout(() => body.classList.add('in'), NOJUMP ? 0 : 1800); }
