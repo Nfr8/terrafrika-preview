@@ -160,21 +160,27 @@ body.in #stage{cursor:default}
   // Not ready in time, on a device with little memory, or with ?noembed, the walk opens the page as before.
   const IV = { el: null, ready: false, on: false };
   const ivOk = !NOJUMP && !new URLSearchParams(location.search).has('noembed') && !(navigator.deviceMemory && navigator.deviceMemory < 3);
+  // the hidden room is inert, inside its own page too, so Tab never reaches it from the door (Codex on #296)
+  const frameInert = (f, on) => { f.inert = on; try { f.contentDocument.body.inert = on; } catch (err) {} };
   function ivPrepare() { if (!ivOk || IV.el) return;
-    const f = document.createElement('iframe'); f.id = 'ivFrame'; f.title = lang === 'fr' ? 'Galerie IV' : 'Gallery IV'; f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1; f.setAttribute('allow', 'autoplay');
+    const f = document.createElement('iframe'); f.id = 'ivFrame'; f.title = lang === 'fr' ? 'Galerie IV' : 'Gallery IV'; f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1; f.setAttribute('allow', 'autoplay'); frameInert(f, true); f.addEventListener('load', () => { if (!IV.on) frameInert(f, true); });
     f.src = 'gate2.html?lang=' + lang + '&embed=1#from-gate-1'; body.appendChild(f); IV.el = f; }
   addEventListener('message', e => { if (e.origin !== location.origin || !IV.el || e.source !== IV.el.contentWindow) return; const d = e.data || {};
-    if (d.type === 'tf-iv-ready') IV.ready = true;
+    if (d.type === 'tf-iv-ready') { IV.ready = true; if (IV.refocus && !IV.on) { IV.refocus = false; toDoor(); } }
     // walked out of Gallery IV (to Gallery III, not in this preview): that page opens, as it did before
     else if (d.type === 'tf-iv-return' && d.url) location.assign(d.url); });
   // everything of the door behind Gallery IV is inert while it is shown, so the keyboard cannot reach it (Codex on #296)
   const doorInert = on => { $('main').inert = on; $('.bar').inert = on; };
-  function ivShow(push = true) { IV.on = true; running = false; const f = IV.el; doorInert(true); f.classList.add('on'); f.removeAttribute('aria-hidden'); f.tabIndex = 0;
+  const toDoor = () => { const f = IV.el; try { f.contentDocument.activeElement?.blur(); } catch (err) {} f.blur(); window.focus(); $('#walk').focus({ preventScroll: true }); };
+  function ivShow(push = true) { IV.refocus = false; IV.on = true; running = false; const f = IV.el; doorInert(true); frameInert(f, false); f.classList.add('on'); f.removeAttribute('aria-hidden'); f.tabIndex = 0;
     f.contentWindow.postMessage({ type: 'tf-iv-show', lang }, location.origin); try { f.focus(); f.contentWindow.focus(); } catch (err) {}
     // the address is Gallery IV's own, so it can be shared and reloaded; Back comes to the door again
     // Forward to Gallery IV's entry comes back to that entry, without adding another (Codex on #296)
     if (push) try { history.pushState({ iv: 1 }, '', 'gate2.html?lang=' + lang); } catch (err) {} }
-  function ivHide() { IV.on = false; const f = IV.el; f.classList.remove('on'); f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1; doorInert(false);
+  function ivHide() { IV.on = false; const f = IV.el; f.classList.remove('on'); f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1; frameInert(f, true); doorInert(false);
+    // the keyboard comes back to the door, never to the hidden room (Codex on #296)
+    // the room's reset may move its own focus, so the door takes it again once the room says it is ready
+    toDoor(); IV.refocus = true;
     // the room goes back to its first view, ready for the next walk through the door (it says so with tf-iv-ready)
     // any sound still playing in Gallery IV stops where it is, so nothing is heard from the hidden room (Codex on #296)
     try { f.contentDocument.querySelectorAll('audio').forEach(au => au.pause()); } catch (err) {}
