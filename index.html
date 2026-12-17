@@ -61,6 +61,8 @@ body.in #stage{cursor:default}
 @media (max-width:860px){#note{white-space:normal;width:92vw;text-wrap:balance}#words{bottom:calc(6vh + 48px)}}
 @media (max-width:600px){#words{bottom:calc(4vh + 72px)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+#ivFrame{position:fixed;inset:0;width:100%;height:100%;border:0;opacity:0;pointer-events:none;z-index:-1;background:#fbfaf7;transition:opacity .25s}
+#ivFrame.on{opacity:1;pointer-events:auto;z-index:90}
 </style>
 </head>
 <body>
@@ -153,8 +155,30 @@ body.in #stage{cursor:default}
   }
   // the walk ends inside Gallery IV itself: the page goes there. Where a browser will not let a framed preview leave (or with ?nojump), one link is offered instead
   const NOJUMP = new URLSearchParams(location.search).has('nojump');
-  function arrived() { if (navigator.vibrate) navigator.vibrate(18); if (!NOJUMP) { try { location.assign($('#go').href); } catch (err) {} } setTimeout(() => body.classList.add('in'), NOJUMP ? 0 : 1800); }
-  addEventListener('pageshow', ev => { if (ev.persisted) start(); });
+  // Gallery IV is built in advance, hidden behind the door (gate2.html?embed=1, as Gallery III's page holds it in the museum, D-087), so the
+  // walk ends on it at once with no white page while it loads (founder, 17 Dec 2026: "a couple of seconds" between the door and Gallery IV).
+  // Not ready in time, on a device with little memory, or with ?noembed, the walk opens the page as before.
+  const IV = { el: null, ready: false, on: false };
+  const ivOk = !NOJUMP && !new URLSearchParams(location.search).has('noembed') && !(navigator.deviceMemory && navigator.deviceMemory < 3);
+  function ivPrepare() { if (!ivOk || IV.el) return;
+    const f = document.createElement('iframe'); f.id = 'ivFrame'; f.title = lang === 'fr' ? 'Galerie IV' : 'Gallery IV'; f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1; f.setAttribute('allow', 'autoplay');
+    f.src = 'gate2.html?lang=' + lang + '&embed=1#from-gate-1'; body.appendChild(f); IV.el = f; }
+  addEventListener('message', e => { if (e.origin !== location.origin || !IV.el || e.source !== IV.el.contentWindow) return; const d = e.data || {};
+    if (d.type === 'tf-iv-ready') IV.ready = true;
+    // walked out of Gallery IV (to Gallery III, not in this preview): that page opens, as it did before
+    else if (d.type === 'tf-iv-return' && d.url) location.assign(d.url); });
+  function ivShow() { IV.on = true; running = false; const f = IV.el; $('main').inert = true; f.classList.add('on'); f.removeAttribute('aria-hidden'); f.tabIndex = 0;
+    f.contentWindow.postMessage({ type: 'tf-iv-show', lang }, location.origin); try { f.focus(); f.contentWindow.focus(); } catch (err) {}
+    // the address is Gallery IV's own, so it can be shared and reloaded; Back comes to the door again
+    try { history.pushState({ iv: 1 }, '', 'gate2.html?lang=' + lang); } catch (err) {} }
+  function ivHide() { IV.on = false; const f = IV.el; f.classList.remove('on'); f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1; $('main').inert = false;
+    // the room goes back to its first view, ready for the next walk through the door (it says so with tf-iv-ready)
+    IV.ready = false; f.contentWindow.postMessage({ type: 'tf-iv-reset' }, location.origin); start(); }
+  addEventListener('popstate', ev => { if (IV.on && !(ev.state && ev.state.iv)) ivHide(); else if (!IV.on && ev.state && ev.state.iv) { if (IV.ready) ivShow(); else location.reload(); } });
+  function arrived() { if (navigator.vibrate) navigator.vibrate(18);
+    if (IV.ready && !IV.on) { ivShow(); return; }
+    if (!NOJUMP) { try { location.assign($('#go').href); } catch (err) {} } setTimeout(() => body.classList.add('in'), NOJUMP ? 0 : 1800); }
+  addEventListener('pageshow', ev => { if (ev.persisted && !IV.on) start(); });
   function start() { body.classList.remove('in'); w = 0; v = 0; hold = auto = false; last = 0; finger = null; t0 = 0; if (!RM) ie = 0; if (!running) { running = true; requestAnimationFrame(step); } }
   const stage = $('#stage');
   stage.addEventListener('pointerdown', e => { if (e.target.closest('button,a') || body.classList.contains('in')) return; hold = true; finger = [e.clientX, e.clientY]; });
@@ -168,8 +192,10 @@ body.in #stage{cursor:default}
   $$('[data-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
   addEventListener('resize', () => { size(); if (!running) draw(); });
   setLang(lang); size();
-  const go = () => { start(); }; if (img.complete && img.naturalWidth) go(); else { img.addEventListener('load', go); img.addEventListener('error', go); }
-  window.__thr = {state: () => ({w, v, hold, auto, in: body.classList.contains('in')})};
+  // Gallery IV starts building once the door is drawn, in the browser's idle time
+  const go = () => { start(); setTimeout(() => (window.requestIdleCallback || (f => f()))(ivPrepare, { timeout: 1500 }), 300); };
+  if (img.complete && img.naturalWidth) go(); else { img.addEventListener('load', go); img.addEventListener('error', go); }
+  window.__thr = {state: () => ({w, v, hold, auto, in: body.classList.contains('in'), ivReady: IV.ready, ivOn: IV.on}), arrive: () => arrived()};
 })();
 </script>
 </body>
