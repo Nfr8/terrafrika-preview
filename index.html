@@ -158,7 +158,7 @@ body.in #stage{cursor:default}
   // Gallery IV is built in advance, hidden behind the door (gate2.html?embed=1, as Gallery III's page holds it in the museum, D-087), so the
   // walk ends on it at once with no white page while it loads (founder, 17 Dec 2026: "a couple of seconds" between the door and Gallery IV).
   // Not ready in time, on a device with little memory, or with ?noembed, the walk opens the page as before.
-  const IV = { el: null, ready: false, on: false };
+  const IV = { el: null, ready: false, on: false, waiting: 0 };
   const ivOk = !NOJUMP && !new URLSearchParams(location.search).has('noembed') && !(navigator.deviceMemory && navigator.deviceMemory < 3);
   // the hidden room is inert, inside its own page too, so Tab never reaches it from the door (Codex on #296)
   const frameInert = (f, on) => { f.inert = on; try { f.contentDocument.body.inert = on; } catch (err) {} };
@@ -166,7 +166,9 @@ body.in #stage{cursor:default}
     const f = document.createElement('iframe'); f.id = 'ivFrame'; f.title = lang === 'fr' ? 'Galerie IV' : 'Gallery IV'; f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1; f.setAttribute('allow', 'autoplay'); frameInert(f, true); f.addEventListener('load', () => { if (!IV.on) frameInert(f, true); });
     f.src = 'gate2.html?lang=' + lang + '&embed=1#from-gate-1'; body.appendChild(f); IV.el = f; }
   addEventListener('message', e => { if (e.origin !== location.origin || !IV.el || e.source !== IV.el.contentWindow) return; const d = e.data || {};
-    if (d.type === 'tf-iv-ready') { IV.ready = true; if (IV.refocus && !IV.on) { IV.refocus = false; toDoor(); } }
+    if (d.type === 'tf-iv-ready') { IV.ready = true; if (IV.refocus && !IV.on) { IV.refocus = false; toDoor(); }
+      // a visitor who walked faster than the room was built has been waiting on the walk's last view, the room itself: it comes in now
+      if (IV.waiting) { clearTimeout(IV.waiting); IV.waiting = 0; ivShow(); } }
     // walked out of Gallery IV (to Gallery III, not in this preview): that page opens, as it did before
     else if (d.type === 'tf-iv-return' && d.url) location.assign(d.url); });
   // everything of the door behind Gallery IV is inert while it is shown, so the keyboard cannot reach it (Codex on #296)
@@ -188,9 +190,12 @@ body.in #stage{cursor:default}
   addEventListener('popstate', ev => { if (IV.on && !(ev.state && ev.state.iv)) ivHide(); else if (!IV.on && ev.state && ev.state.iv) { if (IV.ready) ivShow(false); else location.reload(); } });
   function arrived() { if (navigator.vibrate) navigator.vibrate(18);
     if (IV.ready && !IV.on) { ivShow(); return; }
+    // not quite ready: the walk's last view, which is Gallery IV seen full screen, stays until it is, for up to 6 s; only then does the page open
+    // as before (founder, 17 Dec 2026: "1.5s ... with a blank page appearing before the real gallery IV")
+    if (IV.el && !IV.on) { IV.waiting = setTimeout(() => { IV.waiting = 0; if (!NOJUMP) { try { location.assign($('#go').href); } catch (err) {} } }, 6000); return; }
     if (!NOJUMP) { try { location.assign($('#go').href); } catch (err) {} } setTimeout(() => body.classList.add('in'), NOJUMP ? 0 : 1800); }
   addEventListener('pageshow', ev => { if (ev.persisted && !IV.on) start(); });
-  function start() { body.classList.remove('in'); w = 0; v = 0; hold = auto = false; last = 0; finger = null; t0 = 0; if (!RM) ie = 0; if (!running) { running = true; requestAnimationFrame(step); } }
+  function start() { if (IV.waiting) { clearTimeout(IV.waiting); IV.waiting = 0; } body.classList.remove('in'); w = 0; v = 0; hold = auto = false; last = 0; finger = null; t0 = 0; if (!RM) ie = 0; if (!running) { running = true; requestAnimationFrame(step); } }
   const stage = $('#stage');
   stage.addEventListener('pointerdown', e => { if (e.target.closest('button,a') || body.classList.contains('in')) return; hold = true; finger = [e.clientX, e.clientY]; });
   stage.addEventListener('pointermove', e => { px = e.clientX / W * 2 - 1; py = e.clientY / H * 2 - 1; if (hold) finger = [e.clientX, e.clientY]; });
@@ -203,8 +208,8 @@ body.in #stage{cursor:default}
   $$('[data-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
   addEventListener('resize', () => { size(); if (!running) draw(); });
   setLang(lang); size();
-  // Gallery IV starts building once the door is drawn, in the browser's idle time
-  const go = () => { start(); setTimeout(() => (window.requestIdleCallback || (f => f()))(ivPrepare, { timeout: 1500 }), 300); };
+  // Gallery IV starts building as soon as the door is drawn: waiting for an idle moment could cost up to 1.5 s while the door is moving
+  const go = () => { start(); setTimeout(ivPrepare, 0); };
   if (img.complete && img.naturalWidth) go(); else { img.addEventListener('load', go); img.addEventListener('error', go); }
   window.__thr = {state: () => ({w, v, hold, auto, in: body.classList.contains('in'), ivReady: IV.ready, ivOn: IV.on}), arrive: () => arrived()};
 })();
