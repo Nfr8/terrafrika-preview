@@ -176,6 +176,8 @@ body.in #stage{cursor:default}
     if (push) try { history.pushState({ iv: 1 }, '', 'gate2.html?lang=' + lang); } catch (err) {} }
   function ivHide() { IV.on = false; const f = IV.el; f.classList.remove('on'); f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1; doorInert(false);
     // the room goes back to its first view, ready for the next walk through the door (it says so with tf-iv-ready)
+    // any sound still playing in Gallery IV stops where it is, so nothing is heard from the hidden room (Codex on #296)
+    try { f.contentDocument.querySelectorAll('audio').forEach(au => au.pause()); } catch (err) {}
     IV.ready = false; f.contentWindow.postMessage({ type: 'tf-iv-reset' }, location.origin); start(); }
   addEventListener('popstate', ev => { if (IV.on && !(ev.state && ev.state.iv)) ivHide(); else if (!IV.on && ev.state && ev.state.iv) { if (IV.ready) ivShow(false); else location.reload(); } });
   function arrived() { if (navigator.vibrate) navigator.vibrate(18);
