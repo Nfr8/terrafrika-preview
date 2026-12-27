@@ -1,0 +1,1 @@
+async function unpack(b64){const s=atob(b64),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u[0]!==31||u[1]!==139?u.buffer:new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer()}export{unpack};

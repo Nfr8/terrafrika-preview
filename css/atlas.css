@@ -1,4 +1,4 @@
-/* the gate atlas (js/atlas.js), shared by Gate 1 (index.html) and Gate 2 (gate2.html) */
+
 .atlas[hidden]{display:none!important}
 .atlas{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;background:rgba(244,239,229,.97);backdrop-filter:blur(8px);opacity:0;transition:opacity .35s var(--easeO)}
 .atlas.on{opacity:1}
