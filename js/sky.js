@@ -1,4 +1,4 @@
-import*as THREE from"three";import{picture}from"./gentle.js?v=202612272256";const SKY_GLSL=`
+import*as THREE from"three";import{picture}from"./gentle.js?v=202612272333";const SKY_GLSL=`
 uniform sampler2D tSky; uniform vec3 uSun, uHor, uMid, uZen, uLit, uShd, uGlow; uniform float uTime, uHas;
 vec3 theSky(vec3 d){ float y = max(d.y, 0.), cs = max(dot(d, uSun), 0.);
   vec3 hor = uHor, sky = mix(hor, uMid, 1. - exp(-y * 6.5)); sky = mix(sky, uZen, .85 * (1. - exp(-y * 1.5)));

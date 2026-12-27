@@ -9,7 +9,7 @@
 <meta name="description" content="Terrafrika — Unveiling Africa. A museum of light and open sky.">
 <script>
 (function(){ if (!matchMedia('(pointer: coarse)').matches || Math.min(screen.width, screen.height) >= 600 || /[?&](whole|embed)\b/.test(location.search) || (/[?&]qa\b/.test(location.search) && !/[?&]stage\b/.test(location.search))) return; try { for (var w = window; w !== w.parent; w = w.parent) if (w.parent.__stage) return; } catch (e) {}
-window.TF_STAGE = 1; document.write('</head><body><script type="module" src="js/turn-phone.js?v=202612272256" onerror="location.replace(\'index.html\'+(location.search?location.search+\'&\':\'?\')+\'whole\'+location.hash)"><\/script><plaintext hidden>'); })();</script>
+window.TF_STAGE = 1; document.write('</head><body><script type="module" src="js/turn-phone.js?v=202612272333" onerror="location.replace(\'index.html\'+(location.search?location.search+\'&\':\'?\')+\'whole\'+location.hash)"><\/script><plaintext hidden>'); })();</script>
 <script>
 window.TF_ARRIVE = /[?&]skip\b/.test(location.search) || location.hash === '#from-themes' ? 'hall' : /^#(from|to)-/.test(location.hash) ? '' : 'gate';
 (function(){ var t = innerWidth / innerHeight <= 1.15, f = { gate: t ? ['gate-t.webp', 'namib-t.jpg'] : ['gate-w.webp', 'namib.jpg'], hall: [t ? 'hall-t.jpg' : 'hall-w.jpg'] }[TF_ARRIVE] || []; f.forEach(function(x){ var l = document.createElement('link'); l.rel = 'preload'; l.as = 'image'; l.href = 'assets/entrance/' + x; l.fetchPriority = 'high'; document.head.appendChild(l); }); })();</script>
@@ -215,10 +215,10 @@ body.inG2 #wallBtn,body.inG2 #atlasBtn,body.inG2 #podBtn,body.inG2 #tourBtn,body
 </style>
 <script> if (location.hash === '#gate2-journey') location.replace('gate2.html');</script>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
-<link rel="stylesheet" href="css/brand.css?v=202612272256"><link rel="stylesheet" href="css/menu.css?v=202612272256"><link rel="stylesheet" href="css/entrance.css?v=202612272256">
+<link rel="stylesheet" href="css/brand.css?v=202612272333"><link rel="stylesheet" href="css/menu.css?v=202612272333"><link rel="stylesheet" href="css/entrance.css?v=202612272333">
 </head>
 <body>
-<script src="js/entrance-places.js?v=202612272256"></script><script src="js/entrance-first.js?v=202612272256"></script>
+<script src="js/entrance-places.js?v=202612272333"></script><script src="js/entrance-first.js?v=202612272333"></script>
 <canvas id="gl" tabindex="0" aria-label="Main Pavilion, a high white hall open to the sky — use the pad, the scroll wheel or the arrow keys to step in. Facing the way in, three gates: the galleries on the left, from Gallery I; the park in the middle; the exhibitions on the right, from Exhibition I, Africa, to scale. Press Enter to read the welcome panel"></canvas>
 <div id="veil"></div><div id="whiteout"></div>
 <script>
@@ -265,7 +265,7 @@ body.inG2 #wallBtn,body.inG2 #atlasBtn,body.inG2 #podBtn,body.inG2 #tourBtn,body
   <details id="podTr"><summary></summary><div></div></details>
 </section>
 
-<link rel="modulepreload" href="js/main.js?v=202612272256">
-<script>TF_FIRST.then(() => import('./js/main.js?v=202612272256')).catch(e => console.error(e))</script>
+<link rel="modulepreload" href="js/main.js?v=202612272333">
+<script>TF_FIRST.then(() => import('./js/main.js?v=202612272333')).catch(e => console.error(e))</script>
 </body>
 </html>
